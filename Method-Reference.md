@@ -34,21 +34,19 @@ Available API methods
  [15]: #schema_field_update
  [16]: #schema_field_create
 
-<a name="shotgun" id="shotgun"></a> 
-
 # Shotgun() 
 
 ### Description 
 
-> dict **Shotgun**(string *base_url*, string *script_name*, string *api_key*, string *api_ver*, boolean *convert\_datetimes\_to_utc*, string *http_proxy*) 
+> dict **Shotgun**(string *base_url*, string *script_name*, string *api_key*, string *api_ver*, boolean *convert\_datetimes\_to_utc*, string *http_proxy*)    
 Constructor to create a new Shotgun instance. 
 
 ### Parameters 
 
 *   **base_url** (*required*)  
-    This is the url of the Shotgun server. Make sure you include the 'http:' ('https:' if you are using SSL). Do not include the trailing slash. Example: http://shotgun.examplestudio.com. 
+    This is the url of the Shotgun server. Make sure you include the 'http:' ('https:' if you are using SSL). Do not include the trailing slash. Example: http://example.shotgunstudio.com. 
 *   **script_name** (*default=None*)  
-    The name of the script as defined on the Scripts page in Shotgun (see <span style="line-height: normal; border-collapse: collapse; -webkit-border-horizontal-spacing: 2px; -webkit-border-vertical-spacing: 2px;"><a href="https://shotgunsoftware.zendesk.com/forums/31279/entries/21646">Set up Shotgun for API Access</a></span> ). 
+    The name of the script as defined on the Scripts page in Shotgun (see [setup](https://shotgunsoftware.zendesk.com/forums/31279/entries/21646 Set up Shotgun for API Access) ). 
 *   **api_key** (*default=None*)  
     The api_key this script will use for communicating with the Shotgun server. 
 *   **api_ver** (*default='api3'*)  
@@ -81,13 +79,12 @@ sg = Shotgun(SERVER_PATH, SCRIPT_USER, SCRIPT_KEY)
 
   
 
-<a name="find" id="find"></a> 
 
 # find() 
 
 ### Description 
 
-> list **find**(string *entity_type*, list *filters*, list *fields*, array *order*, string *filter_operator*, int *limit*, boolean *retired_only*) 
+> list **find**(string *entity_type*, list *filters*, list *fields*, array *order*, string *filter_operator*, int *limit*, boolean *retired_only*)   
 Find entities 
 
 ### Parameters 
@@ -174,8 +171,8 @@ example output:
 
 ### Description 
 
-> list **find_one**(string *entity_type*, list *filters*, [list *fields*, array *order*, string *filter_operator*) 
-Find one entity. This is a wrapper for find() with a limit=1. 
+> list **find_one**(string *entity_type*, list *filters*, [list *fields*, array *order*, string *filter_operator*)
+ Find one entity. This is a wrapper for find() with a limit=1. 
 
 ### Parameters 
 
@@ -238,14 +235,13 @@ example output:
 
   
 
-<a name="create" id="create"></a> 
 
 # create() 
 
 ### Description 
 
 > dict **create**(string *entity_type*, dict *data*) 
-Create a new entity. 
+  Create a new entity. 
 
 ### Parameters 
 
@@ -304,7 +300,6 @@ example output:
 
   
 
-<a name="update" id="update"></a> 
 
 # update() 
 
@@ -368,7 +363,6 @@ example output:
 
   
 
-<a name="delete" id="delete"></a> 
 
 # delete() 
 
@@ -413,7 +407,6 @@ example output:
 
   
 
-<a name="batch" id="batch"></a> 
 
 # batch() 
 
@@ -527,7 +520,6 @@ example output:
 
   
 
-<a name="upload" id="upload"></a> 
 
 # upload() 
 
@@ -582,7 +574,6 @@ example output:
 
   
 
-<a name="upload_thumbnail" id="upload_thumbnail"></a> 
 
 # upload_thumbnail() 
 
@@ -631,7 +622,6 @@ example output:
 
   
 
-<a name="download_attachment" id="download_attachment"></a> 
 
 # download_attachment() 
 
@@ -674,7 +664,6 @@ example output:
 
   
 
-<a name="schema_read" id="schema_read"></a> 
 
 # schema_read() 
 
@@ -709,7 +698,6 @@ pprint(result)
 
   
 
-<a name="schema_read_example_output" id="schema_read_example_output"></a> 
 
 example output (edited for brevity): 
 
@@ -750,7 +738,6 @@ example output (edited for brevity):
 
   
 
-<a name="schema_field_read" id="schema_field_read"></a> 
 
 # schema\_field\_read() 
 
@@ -786,7 +773,6 @@ pprint(result)
 
   
 
-<a name="schema_field_read_example_output" id="schema_field_read_example_output"></a> 
 
 example output: 
 
@@ -812,7 +798,6 @@ Unlike how the results of a find() can be pumped into a create() or update(), th
 
   
 
-<a name="schema_entity_read" id="schema_entity_read"></a> 
 
 # schema\_entity\_read() 
 
@@ -899,7 +884,6 @@ example output:
 
   
 
-<a name="schema_field_delete" id="schema_field_delete"></a> 
 
 # schema\_field\_delete() 
 
@@ -946,7 +930,6 @@ example output:
 
   
 
-<a name="schema_field_update" id="schema_field_update"></a> 
 
 # schema\_field\_update() 
 
@@ -994,13 +977,12 @@ example output:
 
   
 
-<a name="schema_field_create" id="schema_field_create"></a> 
 
 # schema\_field\_create() 
 
 ### Description 
 
-> string schema\_field\_create(string *entity_type*, string *field_type,* string *display_name,* dict *properties*) <div>
+> string schema\_field\_create(string *entity_type*, string *field_type,* string *display_name,* dict *properties*) 
   Create a field of specified type on specified Asset.
 
 ### Parameters
