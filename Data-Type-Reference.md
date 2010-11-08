@@ -5,7 +5,7 @@
 [  
   {  
     'type': 'HumanUser' | 'Group',  
-    'id': `int`,  
+    'id': int,  
     ...  
   },  
   ...  
@@ -54,8 +54,8 @@
 **Value**: `{dictionary}` | `None`  
 ```python
 {  
-  'type': `"string"`,  
-  'id': `int`,  
+  'type': "string",  
+  'id': int,  
   ...  
 }
 ```
@@ -86,8 +86,8 @@
 ```python
 [  
   {  
-    'type': `"string"`,  
-    'id': `int`,  
+    'type': "string",  
+    'id': int,  
     ...  
   },  
   ...  
@@ -159,34 +159,34 @@
 **Value**: `{dictionary}` | `None`  
 ```python
 {  
-  'content_type': `"string"`, 
-  'link_type': `"string"` 'local' | 'url' | 'upload',  
-  'name': `"string"`,  
-  'url': `"string"` 
+  'content_type': "string", 
+  'link_type': "local" | "url" | "upload",  
+  'name': "string",  
+  'url': "string" 
 }
 ```
 
-**Local Files** (additional keys exist for local file links)
-**Value**: `{dictionary} | `None`  
+**Local Files** (additional keys exist for local file links)  
+**Value**: `{dictionary}` | `None`  
 ```python
 {  
-  'content_type': `"string"`, 
-  'link_type': `"string"` 'local',  
-  'local_path': `"string"` | `None`, 
-  'local\_path\_linux': `"string"` | `None`, 
-  'local\_path\_mac': `"string"` | `None`, 
-  'local\_path\_windows': `"string"` | `None`, 
-  'local_storage': `{dictionary}`, 
-  'name': `"string"`,  
-  'url': `"string"`, 
+  'content_type': "string", 
+  'link_type': "local",  
+  'local_path': "string" | None, 
+  'local_path_linux': "string" | None, 
+  'local_path_mac': "string" | None, 
+  'local_path_windows': "string" | None, 
+  'local_storage': {dictionary}, 
+  'name': "string",  
+  'url': "string", 
 }
 ```
 
 API versions < v3.0.3:
 ```
 {  
-  'url': `"string"`,  
-  'name': `"string"`,  
-  'content_type': `"string"`
+  'url': "string",  
+  'name': "string",  
+  'content_type': "string"
 }
 ```
