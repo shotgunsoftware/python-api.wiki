@@ -33,6 +33,18 @@
 
 #### 'relation' comparison operators grouped by data type: 
 
+
+    addressing	                'is'    
+							    'is_not'  
+							    'contains'  
+							    'not_contains'  
+							    'in'  
+							    'type_is'  
+							    'type_is_not'  
+							    'name_contains'  
+							    'name_not_contains'  
+							    'name_starts_with'  
+							    'name_ends_with'  
       
     checkbox                    'is'  
     							'is_not'  
@@ -117,20 +129,9 @@
 							    'ends_with'  
 							    'in'  
       
-    multi_entity                'is' ** Note:  this parameter, when used on multi_entity functions as you would expect 'contains' to function  
+    multi_entity                'is' ** Note:  when used on multi_entity, this functions as 
+												you would expect 'contains' to function  
 							    'is_not'  
-							    'in'  
-							    'type_is'  
-							    'type_is_not'  
-							    'name_contains'  
-							    'name_not_contains'  
-							    'name_starts_with'  
-							    'name_ends_with'  
-      
-    note_address                'is'    
-							    'is_not'  
-							    'contains'  
-							    'not_contains'  
 							    'in'  
 							    'type_is'  
 							    'type_is_not'  
@@ -149,7 +150,7 @@
 							    'not_between'  
 							    'in'  
       
-    password                     ** Filtering by this data type field not supported  
+    password                    ** Filtering by this data type field not supported  
       
     percent                     'is'  
 							    'is_not'  
@@ -160,13 +161,15 @@
 							    'between'  
 							    'not_between'  
 							    'in'  
-      
+	
     serializable                ** Filtering by this data type field not supported  
       
     status_list                 'is'  
 							    'is_not'  
+
+	summary						** Filtering by this data type field not supported  
       
-    system_task_type            ** deprecated
+    system_task_type            ** deprecated in favor of Pipeline Steps which are treated as entity fields
 								'is' 
 							    'is_not'  
 							    'contains'  
