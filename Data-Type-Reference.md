@@ -16,13 +16,13 @@
 ```
 
 
-# checkbox
+## checkbox
 
 **Value**: `boolean`: `True` | `False`
 
 
 
-# currency
+## currency
 
 **Value**: `double` | `None`  
 **Range**: `-9999999999999.99, 9999999999999.99`
