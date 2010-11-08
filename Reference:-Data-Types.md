@@ -1,4 +1,4 @@
-# Data Type Reference
+# Reference: Data Types
 
 
 ## addressing
