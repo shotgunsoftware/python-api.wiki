@@ -5,7 +5,7 @@
 [  
 	{  
 		'type': 'HumanUser' | 'Group',  
-		'id': [int],  
+		'id': `int`,  
 		...  
 	},  
 	...  
@@ -28,7 +28,7 @@
 
 ### date
 
-**Value**: `string`: "YYYY-MM-DD" | `None`   
+**Value**: `string "YYYY-MM-DD"` | `None`   
 **Range**: Year must be >= 1970
 
 
@@ -44,7 +44,7 @@
 ### duration
 
 **Value**: `int` | `None` 
-**Range**: [-2147483648, 2147483647]  
+**Range**: `-2147483648`, `2147483647`  
 **Note**: Length of time, in minutes
 
 
@@ -54,7 +54,7 @@
 **Value**: `{dictionary}` | `None`  
 ```python
 {  
-	'type': `string`,  
+	'type': `"string"`,  
 	'id': `int`,  
 	...  
 }
@@ -70,13 +70,13 @@
 
 ### image
 
-**Value**: `string` | `None`  
+**Value**: `"string"` | `None`  
 
 
 
 ### list
 
-**Value**: `string` | `None`
+**Value**: `"string"` | `None`
 
 
 
@@ -86,7 +86,7 @@
 ```python
 [  
 	{  
-		'type': `string`,  
+		'type': `"string"`,  
 		'id': `int`,  
 		...  
 	},  
@@ -104,7 +104,7 @@
 
 ### password
 
-**Value**: `string` | `None`
+**Value**: `"string"` | `None`
 **Note**: returned values of password fields are replaced with '*******' for security
 
 
@@ -124,25 +124,25 @@
 
 ### status_list
 
-**Value**: `string` | `None`
+**Value**: `"string"` | `None`
 
 
 
 ### system\_task\_type (deprecated)
 
-**Value**: `string` | `None`
+**Value**: `"string"` | `None`
 
 
 
 ### tag_list
 
-**Value**: `[array]` of `string`
+**Value**: `[array]` of `"string"`
 
 
 
 ### text
 
-**Value**: `string` | `None`
+**Value**: `"string"` | `None`
 
 
 
@@ -159,10 +159,10 @@
 **Value**: `{dictionary}` | `None`  
 ```python
 {  
-	'content_type': `string`, 
-	'link_type': `string` 'local' | 'url' | 'upload',  
-	'name': `string`,  
-	'url': `string` 
+	'content_type': `"string"`, 
+	'link_type': `"string"` 'local' | 'url' | 'upload',  
+	'name': `"string"`,  
+	'url': `"string"` 
 }
 ```
 
@@ -170,23 +170,23 @@
 **Value**: `{dictionary} | `None`  
 ```python
 {  
-	'content_type': `string`, 
-	'link_type': `string` 'local',  
-	'local_path': `string` | `None`, 
-	'local\_path\_linux': `string` | `None`, 
-	'local\_path\_mac': `string` | `None`, 
-	'local\_path\_windows': `string` | `None`, 
+	'content_type': `"string"`, 
+	'link_type': `"string"` 'local',  
+	'local_path': `"string"` | `None`, 
+	'local\_path\_linux': `"string"` | `None`, 
+	'local\_path\_mac': `"string"` | `None`, 
+	'local\_path\_windows': `"string"` | `None`, 
 	'local_storage': `{dictionary}`, 
-	'name': `string`,  
-	'url': `string`, 
+	'name': `"string"`,  
+	'url': `"string"`, 
 }
 ```
 
 API versions < v3.0.3:
 ```
 {  
-	'url': `string`,  
-	'name': `string`,  
-	'content_type': `string`
+	'url': `"string"`,  
+	'name': `"string"`,  
+	'content_type': `"string"`
 }
 ```
