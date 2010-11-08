@@ -1,7 +1,7 @@
 ### addressing
 
-**Value**: [array] of [dictionary]  
-[  
+**Value**: `[array]` of `[dictionary]`  
+```[  
 {  
 'type': 'HumanUser' | 'Group',  
 'id': [int],  
@@ -9,7 +9,7 @@
 },  
 ...  
 ]
-
+```
 
 
 ### checkbox
