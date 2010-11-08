@@ -1,4 +1,4 @@
-### addressing
+# addressing
 
 **Value**: `[array]` of `{dictionary}`  
 ```python
@@ -13,27 +13,27 @@
 ```
 
 
-### checkbox
+# checkbox
 
 **Value**: `boolean`: `True` | `False`
 
 
 
-### currency
+# currency
 
 **Value**: `double` | `None`  
 **Range**: `-9999999999999.99, 9999999999999.99`
 
 
 
-### date
+# date
 
 **Value**: `string "YYYY-MM-DD"` | `None`   
 **Range**: Year must be >= 1970
 
 
 
-### date_time
+# date_time
 
 **Value**: `datetime` object | `None`  
 **Range**: Year must be >= 1970  
@@ -41,7 +41,7 @@
 
 
 
-### duration
+# duration
 
 **Value**: `int` | `None` 
 **Range**: `-2147483648`, `2147483647`  
@@ -49,7 +49,7 @@
 
 
 
-### entity
+# entity
 
 **Value**: `{dictionary}` | `None`  
 ```python
@@ -61,26 +61,26 @@
 ```
 
 
-### float
+# float
 
 **Value**: `double` | `None`  
 **Range**: `-999999999.999999`, `999999999.999999`
 
 
 
-### image
+# image
 
 **Value**: `"string"` | `None`  
 
 
 
-### list
+# list
 
 **Value**: `"string"` | `None`
 
 
 
-### multi_entity
+# multi_entity
 
 **Value**: `[array]` of `{dictionary}`  
 ```python
@@ -95,58 +95,58 @@
 ```
 
 
-### number
+# number
 
 **Value**: `int` | `None`  
 **Range**: `-2147483648`, `2147483647`
 
 
 
-### password
+# password
 
 **Value**: `"string"` | `None`
 **Note**: returned values of password fields are replaced with '*******' for security
 
 
 
-### percent
+# percent
 
 **Value**: `int` | `None`  
 **Range**: `-2147483648`, `2147483647`
 
 
 
-### serializable
+# serializable
 
 **Value**: `{dictionary}` | `None`
 
 
 
-### status_list
+# status_list
 
 **Value**: `"string"` | `None`
 
 
 
-### system\_task\_type (deprecated)
+# system\_task\_type (deprecated)
 
 **Value**: `"string"` | `None`
 
 
 
-### tag_list
+# tag_list
 
 **Value**: `[array]` of `"string"`
 
 
 
-### text
+# text
 
 **Value**: `"string"` | `None`
 
 
 
-### timecode
+# timecode
 
 **Value**: `int` | `None`  
 **Range**: `-2147483648`, `2147483647`  
@@ -154,7 +154,7 @@
 
 
 
-### url (file/link field)
+# url (file/link field)
 
 **Value**: `{dictionary}` | `None`  
 ```python
