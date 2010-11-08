@@ -43,27 +43,27 @@ Available API methods
 
 ### Description 
 
-> dict **Shotgun**(string *base_url*, string *script_name*, string *api_key*, string *api_ver*, boolean *convert\_datetimes\_to_utc*, string *http_proxy*)    
+> `dict` **Shotgun**(`string` *base_url*, `string` *script_name*, `string` *api_key*, `string` *api_ver*, `boolean` *convert\_datetimes\_to_utc*, `string` *http_proxy*)    
 Constructor to create a new Shotgun instance. 
 
 ### Parameters 
 
-*   **base_url** (*required*)  
+*   `string` **base_url** (*required*)  
     This is the url of the Shotgun server. Make sure you include the 'http:' ('https:' if you are using SSL). Do not include the trailing slash. Example: http://example.shotgunstudio.com. 
-*   **script_name** (*default=None*)  
+*   `string` **script_name** (*default=None*)  
     The name of the script as defined on the Scripts page in Shotgun (see [setup](https://shotgunsoftware.zendesk.com/forums/31279/entries/21646 Set up Shotgun for API Access) ). 
-*   **api_key** (*default=None*)  
+*   `string` **api_key** (*default=None*)  
     The api_key this script will use for communicating with the Shotgun server. 
-*   **api_ver** (*default='api3'*)  
+*   `string` **api_ver** (*default='api3'*)  
     The API version to use. This is useful for when we upgrade the Shotgun API, you can incrementally update your scripts to take advantage of the new version of the API one by one. 
-*   **convert\_datetimes\_to_utc** (*default=True*)  
-    Automatically have the API convert datetimes between local time and UTC. Datetimes are stored in the database in UTC. If this is enabled, it will use local machine settings for timezone and daylight saving time to convert to and from UTC. Make sure they are correct. It is disabled by default to maintain consistency with past versions. 
-*   **http_proxy** (*default=None*)  
+*   `boolean` **convert\_datetimes\_to_utc** (*default=True*)  
+    Automatically have the API convert datetimes between local time and UTC. Datetimes are stored in the database in UTC. If this is enabled, it will use local machine settings for timezone and daylight saving time to convert to and from UTC. Make sure they are correct. It is disabled by default to ma`int`ain consistency with past versions. 
+*   `string` **http_proxy** (*default=None*)  
     URL of your proxy server, like http://10.0.0.1:8080 
 
 ### Returns 
 
-*   A (dict) Shotgun object 
+*   `dict` A Shotgun object 
 
 ### Usage Example 
 
@@ -81,42 +81,42 @@ sg = Shotgun(SERVER_PATH, SCRIPT_USER, SCRIPT_KEY)
 
 ### Description 
 
-> list **find**(string *entity_type*, list *filters*, list *fields*, array *order*, string *filter_operator*, int *limit*, boolean *retired_only*)   
+> `list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*)   
 Find entities 
 
 ### Parameters 
 
-*   **entity_type** (*required*)  
+*   `string` **entity_type** (*required*)  
     The entity type to find (in CamelCase format). Example: MocapTake. 
-*   **filters** (*required*)  
-    An array of array conditions used to filter the find query. You can find the [reference for filter values here][17].  
+*   `list` **filters** (*required*)  
+    An array of array conditions used to filter the find query. You can find the [reference for filter values here][filter syntax].  
     *   Each condition should be in the format [ column_name, operator, value1(, value2) ] defined as the following: 
-    *   column\_name (string):  The system name of the column (not the display name) Examples: “code”, “sg\_asset_type”. 
-    *   operator (string):  the operator as it appears in the query builder. Examples: “is”, “is\_not”, "between", “in\_last”. 
+    *   column\_name (`string`):  The system name of the column (not the display name) Examples: “code”, “sg\_asset_type”. 
+    *   operator (`string`):  the operator as it appears in the query builder. Examples: “is”, “is\_not”, "between", “in\_last”. 
     *   value (mixed):  The value to compare the column on. 
-    *   value2 (optional for some operators) (int): The second value for column comparison. This value is specified for operators such as ”between”. 
-*   **fields** (*default="id"*)  
+    *   value2 (optional for some operators) (`int`): The second value for column comparison. This value is specified for operators such as ”between”. 
+*   `list` **fields** (*default="id"*)  
     The column fields to return for the entities. 
-    *   These are the internal codes for the columns like sg\_asset\_type not ”Asset Type”. 
-*   **order** (*default=[]*)  
-    Order results using the provided column and direction string attributes. 
-    *   The order parameter takes an array of dict objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc'}, {'field_name':'id','direction':'desc'}]. 
+    *   These are the `int`ernal codes for the columns like sg\_asset\_type not ”Asset Type”. 
+*   `list` **order** (*default=[]*)  
+    Order results using the provided column and direction `string` attributes. 
+    *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc'}, {'field_name':'id','direction':'desc'}]. 
     *   The default will return the records in whatever order the database returns them by default. 
-*   **filter_operator** (*default="all"*)  
+*   `string` **filter_operator** (*default="all"*)  
     Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query. 
-*   **limit** (*default=0*)  
+*   `int` **limit** (*default=0*)  
     Limit the number of results returned. 
     *   A value of 0 will not limit the results. 
-*   **boolean retired_only** (*default=False*)  
+*   `boolean` **retired_only** (*default=False*)  
     Return only retired entities. 
     *   By default find() returns ONLY active entities. 
     *   There is no way to return both active and retired entities in the same query. 
 
- [17]: https://shotgunsoftware.zendesk.com/forums/33500/entries/38359
+ [filter syntax]: https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Filter-Syntax
 
 ### Returns 
 
-*   An (array) of dict objects containing key/value pairs for each column specified in the fields parameter. Returns a minimum of the 'id' and 'type' fields representing the entity type and id of the record(s) returned. For fields that represent links to other entities, the value will be a dict object defining the entity with id, name, type, and valid attributes. 
+*   `list` of `dict` objects containing key/value pairs for each column specified in the fields parameter. Returns a minimum of the 'id' and 'type' fields representing the entity type and id of the record(s) returned. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes. 
 
 ### Usage Example 
 
@@ -161,33 +161,33 @@ example output:
 
 ### Description 
 
-> list **find_one**(string *entity_type*, list *filters*, [list *fields*, array *order*, string *filter_operator*)
+> `list` **find_one**(`string` *entity_type*, `list` *filters*, [`list` *fields*, `list` *order*, `string` *filter_operator*)
  Find one entity. This is a wrapper for find() with a limit=1. 
 
 ### Parameters 
 
-*   **entity_type** (*required*)  
+*   `string` **entity_type** (*required*)  
     The entity type to find (in CamelCase format).  Example: MocapTake. 
-*   **filters** (*required*)  
-    An array of array conditions used to filter the find query.   You can find the [reference for filter values here][17].  
+*   `list` **filters** (*required*)  
+    An array of array conditions used to filter the find query.   You can find the [reference for filter values here][filter syntax].  
     *   Each condition should be in the format [ column_name, operator, value1(, value2) ] defined as the following: 
-    *   column\_name (string): The system name of the column (not the display name).   Examples: “code”, “sg\_asset_type”. 
-    *   operator (string):  The operator as it appears in the query builder.  Examples: “is”, “is\_not”, "between", “in\_last”. 
+    *   column\_name (`string`): The system name of the column (not the display name).   Examples: “code”, “sg\_asset_type”. 
+    *   operator (`string`):  The operator as it appears in the query builder.  Examples: “is”, “is\_not”, "between", “in\_last”. 
     *   value (mixed):  The value to compare the column on. 
-    *   value2 (optional for some operators) (int):  The second value for column comparison. This value is specified for operators such as ”between”. 
-*   **fields** (*default="id"*)  
+    *   value2 (optional for some operators) (`int`):  The second value for column comparison. This value is specified for operators such as ”between”. 
+*   `list` **fields** (*default="id"*)  
     The column fields to return for the entities. 
-    *   These are the internal codes for the columns like sg\_asset\_type not ”Asset Type”. 
-*   **order** (*default=[]*)  
-    Order results using the provided column and direction string attributes. 
-    *   The order parameter takes an array of dict objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc', {'field_name':'id','direction':'desc'}]. 
+    *   These are the `int`ernal codes for the columns like sg\_asset\_type not ”Asset Type”. 
+*   `list` **order** (*default=[]*)  
+    Order results using the provided column and direction `string` attributes. 
+    *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc', {'field_name':'id','direction':'desc'}]. 
     *   The default will return the records in whatever order the database returns them by default. 
-*   **filter_operator** (*default="all"*)  
+*   `string` **filter_operator** (*default="all"*)  
     Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query. 
 
 ### Returns 
 
-*   A (dict) object containing key/value pairs for each column specified in the fields parameter. Returns a minimum of the 'id' and 'type' fields representing the entity type and id of the record returned. For fields that represent links to other entities, the value will be a dict object defining the entity with id, name, type, and valid attributes. Note that this differs from find() which returns an array of dicts. 
+*   `dict` object containing key/value pairs for each column specified in the fields parameter. Returns a minimum of the 'id' and 'type' fields representing the entity type and id of the record returned. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes. Note that this differs from find() which returns an array of `dict`s. 
 
 ### Usage Example 
 
@@ -213,7 +213,7 @@ else:
 
 example output: 
 
-> {'code': 'Gopher', 'id': 32, 'sg\_status\_list': 'ip', 'type': 'Asset'} 
+> {'code': 'Gopher', 'id': 32, 'sg\_status\_`list`': 'ip', 'type': 'Asset'} 
 
 
 
@@ -222,21 +222,21 @@ example output:
 
 ### Description 
 
-> dict **create**(string *entity_type*, dict *data*) 
+> `dict` **create**(`string` *entity_type*, `dict` *data*) 
   Create a new entity. 
 
 ### Parameters 
 
-*   **entity_type** (*required*)  
+*   `string` **entity_type** (*required*)  
     The entity type to create (in CamelCase format). Example: MocapTake 
-*   **data** (*required*)  
-    A dict of key/value pairs where key is the column name and value is the value to set for that column. Note that most entities require the project (dict) parameter that designates the project this entity belongs to. 
-*   **return_fields** (*optional*)  
+*   `dict` **data** (*required*)  
+    A `dict` of key/value pairs where key is the column name and value is the value to set for that column. Note that most entities require the project (`dict`) parameter that designates the project this entity belongs to. 
+*   `list` **return_fields** (*optional*)  
     An array of field names to be returned, in addition to ones being sent in the **data** param. 
 
 ### Returns 
 
-*   A (dict) object containing key/value pairs for each column specified in the fields parameter. For fields that represent links to other entities, the value will be a dict object defining the entity with id, name, type, and valid attributes. Note that this differs from find() which returns an array of dicts. 
+*   `dict` object containing key/value pairs for each column specified in the fields parameter. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes. Note that this differs from find() which returns an array of `dict`s. 
 
 ### Usage Example 
 
@@ -264,7 +264,7 @@ example output:
 >    'project': {'type':'Project','id':project_id},  
 >    'code':'JohnnyApple\_Design01\_FaceFinal',  
 >    'description': 'fixed rig per director final notes',  
->    'sg\_status\_list':'rev',  
+>    'sg\_status\_`list`':'rev',  
 >    'entity': {'type':'Asset','id':123},  
 >    'user': {'type':'User','id':'165'},   'type': 'Version',  
 > }  
@@ -278,21 +278,21 @@ example output:
 
 ### Description 
 
-> dict **update**(string *entity_type*, int *entity_id*, dict *data*) 
+> `dict` **update**(`string` *entity_type*, `int` *entity_id*, `dict` *data*) 
 Update specified entity columns with paired values. 
 
 ### Parameters 
 
-*   **entity_type** (*required*)  
+*   `string` **entity_type** (*required*)  
     The entity type to update (in CamelCase format). Example: Asset. 
-*   **entity_id** (*required*)  
+*   `int` **entity_id** (*required*)  
     The specific entity id to update. 
-*   **data** (*required*)  
-    A dict of key/value pairs where key is the column name and value is the value to set for that column. 
+*   `dict` **data** (*required*)  
+    key/value pairs where key is the column name and value is the value to set for that column. 
 
 ### Returns 
 
-*   A (dict) entity object with updated values. 
+*   `dict` entity object with updated values. 
 
 ### Usage Example 
 
@@ -319,7 +319,7 @@ example output:
 
 > {'type': 'Shot',  
 >  'id': 55,  
->  'sg\_status\_list': 'rev',  
+>  'sg\_status\_`list`': 'rev',  
 >  'shots': [{'id': 40435, 'name': '100_010', 'type': 'Shot', 'valid': 'valid'},  
 >            {'id': 40438, 'name': '100_040', 'type': 'Shot', 'valid': 'valid'},  
 >            {'id': 40441, 'name': '100_070', 'type': 'Shot', 'valid': 'valid'}]  
@@ -334,19 +334,19 @@ example output:
 
 ### Description 
 
-> boolean **delete**(string *entity_type*, int *entity_id*) 
+> `boolean` **delete**(`string` *entity_type*, `int` *entity_id*) 
 Retires the entity matching entity\_type and entity\_id. 
 
 ### Parameters 
 
-*   **entity_type** (*required*)  
+*   `string` **entity_type** (*required*)  
     The type of entity to delete (in CamelCase format). Example: Asset. 
-*   **entity_id** (*required*)  
+*   `int` **entity_id** (*required*)  
     The id of the specific entity to delete. 
 
 ### Returns 
 
-*   A (bool) True if entity was deleted successfully. 
+*   `boolean` True if entity was deleted successfully. 
 
 ### Usage Example 
 
@@ -370,19 +370,19 @@ example output:
 
 ### Description 
 
-> boolean **revive**(string *entity_type*, int *entity_id*) 
+> `boolean` **revive**(`string` *entity_type*, `int` *entity_id*) 
 Revives (un-deletes) the entity matching entity\_type and entity\_id. 
 
 ### Parameters 
 
-*   **entity_type** (*required*)  
+*   `string` **entity_type** (*required*)  
     The type of entity to revive (in CamelCase format). Example: Asset. 
-*   **entity_id** (*required*)  
+*   `int` **entity_id** (*required*)  
     The id of the specific entity to revive. 
 
 ### Returns 
 
-*   A (bool) True if entity was revived successfully. False if the entity was already revived.
+*   `boolean` True if entity was revived successfully. False if the entity was already revived.
 
 ### Usage Example 
 
@@ -406,46 +406,46 @@ example output:
 
 ### Description 
 
-> list **batch**(list *requests*) 
+> `list` **batch**(`list` *requests*) 
 Make a batch request of several create, update, and/or delete calls at one time. This is for performance when making large numbers of requests, as it cuts down on the overhead of roundtrips to the server and back. All requests are performed within a transaction, and if any request fails, all of them will be rolled back. 
 
 ### Parameters 
 
-*   **requests** (*required*)  
-    A list of dictionaries, that are the requests to be batched. The required keys of the dictionary for each request type are similar to what you pass to the non-batched methods, with the addition of a **request_type** key to specify which type of request it is. 
+*   `list` **requests** (*required*)  
+    A `list` of `dict`s, that are the requests to be batched. The required keys of the `dictionary for each request type are similar to what you pass to the non-batched methods, with the addition of a **request_type** key to specify which type of request it is. 
     *   create: 
-        *   **request_type** (*required*)  
+        *   `string` **request_type** (*required*)  
             The type of request this is. Example: create 
-        *   **entity_type** (*required*)  
+        *   `string` **entity_type** (*required*)  
             The entity type to create (in CamelCase format). Example: MocapTake 
-        *   **data** (*required*)  
-            A dict of key/value pairs where key is the column name and value is the value to set for that column. Note that most entities require the project (dict) parameter that designates the project this entity belongs to. 
+        *   `dict` **data** (*required*)  
+            A `dict` of key/value pairs where key is the column name and value is the value to set for that column. Note that most entities require the project (`dict`) parameter that designates the project this entity belongs to. 
     *   update: 
-        *   **request_type** (*required*)  
+        *   `string` **request_type** (*required*)  
             The type of request this is. Example: update 
-        *   **entity_type** (*required*)  
+        *   `string` **entity_type** (*required*)  
             The entity type to update (in CamelCase format). Example: Asset. 
-        *   **entity_id** (*required*)  
+        *   `int` **entity_id** (*required*)  
             The specific entity id to update. 
-        *   **data** (*required*)  
-            A dict of key/value pairs where key is the column name and value is the value to set for that column. 
+        *   `dict` **data** (*required*)  
+            A `dict` of key/value pairs where key is the column name and value is the value to set for that column. 
     *   delete: 
-        *   **request_type** (*required*)  
+        *   `string` **request_type** (*required*)  
             The type of request this is. Example: delete 
-        *   **entity_type** (*required*)  
+        *   `string` **entity_type** (*required*)  
             The type of entity to delete (in CamelCase format). Example: Asset. 
-        *   **entity_id** (*required*)  
+        *   `int` **entity_id** (*required*)  
             The id of the specific entity to delete. 
 
 ### Returns 
 
-*   A (list) object containing dictionaries, with the results of each batched request in the same order they were passed to the batch method. The return values for each request are the same as for their non-batched methods: 
+*   `list` containing `dict`ionaries, with the results of each batched request in the same order they were passed to the batch method. The return values for each request are the same as for their non-batched methods: 
     *   create: 
-        *   A (dict) object containing key/value pairs for each column specified in the **data** parameter. 
+        *   `dict` object containing key/value pairs for each column specified in the **data** parameter. 
     *   update: 
-        *   A (dict) object containing key/value pairs for each column specified in the **data** parameter. 
+        *   `dict` object containing key/value pairs for each column specified in the **data** parameter. 
     *   delete: 
-        *   A (bool) True if entity was deleted successfully 
+        *   `boolean` True if entity was deleted successfully 
 
 ### Usage Examples 
 
@@ -453,7 +453,7 @@ Make a batch request of several create, update, and/or delete calls at one time.
 # ----------------------------------------------
 # Make a bunch of shots
 # ----------------------------------------------
-batch_data = list()
+batch_data = `list`()
 for i in range(1,100):
 	data = {
 		"code":"shot_%04d" % i,
@@ -504,27 +504,27 @@ example output:
 
 ### Description 
 
-> None **upload**(string *entity_type*, int *entity_id*, string *path*, [string *field_name*, string *display_name,* string *tag_list*]) 
+> None **upload**(`string` *entity_type*, `int` *entity_id*, `string` *path*, [`string` *field_name*, `string` *display_name,* `string` *tag_list*]) 
 Uploads a file from a local directory and links it to a specified entity. Optionally assign the file to a specific field. Optionally create a display name for the label. 
 
 ### Parameters 
 
-*   **entity_type** (*required*)  
+*   `string` **entity_type** (*required*)  
     The entity type to link the uploaded file to (in CamelCase format). Example: MocapTake. 
-*   **entity_id** (*required*)  
+*   `int` **entity_id** (*required*)  
     The id of the specific entity to link the uploaded file to. 
-*   **path** (*required*)  
+*   `string` **path** (*required*)  
     The full path to the local file to upload. 
-*   **field_name** (*default="sg_attachment"*)  
+*   `string` **field_name** (*default="sg_attachment"*)  
     Optional name of the field within Shotgun to assign the file to.  Must be a field of type File/Link. 
-*   **display_name** (*default=None*)  
+*   `string` **display_name** (*default=None*)  
     Optional text to display as the link to the file. The default is the original file name. 
-*   **tag_list** (*default=None*)  
-    Optional comma separated string of tags to attach to the File entity when it is created in Shotgun. 
+*   `string` **tag_list** (*default=None*)  
+    Optional comma separated `string` of tags to attach to the File entity when it is created in Shotgun. 
 
 ### Returns 
 
-*   The (int) containing the id of the Attachment created by the upload if it was successful. An error is raised if not. 
+*   `int` id of the Attachment created by the upload if it was successful. An error is raised if not. 
 
 ### Usage Example 
 
@@ -550,21 +550,21 @@ example output:
 
 ### Description 
 
-> None **upload_thumbnail**(string *entity_type*, int *entity_id*, string *path*) 
+> None **upload_thumbnail**(`string` *entity_type*, `int` *entity_id*, `string` *path*) 
 Uploads a file from a local directory and assigns it as the thumbnail for the specified entity. 
 
 ### Parameters 
 
-*   **entity_type** (*required*)  
+*   `string` **entity_type** (*required*)  
     The entity type to link the thumbnail to (in CamelCase format). Example: MocapTake. 
-*   **entity_id** (*required*)  
+*   `int` **entity_id** (*required*)  
     The id of the specific entity to link the thumbnail to. 
-*   **path** (*required*)  
+*   `string` **path** (*required*)  
     The full path to the local thumbnail file to upload. 
 
 ### Returns 
 
-*   The (Int) id of the Attachment entity that was created for the image if thumbnail was uploaded successfully. An error is raised if not. 
+*   `int` id of the Attachment entity that was created for the image if thumbnail was uploaded successfully. An error is raised if not. 
 
 ### Usage Example 
 
@@ -590,17 +590,17 @@ example output:
 
 ### Description 
 
-> Binary **download_attachment**(int *entity_id*) 
+> `Binary` **download_attachment**(`int` *entity_id*) 
 Returns binary content of Attachment entity with specified id. 
 
 ### Parameters 
 
-*   **entity_id** (*required*)  
+*   `int` **entity_id** (*required*)  
     The id of the Attachment to download. 
 
 ### Returns 
 
-*   The (binary) content of the Attachment entity. 
+*   `binary` content of the Attachment entity. 
 
 ### Usage Example 
 
@@ -626,7 +626,7 @@ example output:
 
 ### Description 
 
-> array **schema_read**() 
+> `list` **schema_read**() 
 Returns properties for all fields for all entities. 
 
 ### Parameters 
@@ -635,7 +635,7 @@ Returns properties for all fields for all entities.
 
 ### Returns 
 
-*   A (nested array - see example output below) dict object containing a key/value pair for all fields of all entity types.  Properties that are 'editable': True, can be updated using the schema\_field\_update method.  
+*   `dict` A (nested) `dict` object containing a key/value pair for all fields of all entity types.  Properties that are 'editable': True, can be updated using the schema\_field\_update method.  
 
 ### Usage Example 
 
@@ -689,19 +689,19 @@ example output (edited for brevity):
 
 ### Description 
 
-> array **schema\_field\_read**(string *entity_type*, string *field_name*) 
+> `list` **schema\_field\_read**(`string` *entity_type*, `string` *field_name*) 
 Returns properties for a specified field (or all fields if none is specified) for the specified entity. 
 
 ### Parameters 
 
-*   **entity_type** (*required*)  
+*   `string` **entity_type** (*required*)  
     The entity type to find (in CamelCase format). Example: HumanUser. 
-*   **field_name** (*optional*)  
+*   `string` **field_name** (*optional*)  
     Specifies the field you want.  If this parameter is excluded,  data structures of \*all\* fields will be returned. 
 
 ### Returns 
 
-*   A (nested array - see example output below) dict object containing a key/value pair for the field\_name specified and its properties, or if no field\_name is specified, for all the fields of the entity\_type.  Properties that are 'editable': True, can be updated using the schema\_field_update method.  
+*   `dict` a (nested) `dict` object containing a key/value pair for the field\_name specified and its properties, or if no field\_name is specified, for all the fields of the entity\_type.  Properties that are 'editable': True, can be updated using the schema\_field_update method.  
 
 ### Usage Example 
 
@@ -732,7 +732,7 @@ example output:
 
 ### Note 
 
-Unlike how the results of a find() can be pumped into a create() or update(), the results of schema\_field\_read() are not compatible with the format used for schema\_field\_create() or schema\_field\_update(). If you need to pipe the results from schema\_field\_read() into a schema\_field\_create() or schema\_field\_update(), you will need to reformat the data in your script. 
+Unlike how the results of a find() can be pumped `int`o a create() or update(), the results of schema\_field\_read() are not compatible with the format used for schema\_field\_create() or schema\_field\_update(). If you need to pipe the results from schema\_field\_read() `int`o a schema\_field\_create() or schema\_field\_update(), you will need to reformat the data in your script. 
 
 
 
@@ -741,12 +741,12 @@ Unlike how the results of a find() can be pumped into a create() or update(), th
 
 ### Description 
 
-> array **schema\_entity\_read()** 
+> `list` **schema\_entity\_read()** 
 Returns all active entities and their display names. 
 
 ### Returns 
 
-*   A (nested array - see example output below) dict object containing key/value containing the names and display names for all active entities. 
+*   `dict` a (nested) `dict` object containing key/value containing the names and display names for all active entities. 
 
 ### Usage Example 
 
@@ -813,19 +813,19 @@ example output:
 
 ### Description 
 
-> boolean **schema\_field\_delete**(string *entity_type*, string *field_name*) 
+> `boolean` **schema\_field\_delete**(`string` *entity_type*, `string` *field_name*) 
 Will delete the field specified for the entity specified. 
 
 ### Parameters 
 
-*   **entity_type** (*required*)  
+*   `string` **entity_type** (*required*)  
     The entity type to find (in CamelCase format). Example: HumanUser. 
-*   **field_name** (*required*)  
+*   `string` **field_name** (*required*)  
     The specific field to be deleted, must be the system name. 
 
 ### Returns 
 
-*   A (boolean) object "True" if successful. 
+*   `boolean` True if successful. 
 
 ### Usage Example 
 
@@ -849,23 +849,23 @@ example output:
 
 ### Description 
 
-> boolean **schema\_field\_update**(string *entity_type*, string *field_name*, dict *properties*) 
-Updates the specified properties for the specified field on the specified entity.   Note that although the property name may be the key in a nested dictionary, like 'summary_default', it is treated no differently than keys that are up one level, like 'description'.  See [example output][18] of schema\_field\_read(). 
+> `boolean` **schema\_field\_update**(`string` *entity_type*, `string` *field_name*, `dict` *properties*) 
+Updates the specified properties for the specified field on the specified entity.   Note that although the property name may be the key in a nested `dict`ionary, like 'summary_default', it is treated no differently than keys that are up one level, like 'description'.  See [example output][18] of schema\_field\_read(). 
 
  [18]: #schema_field_read_example_output
 
 ### Parameters 
 
-*   **entity_type** (*required*)  
+*   `string` **entity_type** (*required*)  
     The entity type to find (in CamelCase format). Example: HumanUser. 
-*   **field_name** (*required*)  
+*   `string` **field_name** (*required*)  
     Specifies the field you want. 
-*   **properties** (*required*)  
+*   `dict` **properties** (*required*)  
     A dictionary with key:value pairs where the key is the property to be updated and the value is the new value. 
 
 ### Returns 
 
-*   (boolean) "True" if successful. 
+*   `boolean` True if successful. 
 
 ### Usage Example 
 
@@ -890,37 +890,37 @@ example output:
 
 ### Description 
 
-> string schema\_field\_create(string *entity_type*, string *field_type,* string *display_name,* dict *properties*) 
+> `string` schema\_field\_create(`string` *entity_type*, `string` *field_type,* `string` *display_name,* `dict` *properties*) 
   Create a field of specified type on specified Asset.
 
 ### Parameters
 
-*	**entity_type** (*required*)
-	The entity type (in CamelCase format). Example: HumanUser.
-*	**field_type** (*required*)
-	The type of field you want to create.  Valid values are:
-   	*	checkbox
-   	*	currency
-   	*	date
-   	*	date_time
-   	*	duration
-   	*	entity
-   	*	float
-   	*	list
-   	*	number
-   	*	percent
-   	*	status_list
-   	*	text
-   	*	timecode
-   	*	url
-*	**display_name** (*required*)
-	Specifies the display name of the field you are creating.  The system name will be created from this display name and returned upon successful creation.
-*	**properties** (*optional*)
-	Use this to specify other field properties such as the 'description' or 'summary_default'.
+*	  `string` **entity_type** (*required*)
+	  The entity type (in CamelCase format). Example: HumanUser.
+*	  `string` **field_type** (*required*)
+	  The type of field you want to create.  Valid values are:
+     	*	checkbox
+     	*	currency
+     	*	date
+     	*	date_time
+     	*	duration
+     	*	entity
+     	*	float
+     	*	list
+     	*	number
+     	*	percent
+     	*	status_list
+     	*	text
+     	*	timecode
+     	*	url
+*	  `string` **display_name** (*required*)
+	  Specifies the display name of the field you are creating.  The system name will be created from this display name and returned upon successful creation.
+*	  `dict` **properties** (*optional*)
+	  Use this to specify other field properties such as the 'description' or 'summary_default'.
 
 ### Returns 
 
-*   A string object that contains the Shotgun system name for the new field. 
+*   `string` the Shotgun system name for the new field. 
 
 ### Usage Example 
 
