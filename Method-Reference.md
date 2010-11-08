@@ -1,21 +1,22 @@
 Available API methods 
 
-*   [Shotgun()][1] 
-*   [find()][2] 
-*   [find_one()][3] 
-*   [create()][4] 
-*   [update()][5] 
-*   [delete()][6] 
-*   [batch()][7] 
-*   [upload()][8] 
-*   [upload_thumbnail()][9] 
-*   [download_attachment()][10] 
-*   [schema_read()][11] 
-*   [schema\_field\_read()][12] 
-*   [schema\_entity\_read()][13] 
-*   [schema\_field\_delete()][14] 
-*   [schema\_field\_update()][15] 
-*   [schema\_field\_create()][16] 
+*   [Shotgun()](#shotgun)
+*   [find()](#find) 
+*   [find_one()](#find_one)
+*   [create()](#create) 
+*   [update()](#update)
+*   [delete()](#delete)
+*   [revive()](#revive)
+*   [batch()](#batch)
+*   [upload()](#upload)
+*   [upload_thumbnail()](upload_thumbnail) 
+*   [download_attachment()](#download_attachment) 
+*   [schema_read()](#schema_read)
+*   [schema\_field\_read()](#schema_field_read) 
+*   [schema\_entity\_read()](#schema_entity_read)
+*   [schema\_field\_delete()](#schema_field_delete) 
+*   [schema\_field\_update()](#schema_field_update)
+*   [schema\_field\_create()](#schema_field_create) 
 
  [1]: #shotgun
  [2]: #find
@@ -23,6 +24,7 @@ Available API methods
  [4]: #create
  [5]: #update
  [6]: #delete
+ [19]: #revive
  [7]: #batch
  [8]: #upload
  [9]: #upload_thumbnail
@@ -34,6 +36,9 @@ Available API methods
  [15]: #schema_field_update
  [16]: #schema_field_create
 
+
+
+<a name="shotgun"></a>
 # Shotgun() 
 
 ### Description 
@@ -62,8 +67,6 @@ Constructor to create a new Shotgun instance.
 
 ### Usage Example 
 
-  
-
 ```python
 from shotgun import Shotgun 
 SERVER_PATH = 'http://shotgun.examplestudio.com' # change this to https if your studio uses SSL
@@ -73,13 +76,7 @@ sg = Shotgun(SERVER_PATH, SCRIPT_USER, SCRIPT_KEY)
 ```
 
 
-  
-
-  
-
-  
-
-
+<a name="find"></a>
 # find() 
 
 ### Description 
@@ -123,8 +120,6 @@ Find entities
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
 # Get Character Assets in Sequence 100_FOO
@@ -147,9 +142,6 @@ else:
 
 ```
 
-
-  
-
 example output: 
 
 > Found 7 assets  
@@ -161,12 +153,10 @@ example output:
 >  {'code': 'Raccoon', 'id': 45, 'sg\_asset\_type': 'Character', 'type': 'Asset'},  
 >  {'code': 'Wet Gopher', 'id': 149, 'sg\_asset\_type': 'Character', 'type': 'Asset'}]  
 > 
-  
 
-  
 
-  
 
+<a name="find_one"></a>
 # find_one() 
 
 ### Description 
@@ -201,8 +191,6 @@ example output:
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
 # Find Character Asset
@@ -223,19 +211,13 @@ else:
 
 ```
 
-
-  
-
 example output: 
 
 > {'code': 'Gopher', 'id': 32, 'sg\_status\_list': 'ip', 'type': 'Asset'} 
-  
-
-  
-
-  
 
 
+
+<a name="create"></a>
 # create() 
 
 ### Description 
@@ -258,8 +240,6 @@ example output:
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
 # Create new Version 
@@ -278,9 +258,6 @@ pprint(version)
 
 ```
 
-
-  
-
 example output: 
 
 > {  
@@ -292,14 +269,10 @@ example output:
 >    'user': {'type':'User','id':'165'},   'type': 'Version',  
 > }  
 > 
-  
 
-  
 
-  
 
-  
-
+<a name="update"></a>
 
 # update() 
 
@@ -323,8 +296,6 @@ Update specified entity columns with paired values.
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
 # Update Asset: link asset to shots and update status
@@ -344,9 +315,6 @@ pprint(asset)
 
 ```
 
-
-  
-
 example output: 
 
 > {'type': 'Shot',  
@@ -357,12 +325,10 @@ example output:
 >            {'id': 40441, 'name': '100_070', 'type': 'Shot', 'valid': 'valid'}]  
 > }  
 > 
-  
 
-  
 
-  
 
+<a name="delete"></a>
 
 # delete() 
 
@@ -384,8 +350,6 @@ Retires the entity matching entity\_type and entity\_id.
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
 # Delete (retire) Asset
@@ -395,19 +359,49 @@ pprint(result)
 
 ```
 
-
-  
-
 example output: 
 
 > True 
   
 
-  
 
-  
+<a name="revive"></a>
+# revive() 
+
+### Description 
+
+> boolean **revive**(string *entity_type*, int *entity_id*) 
+Revives (un-deletes) the entity matching entity\_type and entity\_id. 
+
+### Parameters 
+
+*   **entity_type** (*required*)  
+    The type of entity to revive (in CamelCase format). Example: Asset. 
+*   **entity_id** (*required*)  
+    The id of the specific entity to revive. 
+
+### Returns 
+
+*   A (bool) True if entity was revived successfully. False if the entity was already revived.
+
+### Usage Example 
+
+```python
+# ----------------------------------------------
+# Revive (un-retire) Asset
+# ----------------------------------------------
+result = sg.revive("Asset",23)
+pprint(result)
+
+```
+
+example output: 
+
+> True 
 
 
+
+<a name="batch"></a>
 # batch() 
 
 ### Description 
@@ -455,8 +449,6 @@ Make a batch request of several create, update, and/or delete calls at one time.
 
 ### Usage Examples 
 
-  
-
 ```python
 # ----------------------------------------------
 # Make a bunch of shots
@@ -470,11 +462,7 @@ for i in range(1,100):
 	batch_data.append( {"request_type":"create","entity_type":"Shot","data":data} )
 pprint( sg.batch(batch_data) )
 
-
 ```
-
-
-  
 
 example output: 
 
@@ -489,7 +477,6 @@ example output:
 >   'project': {'id': 4, 'name': 'Demo Project', 'type': 'Project'}}]  
 > 
   
-
 ```python
 # ----------------------------------------------
 # All three types of requests in one batch!
@@ -504,23 +491,15 @@ pprint( sg.batch(requests) )
 
 ```
 
-
-  
-
 example output: 
 
 > [{'code': 'New Shot 1', 'type': 'Shot', 'id': 3723, 'project': {'id': 4, 'name': 'Demo Project', 'type': 'Project'}},  
 >  {'code': 'Changed 1', 'type': 'Shot', 'id': 3624},  
 >  True] 
-  
-
-  
-
-  
-
-  
 
 
+
+<a name="upload"></a>
 # upload() 
 
 ### Description 
@@ -549,8 +528,6 @@ Uploads a file from a local directory and links it to a specified entity. Option
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
 # Upload Latest Quicktime
@@ -562,19 +539,13 @@ print result
 
 ```
 
-
-  
-
 example output: 
 
 > 72 
-  
-
-  
-
-  
 
 
+
+<a name="upload_thumbnail"></a>
 # upload_thumbnail() 
 
 ### Description 
@@ -597,8 +568,6 @@ Uploads a file from a local directory and assigns it as the thumbnail for the sp
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
 # Upload Thumbnail
@@ -610,19 +579,13 @@ print result
 
 ```
 
-
-  
-
 example output: 
 
 > 36 
-  
-
-  
-
-  
 
 
+
+<a name="download_attachment"></a>
 # download_attachment() 
 
 ### Description 
@@ -641,8 +604,6 @@ Returns binary content of Attachment entity with specified id.
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
    # Download Attachment
@@ -652,19 +613,13 @@ Returns binary content of Attachment entity with specified id.
 
 ```
 
-
-  
-
 example output: 
 
 > None 
-  
-
-  
-
-  
 
 
+
+<a name="schema_read"></a>
 # schema_read() 
 
 ### **new in Shotgun version 1.11.8** 
@@ -684,8 +639,6 @@ Returns properties for all fields for all entities.
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
 # Get full Shotgun schema
@@ -694,10 +647,6 @@ result = sg.schema_read()
 pprint(result)
 
 ```
-
-
-  
-
 
 example output (edited for brevity): 
 
@@ -732,13 +681,10 @@ example output (edited for brevity):
 > ...  
 > ...  
 > } 
-  
-
-  
-
-  
 
 
+
+<a name="schema_field_read"></a>
 # schema\_field\_read() 
 
 ### Description 
@@ -759,8 +705,6 @@ Returns properties for a specified field (or all fields if none is specified) fo
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
 # Get schema for the 'shots' field on Asset
@@ -769,10 +713,6 @@ result = sg.schema_field_read('Asset','shots')
 pprint(result)
 
 ```
-
-
-  
-
 
 example output: 
 
@@ -794,11 +734,9 @@ example output:
 
 Unlike how the results of a find() can be pumped into a create() or update(), the results of schema\_field\_read() are not compatible with the format used for schema\_field\_create() or schema\_field\_update(). If you need to pipe the results from schema\_field\_read() into a schema\_field\_create() or schema\_field\_update(), you will need to reformat the data in your script. 
 
-  
-
-  
 
 
+<a name="schema_entity_read"></a>
 # schema\_entity\_read() 
 
 ### Description 
@@ -812,8 +750,6 @@ Returns all active entities and their display names.
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
 # Get all active entities and their display names
@@ -822,11 +758,6 @@ result = sg.schema_entity_read()
 pprint(result)
 
 ```
-
-
-  
-
-  
 
 example output: 
 
@@ -874,17 +805,10 @@ example output:
 >  'TimeLog': {'name': {'editable': False, 'value': 'Time Log'}},  
 >  'Tool': {'name': {'editable': False, 'value': 'Tool'}},  
 >  'Version': {'name': {'editable': False, 'value': 'Version'}}}  
->   
-> 
-  
-
-  
-
-  
-
-  
 
 
+
+<a name="schema_field_delete"></a>
 # schema\_field\_delete() 
 
 ### Description 
@@ -905,8 +829,6 @@ Will delete the field specified for the entity specified.
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------
 # Delete sg_temp_field on Asset
@@ -916,21 +838,13 @@ pprint(result)
 
 ```
 
-
-  
-
 example output: 
 
 > True 
-  
-
-  
-
-  
-
-  
 
 
+
+<a name="schema_field_update"></a>
 # schema\_field\_update() 
 
 ### Description 
@@ -955,8 +869,6 @@ Updates the specified properties for the specified field on the specified entity
 
 ### Usage Example 
 
-  
-
 ```python
 # ----------------------------------------------------------
 #  Update the display name, summary_defalut, and description
@@ -967,17 +879,13 @@ pprint(result)
 
 ```
 
-
 example output: 
 
 > True 
-  
-
-  
-
-  
 
 
+
+<a name="schema_field_create"></a>
 # schema\_field\_create() 
 
 ### Description 
@@ -987,7 +895,6 @@ example output:
 
 ### Parameters
 
-  
 *	**entity_type** (*required*)
 	The entity type (in CamelCase format). Example: HumanUser.
 *	**field_type** (*required*)
@@ -1011,12 +918,9 @@ example output:
 *	**properties** (*optional*)
 	Use this to specify other field properties such as the 'description' or 'summary_default'.
 
-
 ### Returns 
 
 *   A string object that contains the Shotgun system name for the new field. 
-
-  
 
 ### Usage Example 
 
@@ -1029,7 +933,6 @@ result = sg.schema_field_create("Asset", "text", "Complexity", properties)
 pprint(result)
 
 ```
-
 
 example output: 
 
