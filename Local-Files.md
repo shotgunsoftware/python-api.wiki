@@ -7,8 +7,8 @@ We added support for [[linking to local files|https://support.shotgunsoftware.co
 * Python API v3.0.3+
 * Shotgun v2.1.10+
 
-## Structure of file/link field values
-There is a new key to the dictionary that represents file/link fields called `link_type` which can be one of `['local', 'upload', 'url']`. This is to help determine what type of link value of the field is. For those values that are local file links, there are additional keys that are also available:
+## Structure of local file values
+There is a new key in the dictionary that represents file/link fields called `link_type` which can be one of `['local', 'upload', 'url']`. This is to help determine what type of link value of the field is. For local files this value is always `local` and there are additional keys that are available:
 
 * `content_type`: the mime-type of the associated local file. This is assigned automatically using a best-guess based on the file extension. You can override this by setting this explicitly.
 * `link_type`: 'local'
@@ -20,7 +20,7 @@ There is a new key to the dictionary that represents file/link fields called `li
 * `local_storage`: a dictionary representing which LocalStorage entity is applied for this local file link
 * `url`: a `file://` link provided for convenience pointing to the value in the `local_path`
 
-## Reading local file fields
+## Reading local file field values
 
 ```python
 fields = ['sg_uploaded_movie']
