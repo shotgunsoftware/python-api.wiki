@@ -17,7 +17,7 @@ There is a new key to the dictionary that represents file/link fields called `li
 * `local_path`: the full path to the file on the current platform. The Python API tries to determine the platform it is currently running on and then copies the value from the corresponding key above to this field for convenience.
 * `url`: a `file://` link provided for convenience pointing to the value in the `local_path`
 
-## Example find()
+## Reading local file fields
 
 ```python
 fields = ['sg_uploaded_movie']
@@ -26,19 +26,25 @@ result = sg.find('Version', [['id', 'is', 123]], fields)
 
 Returns:
 
-```
-{ 'id': 123
-  'sg_uploaded_movie': {'content_type': None, 
+```text
+{'id':123,
+ 'sg_uploaded_movie': { 'content_type': None,
                         'link_type': 'local', 
                         'name': 'my_test_movie.mov', 
-                        'local_path': '/Users/kp/Movies/escalator_action.mov/escalator_action.mov' 
-                        'local_path_linux': '/home/users/macusers/kp/Movies/escalator_action.mov/escalator_action.mov'
-                        'local_path_mac': '/Users/kp/Movies/escalator_action.mov/escalator_action.mov'
-                        'local_path_windows': 'M:\\macusers\kp\Movies\escalator_action.mov\escalator_action.mov'
+                        'local_path': '/Users/kp/Movies/testing/my_test_movie.mov' 
+                        'local_path_linux': '/home/users/macusers/kp/Movies/testing/my_test_movie.mov'
+                        'local_path_mac': '/Users/kp/Movies/testing/my_test_movie.mov'
+                        'local_path_windows': 'M:\\macusers\kp\Movies\testing\my_test_movie.mov'
                         'local_storage': {'id': 1,
                                           'name': 'Dailies Directories',
                                           'type': 'LocalStorage'},
-                        'url': 'file:///Users/kp/Movies/escalator_action.mov/escalator_action.mov'}, 
- 'type': 'Version'}    
-``` 
+                        'url': 'file:///Users/kp/Movies/testing/escalator_action.mov'}, 
+ 'type': 'Version'}
+```
+**Note:** When viewing results that include file/link fields with local file link values, all of the keys will be returned regardless of whether there are values in them. So in the above example, if there was no windows path set for the local storage, `local_path_windows` would be `None`.
+
+
+## Modifying local file fields
+
+
 
