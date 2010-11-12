@@ -10,11 +10,14 @@ We added support for [[linking to local files|https://support.shotgunsoftware.co
 ## Structure of file/link field values
 There is a new key to the dictionary that represents file/link fields called `link_type` which can be one of `['local', 'upload', 'url']`. This is to help determine what type of link value of the field is. For those values that are local file links, there are additional keys that are also available:
 
-* `file_storage`: a dictionary representing which LocalStorage entity is applied for this local file link
-* `local_path_mac`: full path to file on a Mac as defined by the LocalStorage (or None if no Mac path is set)
-* `local_path_linux`: full path to file on a Mac as defined by the LocalStorage (or None if no Linux path is set)
-* `local_path_windows`: full path to file on a Mac as defined by the LocalStorage (or None if no Windows path is set)
+* `content_type`: the mime-type of the associated local file. This is assigned automatically using a best-guess based on the file extension. You can override this by setting this explicitly.
+* `link_type`: 'local'
+* `name`: the display name of the local file.  This is set to the filename by default but can be overridden by setting this explicitly.
 * `local_path`: the full path to the file on the current platform. The Python API tries to determine the platform it is currently running on and then copies the value from the corresponding key above to this field for convenience.
+* `local_path_linux`: full path to file on a Mac as defined by the LocalStorage (or None if no Linux path is set)
+* `local_path_mac`: full path to file on a Mac as defined by the LocalStorage (or None if no Mac path is set)
+* `local_path_windows`: full path to file on a Mac as defined by the LocalStorage (or None if no Windows path is set)
+* `local_storage`: a dictionary representing which LocalStorage entity is applied for this local file link
 * `url`: a `file://` link provided for convenience pointing to the value in the `local_path`
 
 ## Reading local file fields
@@ -24,7 +27,7 @@ fields = ['sg_uploaded_movie']
 result = sg.find('Version', [['id', 'is', 123]], fields)
 ```
 
-Returns:
+result is:
 
 ```text
 {'id':123,
@@ -45,6 +48,30 @@ Returns:
 
 
 ## Modifying local file fields
+When setting a file/link field value to a local file, only the `local_path` is mandatory. Shotgun will automatically select the appropriate matching local storage for your file based on the path. You can optionally specify the `name` and `content_type` fields if you wish to override their defaults. Any other keys that are provided will be ignored.
 
+```python
+data = {'sg_uploaded_movie': {'local_path': '/Users/kp/Movies/testing/my_better_test_movie.mov',
+                              'name': 'Better Movie'}
+result = sg.update('Version', 123, data)
+```
 
+result is:
 
+```text`
+[{'id': 123,
+  'sg_uploaded_movie': {'content_type': 'video/quicktime',
+                        'link_type': 'local',
+                        'local_path': '/Users/kp/Movies/testing/my_better_test_movie.mov',
+                        'local_path_linux': '/home/users/macusers/kp/Movies/testing/my_better_test_movie.mov',
+                        'local_path_mac': '/Users/kp/Movies/testing/my_better_test_movie.mov',
+                        'local_path_windows': 'M:\\macusers\kp\Movies\testing\my_better_test_movie.mov',
+                        'local_storage': {'id': 1,
+                                          'name': 'Dailies Directories',
+                                          'type': 'LocalStorage'},
+                        'name': 'Better Movie',
+                        'url': 'file:///Users/kp/Movies/testing/my_better_test_movie.mov'},
+  'type': 'Version'}]
+```
+
+The `content_type` was assigned a best-guess value based on the file extension. Shotgun selected the most appropriate specific LocalStorage match and assigned it to `local_storage` automatically.
