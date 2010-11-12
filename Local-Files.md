@@ -44,11 +44,16 @@ result is:
                         'url': 'file:///Users/kp/Movies/testing/test_movie_001_.mov'}, 
  'type': 'Version'}
 ```
+
 **Note:** When viewing results that include file/link fields with local file link values, all of the keys will be returned regardless of whether there are values in them. So in the above example, if there was no windows path set for the local storage, `local_path_windows` would be `None`.
 
 
 ## Modifying local file fields
 When setting a file/link field value to a local file, only the `local_path` is mandatory. Shotgun will automatically select the appropriate matching local storage for your file based on the path. You can optionally specify the `name` and `content_type` fields if you wish to override their defaults. Any other keys that are provided will be ignored.
+
+* `content_type`: `string` (optional) the mime-type of the associated local file. This is assigned automatically using a best-guess based on the file extension.
+* `name`: `string` (optional) the display name of the local file.  This is set to the filename by default.
+* `local_path`: `string` the full path to the file. Shotgun will find the LocalStorage that has the most specific match to this path and automatically assign that LocalStorage to the file. 
 
 ```python
 data = {'sg_uploaded_movie': {'local_path': '/Users/kp/Movies/testing/test_movie_002.mov',
