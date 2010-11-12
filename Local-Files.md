@@ -48,7 +48,7 @@ result is:
 **Note:** When viewing results that include file/link fields with local file link values, all of the keys will be returned regardless of whether there are values in them. So in the above example, if there was no windows path set for the local storage, `local_path_windows` would be `None`.
 
 
-## Modifying local file fields
+## Modifying local file field values
 When setting a file/link field value to a local file, only the `local_path` is mandatory. Shotgun will automatically select the appropriate matching local storage for your file based on the path. You can optionally specify the `name` and `content_type` fields if you wish to override their defaults. Any other keys that are provided will be ignored.
 
 * `content_type`: `string` (optional) the mime-type of the associated local file. This is assigned automatically using a best-guess based on the file extension.
@@ -80,3 +80,19 @@ result is:
 ```
 
 The `content_type` was assigned a best-guess value based on the file extension. Shotgun selected the most appropriate specific LocalStorage match and assigned it to `local_storage` automatically.
+
+## Removing local file field values
+Removing a a local file field value is simple. Just set it to `None`
+
+```python
+data = {'sg_uploaded_movie': None}
+result = sg.update('Version', 123, data)
+```
+
+result is:
+
+```text
+{'id':123,
+ 'sg_uploaded_movie': None, 
+ 'type': 'Version'}]
+```
