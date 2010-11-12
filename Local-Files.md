@@ -34,14 +34,14 @@ result is:
  'sg_uploaded_movie': { 'content_type': None,
                         'link_type': 'local', 
                         'name': 'my_test_movie.mov', 
-                        'local_path': '/Users/kp/Movies/testing/my_test_movie.mov' 
-                        'local_path_linux': '/home/users/macusers/kp/Movies/testing/my_test_movie.mov'
-                        'local_path_mac': '/Users/kp/Movies/testing/my_test_movie.mov'
-                        'local_path_windows': 'M:\\macusers\kp\Movies\testing\my_test_movie.mov'
+                        'local_path': '/Users/kp/Movies/testing/test_movie_001_.mov' 
+                        'local_path_linux': '/home/users/macusers/kp/Movies/testing/test_movie_001_.mov'
+                        'local_path_mac': '/Users/kp/Movies/testing/test_movie_001_.mov'
+                        'local_path_windows': 'M:\\macusers\kp\Movies\testing\test_movie_001_.mov'
                         'local_storage': {'id': 1,
                                           'name': 'Dailies Directories',
                                           'type': 'LocalStorage'},
-                        'url': 'file:///Users/kp/Movies/testing/escalator_action.mov'}, 
+                        'url': 'file:///Users/kp/Movies/testing/test_movie_001_.mov'}, 
  'type': 'Version'}
 ```
 **Note:** When viewing results that include file/link fields with local file link values, all of the keys will be returned regardless of whether there are values in them. So in the above example, if there was no windows path set for the local storage, `local_path_windows` would be `None`.
@@ -51,27 +51,27 @@ result is:
 When setting a file/link field value to a local file, only the `local_path` is mandatory. Shotgun will automatically select the appropriate matching local storage for your file based on the path. You can optionally specify the `name` and `content_type` fields if you wish to override their defaults. Any other keys that are provided will be ignored.
 
 ```python
-data = {'sg_uploaded_movie': {'local_path': '/Users/kp/Movies/testing/my_better_test_movie.mov',
+data = {'sg_uploaded_movie': {'local_path': '/Users/kp/Movies/testing/test_movie_002.mov',
                               'name': 'Better Movie'}
 result = sg.update('Version', 123, data)
 ```
 
 result is:
 
-```text`
-[{'id': 123,
-  'sg_uploaded_movie': {'content_type': 'video/quicktime',
-                        'link_type': 'local',
-                        'local_path': '/Users/kp/Movies/testing/my_better_test_movie.mov',
-                        'local_path_linux': '/home/users/macusers/kp/Movies/testing/my_better_test_movie.mov',
-                        'local_path_mac': '/Users/kp/Movies/testing/my_better_test_movie.mov',
-                        'local_path_windows': 'M:\\macusers\kp\Movies\testing\my_better_test_movie.mov',
+```text
+{'id':123,
+ 'sg_uploaded_movie': { 'content_type': 'video/quicktime',
+                        'link_type': 'local', 
+                        'name': 'my_test_movie.mov', 
+                        'local_path': '/Users/kp/Movies/testing/test_movie_002.mov' 
+                        'local_path_linux': '/home/users/macusers/kp/Movies/testing/test_movie_002.mov'
+                        'local_path_mac': '/Users/kp/Movies/testing/test_movie_002.mov'
+                        'local_path_windows': 'M:\\macusers\kp\Movies\testing\test_movie_002.mov'
                         'local_storage': {'id': 1,
                                           'name': 'Dailies Directories',
                                           'type': 'LocalStorage'},
-                        'name': 'Better Movie',
-                        'url': 'file:///Users/kp/Movies/testing/my_better_test_movie.mov'},
-  'type': 'Version'}]
+                        'url': 'file:///Users/kp/Movies/testing/test_movie_002.mov'}, 
+ 'type': 'Version'}]
 ```
 
 The `content_type` was assigned a best-guess value based on the file extension. Shotgun selected the most appropriate specific LocalStorage match and assigned it to `local_storage` automatically.
