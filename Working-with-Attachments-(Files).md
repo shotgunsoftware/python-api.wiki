@@ -157,9 +157,26 @@ result is:
  'type': 'Attachment'}]
 ```
 The `content_type` was assigned a best-guess value based on the file extension. Shotgun selected the most appropriate specific LocalStorage match and assigned it to `local_storage` automatically.
+For more information see [[Working With Local Files]]
 
 ## Updating Attachments
 Since you cannot modify the `this_file` field after you create an Attachment, the process for updating Attachments exactly like updating other entity types in Shotgun and is the same for all Attachments.
 
+```python
+result = sg.update('Attachment', 369, {'description': 'This file is awesome'})
+```
+result is
+```text
+[{'description': 'This file is awesome', 'id': 369, 'type': 'Attachment'}]
+```
+
 ## Deleting Attachments
 The process of deleting an Attachment is just like other entities in Shotgun
+
+```python
+result = sg.delete('Attachment', 369)
+```
+result is
+```text
+True
+```
