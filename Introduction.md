@@ -4,3 +4,7 @@ We're working on moving some of our API info from our support site to GitHub in 
 * [[Reference: Methods]]
 * [[Reference: Data Types]]
 * [[Reference: Filter Syntax]]
+
+## Files
+* [[Working With Local Files]]
+* [[Working With Attachments]]
