@@ -8,7 +8,9 @@ As of Shotgun v2.2.0 the Attachment entity is available via the API. You can acc
 * Shotgun v2.2.0+
 
 ## Default structure
-* `description` *"string"* (Description) optional description for the Attachment
+The following lists the default fields that Shotgun creates for Attachments. Your instance may look different. Many of these fields are optional, some are automatically filled in. These exceptions are listed below in the descriptions of each field.
+
+* `description` *"string"* (Description)
 * `this_file` *{dictionary}* (File) the actual file reference
 * `filename` *"string"* (File Name) name of the file
 * `file_size` *integer* (File Size) size of the file
@@ -24,5 +26,34 @@ As of Shotgun v2.2.0 the Attachment entity is available via the API. You can acc
 * `image` *"string"* (Thumbnail) url of the associated thumbnail
 * `sg_type` *"string"* (Type) used to classify Attachments
 
+### description
+Optional field to provide descriptive text about the file.
+
 ### this_file
-The internal field name `this_file` is the actual file reference and is represented by a dictionary. Within the dictionary is a new `link_type` key which designates the Attachment as an uploaded file, a url link, or a local file. There are also additional keys returned for local files only. 
+`this_file` is the actual file reference and is represented by a dictionary. Within the dictionary is a new `link_type` key which designates the Attachment as an uploaded file, a url link, or a local file. There are also additional keys returned for local files only. 
+
+* **Uploads**
+Designated by `link_type: 'upload'`, this is represents a file that was uploaded to Shotgun. Uploading files to Shotgun is currently done using the upload() method of the API. You cannot create an Attachment with an uploaded file directly.
+```text
+  {'content_type': 'image/jpeg',
+   'link_type': 'upload',
+   'name': 'western1FULL.jpg',
+   'url': 'https://superdeathcarracer.shotgunstudio.com/file_serve/attachment/538'}
+```
+* **URLs**
+Designated by `link_type: 'url'`, this is represents a url link. Examples include an 'http://' link to another server or a custom protocol used to launch a local application like 'itms://'
+```text
+  {'content_type': 'image/jpeg',
+   'link_type': 'upload',
+   'name': 'western1FULL.jpg',
+   'url': 'https://superdeathcarracer.shotgunstudio.com/file_serve/attachment/538'}
+```
+* **Local Files**
+Designated by `link_type: 'upload'`, this is represents a file that was uploaded to Shotgun. Uploading files to Shotgun is currently done using the upload() method of the API. You cannot create an Attachment with an uploaded file directly.
+```text
+  {'content_type': 'image/jpeg',
+   'link_type': 'upload',
+   'name': 'western1FULL.jpg',
+   'url': 'https://superdeathcarracer.shotgunstudio.com/file_serve/attachment/538'}
+```
+
