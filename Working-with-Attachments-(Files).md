@@ -94,3 +94,7 @@ Standard status field for tracking statuses.
 List of tags that are currently assigned to the Attachment.
 
 ### image
+The url location of the thumbnail image assigned to this Attachments. For uploads, Shotgun automatically tries to create a thumbnail from the file using ImageMagick. Essentially, the formats that ImageMagick supports are the formats that Shotgun supports. Alternatively, you can assign your own thumbnail to an Attachment using the upload_thumbnail() method.
+
+### sg_type
+An optional field for designating different types of Attachments
