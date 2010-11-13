@@ -28,8 +28,9 @@ The following lists the default fields that Shotgun creates for Attachments. You
 ### description
 Optional field to provide descriptive text about the file.
 
-### this_file
+### this_file (on_create only)
 `this_file` is the actual file reference and is represented by a dictionary. Within the dictionary is a new `link_type` key which designates the Attachment as an uploaded file, a url link, or a local file. There are also additional keys returned for local files only. 
+You cannot modify this field after you have created an Attachment.
 
 * **Uploads**
 Designated by `link_type: 'upload'`, this is represents a file that was uploaded to Shotgun. Uploading files to Shotgun is currently done using the upload() method of the API. You cannot create an Attachment with an uploaded file directly.
@@ -98,3 +99,67 @@ The url location of the thumbnail image assigned to this Attachments. For upload
 
 ### sg_type
 An optional field for designating different types of Attachments
+
+
+## Creating Attachments
+
+* ### Web Links
+```python
+myurl = { 
+  'url': 'http://apple.com/itunes',
+  'name': 'Apple: iTunes' 
+  }
+data = {
+    'this_file': myurl,
+    'project': {'type':'Project','id':64}}         
+result = sg.create('Attachment', data)    
+```
+
+* ### Uploads
+Currently uploads cannot be created directly on Attachments. Instead, you need to use the upload() method. We have plans to change this in the near future.
+
+* ### Local Files
+When setting a file/link field value to a local file, only the `local_path` is mandatory. Shotgun will automatically select the appropriate matching local storage for your file based on the path. You can optionally specify the `name` and `content_type` fields if you wish to override their defaults. Any other keys that are provided will be ignored.
+
+  * `content_type`: `string` (optional) the mime-type of the associated local file. This is assigned automatically using a best-guess based on the file extension.
+  * `name`: `string` (optional) the display name of the local file.  This is set to the filename by default.
+  * `local_path`: `string` the full path to the file. Shotgun will find the LocalStorage that has the most specific match to this path and automatically assign that LocalStorage to the file. 
+```python
+my_local_file = {
+    'this_file': {
+        'local_path': '/Users/kp/Movies/testing/test_movie_002.mov',
+        'name': 'Better Movie'
+        },
+    'attachment_links': [{'type':'Version','id':88}],
+    'project': {'type':'Project','id':64}
+    }
+result = sg.create('Attachment', my_local_file)
+```
+result is:
+```text
+{ 'attachment_links': [{'id': 88,
+                        'name': 'testv1',
+                        'type': 'Version',
+                        'uuid': '625482fa-ea09-11df-ad0b-003048d17544'}],
+  'id': 369,
+  'project': {'id': 64, 'name': 'QA', 'type': 'Project'},
+  'this_file': {'content_type': 'video/quicktime',
+                'link_type': 'local', 
+                'local_path': '/Users/kp/Movies/testing/test_movie_002.mov' 
+                'local_path_linux': '/home/users/macusers/kp/Movies/testing/test_movie_002.mov'
+                'local_path_mac': '/Users/kp/Movies/testing/test_movie_002.mov'
+                'local_path_windows': 'M:\\macusers\kp\Movies\testing\test_movie_002.mov'
+                'local_storage': {'id': 1,
+                                  'name': 'Dailies Directories',
+                                  'type': 'LocalStorage'},
+                'name': 'Better Movie', 
+                'url': 'file:///Users/kp/Movies/testing/test_movie_002.mov'}, 
+ 'type': 'Attachment'}]
+```
+The `content_type` was assigned a best-guess value based on the file extension. Shotgun selected the most appropriate specific LocalStorage match and assigned it to `local_storage` automatically.
+
+## Updating Attachments
+Since you cannot modify the `this_file` field after you create an Attachment, the process for updating Attachments exactly like updating other entity types in Shotgun and is the same for all Attachments.
+
+## Deleting Attachments
+The process of deleting an Attachment is just like other entities in Shotgun
