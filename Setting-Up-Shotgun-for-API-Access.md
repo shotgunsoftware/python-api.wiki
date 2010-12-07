@@ -1,6 +1,6 @@
 Before writing scripts to interact with the Shotgun API, you need to create add a script entity in Shotgun. This will automatically generate an application key which will act as the script's password. The key will look something like this: "bc29517b4928b8336e007ae48e71f082eb0e7c88". To create a new key, click the + button on the "Scripts" page in the Admin section:
 
-[[https://support.shotgunsoftware.com/attachments/token/dlqrzwikvbse4ul/?name=api_scripts_example.png|width=800px|frame]]
+[[https://support.shotgunsoftware.com/attachments/token/dlqrzwikvbse4ul/?name=api_scripts_example.png|width=800px]]
 
 ### Why have different application keys for different scripts?
 We recommend you create a new key for each script so you can log what scripts are doing what in case one of them causes problems. This will also allow you to better see what scripts are performing what actions in the EventLog. We've found that even though you may think you'll probably never need to know, an extra 2 minutes of setup now can prevent hours of headache in the future.
