@@ -1,6 +1,6 @@
 We're working on moving some of our API info from our support site to GitHub in order to keep everything in one place.  We'll have some additional information and examples here eventually. To start, here's the core information. All updates to documentation will now just be made here to avoid any confusion. 
 
-## Overview
+## Getting Started
 * [[API Overview]]
 * [[Setting Up Shotgun for API Access]]
 * [[API Usage Tips]]
