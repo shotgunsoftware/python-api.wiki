@@ -16,3 +16,4 @@ We're working on moving some of our API info from our support site to GitHub in 
 
 ## Examples + Advanced Usage
 * [[Subversion (SVN) Integration]]
+* [[Smart Cut Fields]]
