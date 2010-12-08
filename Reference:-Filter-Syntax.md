@@ -5,9 +5,7 @@
     'is'                        [field_value] | None  
     'is_not'                    [field_value] | None  
     'less_than'                 [field_value] | None  
-    'less_than_or_equal'        [field_value] | None  
     'greater_than'              [field_value] | None  
-    'greater_than_or_equal'     [field_value] | None  
     'contains'                  [field_value] | None  
     'not_contains'              [field_value] | None  
     'starts_with'               [string]  
