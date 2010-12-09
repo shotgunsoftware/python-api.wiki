@@ -12,8 +12,10 @@
     'ends_with'                 [string]  
     'between'                   [[field_value] | None, [field_value] | None]  
     'not_between'               [[field_value] | None, [field_value] | None]  
-    'in_last'                   [[int], 'HOUR' | 'DAY' | 'WEEK' | 'MONTH' | 'YEAR']  
-    'in_next'                   [[int], 'HOUR' | 'DAY' | 'WEEK' | 'MONTH' | 'YEAR']  
+    'in_last'                   [[int], 'HOUR' | 'DAY' | 'WEEK' | 'MONTH' | 'YEAR']
+                                       # note that brackets are not literal (eg. ['start_date', 'in_last', 1, 'DAY'])
+    'in_next'                   [[int], 'HOUR' | 'DAY' | 'WEEK' | 'MONTH' | 'YEAR']
+                                       # note that brackets are not literal (eg. ['start_date', 'in_next', 1, 'DAY'])
     'in'                        [[field_value] | None, ...]	# Array of field values  
     'type_is'                   [string] | None				# Shotgun entity type  
     'type_is_not'               [string] | None 			# Shotgun entity type  
