@@ -40,15 +40,20 @@ The variable result now contains the hash of the new Shot that was created.
                    'type': 'TaskTemplate'},
     'type': 'Shot'
 }    
- 
+``` 
 
 If we now search for the Tasks linked to the Shot, we'll find the Tasks that match our TaskTemplate
 
+```python
 tasks = sg.find('Task',filters=[['entity','is',result]])
-Now the 'tasks' variable contains the following:
+```
 
+Now the `tasks` variable contains the following:
+
+```python
 [{'id': 3253, 'type': 'Task'},
  {'id': 3254, 'type': 'Task'},
  {'id': 3255, 'type': 'Task'},
  {'id': 3256, 'type': 'Task'},
  {'id': 3257, 'type': 'Task'}]
+```
