@@ -21,7 +21,7 @@ This will create a new Shot named "100_010" in the Project "Gunslinger" (which h
 *  `sg` is the Shotgun API instance. 
 *  `create()` is the API method we are calling. We provide it with the entity type we're searching for and the data we're setting.
 
-The variable result now contains a dictionary hash with the Shot information you created. 
+The variable `result` now contains a dictionary hash with the Shot information you created. 
 
 ```python
 {
