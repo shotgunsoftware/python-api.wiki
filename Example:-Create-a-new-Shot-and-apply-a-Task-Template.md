@@ -39,8 +39,8 @@ The variable result now contains the hash of the new Shot that was created.
                    'name': '3D Shot Template',
                    'type': 'TaskTemplate'},
     'type': 'Shot'
-}    
-``` 
+}
+```
 
 If we now search for the Tasks linked to the Shot, we'll find the Tasks that match our TaskTemplate
 
