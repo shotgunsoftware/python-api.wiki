@@ -111,8 +111,7 @@ class ShotgunAction():
         # All ids of the entities returned by the query (not just those visible on the page)
         self.ids = []
         ids = self.params['ids'].split(',')
-        if len(ids) != 1:
-            self.ids = [int(id) for id in ids]
+        self.ids = [int(id) for id in ids]
             
         # All ids of the entities returned by the query in filter format ready
         # to use in a find() query
@@ -121,8 +120,7 @@ class ShotgunAction():
         # ids of entities that were currently selected
         self.selected_ids = []
         sids = self.params['selected_ids'].split(',')
-        if len(sids) != 1:
-            self.selected_ids = [int(id) for id in sids]
+        self.selected_ids = [int(id) for id in sids]
 
         # All selected ids of the entities returned by the query in filter format ready
         # to use in a find() query
