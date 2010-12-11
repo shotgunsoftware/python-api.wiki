@@ -172,6 +172,6 @@ This example shows you how to put all of the pieces together for simple triggeri
 
 Shotgun executes destructive database queries in transactions and only writes to the EventLog when the transaction is complete. Because of this, it's possible that you may miss events using the "highest id" method here. We will be introducing a new more reliable trigger framework in the future. But in the meantime, one method of solving this possible issue, is to add an additional multi-entity column to the EventLogEntry entity type called "Processed" or something similar and link it to ScriptUsers. When your script processes an event, it should then update this field with it's own info to mark it as processed. By using a multi-entity field instead of say a checkbox,  you can have multiple scripts acting as EventLog watchers and can each process events individually if need be. If you only have one script acting as your EventLog watcher, a checkbox or timestamp would suffice. 
 
-*Note that this may have noticeable impact on performance, we haven't thoroughly tested the performance implications of marking every event as processed so we recommend you test this first on a staging environment (if you have one). *
+**Note that this may have noticeable impact on performance, we haven't thoroughly tested the performance implications of marking every event as processed so we recommend you test this first on a staging environment (if you have one).*
 
  
