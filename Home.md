@@ -1,4 +1,11 @@
-We're working on moving some of our API info from our support site to GitHub in order to keep everything in one place.  We'll have some additional information and examples here eventually. To start, here's the core information. All updates to documentation will now just be made here to avoid any confusion. 
+Shotgun provides a simple Python-based API for accessing Shotgun and integrating with other tools. This is the official API that is maintained by Shotgun Software (support@shotgunsoftware.com)
+
+## Minimum Requirements
+*  Shotgun Server v1.8 or higher
+*  Python v2.4 - v2.7. (We do have plans to eventually support Python 3)
+
+## Installation 
+To use Shotgun's Python API module, you need to place it in one of the directories specified by the environment variable PYTHONPATH. For more information on PYTHONPATH and using modules in Python, see http://docs.python.org/tutorial/modules.html
 
 ## Getting Started
 * [[API Overview]]
