@@ -21,6 +21,19 @@ To use Shotgun's Python API module, you need to place it in one of the directori
 * [[Working With Local Files]]
 * [[Working With Attachments]]
 
+## Tutorial Examples
+* [[Create a Shot|Example: Creating a Shot]]
+* [[Find a Shot|Example: Finding a Shot]]
+* [[Update a Shot|Example: Updating a Shot]]
+* [[Delete a Shot|Example: Deleting a Shot]]
+* [[Create a Shot with a Task Template|Example: Create a new Shot and apply a Task Template]]
+* [[Create a Version and link it to a Shot|Example: Create a Version and link it to a Shot]]
+* [[Upload a Thumbnail to a Version|Example: Upload a thumbnail for a Version]]
+
 ## Examples + Advanced Usage
+* [[Task Dependencies|Example: Task Dependencies]]
+* [[Task Status Triggers|Example: Task Status Triggers]]
 * [[Subversion (SVN) Integration]]
+* [[Handling ActionMenuItems|Example: Handling Shotgun ActionMenuItem calls]]
+* [[Using an ActionMenuItem to Package Versions for a Client|Example: Using an ActionMenuItem to Package Versions for a Client]]
 * [[Smart Cut Fields]]
