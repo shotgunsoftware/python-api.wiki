@@ -83,7 +83,7 @@ sg = Shotgun(SERVER_PATH, SCRIPT_USER, SCRIPT_KEY)
 
 ### Description 
 
-> `list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*)   
+> `list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*, `int` *page*)   
 Find entities 
 
 ### Parameters 
@@ -107,12 +107,17 @@ Find entities
 *   `string` **filter_operator** (*default="all"*)  
     Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query. 
 *   `int` **limit** (*default=0*)  
-    Limit the number of results returned. 
+    Limit the number of results returned.
     *   A value of 0 will not limit the results. 
 *   `boolean` **retired_only** (*default=False*)  
     Return only retired entities. 
     *   By default find() returns ONLY active entities. 
     *   There is no way to return both active and retired entities in the same query. 
+*   `int` **page** (*default=0*)  
+    Return a single specified page number of records instead of the entire result set 
+    *   By default find() returns all records. Specifying a value of `0` will have the same effect. 
+    *   Shotgun processes results in pages of 500 records by default. You can use the limit() parameter to set this lower but it cannot be set higher.
+
 
  [filter syntax]: https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Filter-Syntax
 
