@@ -115,7 +115,7 @@ Returns:
 ```
 (Note that we have also created additional Tasks for this Shot but we're going to focus on these first two for simplicity)
 
-## Updating the End Date on a Task will update dependent Task dates
+## Updating the End Date on a Task with Downstream Task Dependencies
 
 If we update the `due_date` field on our Layout Task, we'll see that the 'Anm' Task dates will automatically get pushed back to keep the dependency satisfied.
 
@@ -190,3 +190,142 @@ Our Tasks now look like this:
 ```
 
 Because the 'Anm' Task `start_date` depends on the `due_date` of the 'Layout' Task, this change creates a dependency violation. The update succeeds, but Shotgun has also set the `dependency_violation` field to `True` and has also updated the `pinned` field to `True`. 
+
+The `pinned` field simply means that if the upstream Task(s) are moved, the 'Anm' Task will no longer get moved with it. The dependency is still there (in `upstream_tasks`) but the Task is now "pinned" to those dates until the Dependency Violation is resolved.
+
+## Resolving a Dependency Violation by updating the Start Date 
+
+We don't want that violation there. Let's revert that change so the Start Date for 'Anm' is after the End Date of 'Layout'
+
+```python
+    result = sg.update('Task', 557, {'start_date': '2010-05-10'})
+```
+
+Returns:
+
+```
+[{'type': 'Task', 'start_date': '2010-05-10', 'id': 557}]
+```
+
+Our Tasks now look like this:
+
+```text
+
+[{'content': 'Layout',
+  'dependency_violation': False,
+  'downstream_tasks': [{'type': 'Task', 'name': 'Anm', 'id': 557}],
+  'due_date': '2010-05-07',
+  'id': 556,
+  'pinned': False,
+  'start_date': '2010-04-28',
+  'type': 'Task',
+  'upstream_tasks': []},
+ {'content': 'Anm',
+  'dependency_violation': False,
+  'downstream_tasks': [{'type': 'Task', 'name': 'FX', 'id': 558}],
+  'due_date': '2010-05-14',
+  'id': 557,
+  'pinned': True,
+  'start_date': '2010-05-10',
+  'type': 'Task',
+  'upstream_tasks': [{'type': 'Task', 'name': 'Layout', 'id': 556}]},
+ ...  
+```
+
+The `dependency_violation` field has now been set back to `False` since there is no longer a violation. But notice that the `pinned` field is still `True`. We will have to manually update that if we want the Task to travel with its dependencies again.
+
+```python
+    result = sg.update('Task', 557, {'pinned': False})
+```
+
+Returns:
+
+```text
+[{'pinned': False, 'type': 'Task', 'id': 557}]
+```
+
+Our Tasks now look like this:
+
+```text
+[{'content': 'Layout',
+  'dependency_violation': False,
+  'downstream_tasks': [{'type': 'Task', 'name': 'Anm', 'id': 557}],
+  'due_date': '2010-05-07',
+  'id': 556,
+  'pinned': False,
+  'start_date': '2010-04-28',
+  'type': 'Task',
+  'upstream_tasks': []},
+ {'content': 'Anm',
+  'dependency_violation': False,
+  'downstream_tasks': [{'type': 'Task', 'name': 'FX', 'id': 558}],
+  'due_date': '2010-05-14',
+  'id': 557,
+  'pinned': False,
+  'start_date': '2010-05-10',
+  'type': 'Task',
+  'upstream_tasks': [{'type': 'Task', 'name': 'Layout', 'id': 556}]},
+ ...  
+```
+
+Looks great. But that's an annoying manual process. What if we want to just reset a Task so that it automatically gets updated so that the Start Date is after its dependent Tasks?
+
+## Updating the `pinned` field on a Task with a Dependency Violation
+
+Let's go back a couple of steps to where our 'Anm' Task had a Dependency Violation because we had moved the Start Date up before the 'Layout' Task End Date. Remember that the `pinned` field was also `True`. If we simply update the `pinned` field to be `False`, Shotgun will also automatically update the Task dates to satisfy the upstream dependencies and reset the `dependency_violation` value to `False`.
+
+```python
+    result = sg.update('Task', 557, {'pinned': False})
+```
+
+Returns:
+
+```text
+[{'pinned': False, 'type': 'Task', 'id': 557}]
+```
+
+Our Tasks now look like this:
+
+```text
+[{'content': 'Layout',
+  'dependency_violation': False,
+  'downstream_tasks': [{'type': 'Task', 'name': 'Anm', 'id': 557}],
+  'due_date': '2010-05-07',
+  'id': 556,
+  'pinned': False,
+  'start_date': '2010-04-28',
+  'type': 'Task',
+  'upstream_tasks': []},
+ {'content': 'Anm',
+  'dependency_violation': False,
+  'downstream_tasks': [{'type': 'Task', 'name': 'FX', 'id': 558}],
+  'due_date': '2010-05-14',
+  'id': 557,
+  'pinned': False,
+  'start_date': '2010-05-10',
+  'type': 'Task',
+  'upstream_tasks': [{'type': 'Task', 'name': 'Layout', 'id': 556}]}, 
+...  
+```
+
+Notice by updating `pinned` to `False`, Shotgun also updated the `start_date` and `due_date` fields of our 'Anm' Task so it will satisfy the upstream Task dependencies. And since that succeeded, the `dependency_violation` field has also been set to `False`
+
+## `dependency_violation` field is read-only
+
+The `dependency_violation` field is the only dependency-related field that is read-only. Trying to modify it will generate a Fault.
+
+```python
+    result = sg.update('Task', 557, {'dependency_violation': False})
+```
+
+Returns:
+
+```text
+    # --------------------------------------------------------------------------------
+    # XMLRPC Fault 103:
+    # API update() Task.dependency_violation is read only:
+    # {"value"=>false, "field_name"=>"dependency_violation"}
+    # --------------------------------------------------------------------------------
+    # Traceback (most recent call last):
+    # ...
+```
