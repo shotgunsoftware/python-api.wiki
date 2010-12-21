@@ -1,4 +1,4 @@
-Task dependencies work very simply in the API and there are only a couple of things to keep in mind when interacting with them.
+Task dependencies work the same way in the API as they do in the UI. You can filter and sort on any of the fields. For information about Task Dependencies in Shotgun, check out the main documentation page on our support site: [[https://support.shotgunsoftware.com/entries/337228-task-dependencies]]
 
 ## Create Tasks
 Let's create a couple of Tasks and create dependencies between them. First we'll create a 'Layout' Task for our Shot:
