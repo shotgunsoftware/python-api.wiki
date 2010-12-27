@@ -113,12 +113,7 @@
       
     list                        'is'  
 							    'is_not'  
-							    'contains'  
-							    'not_contains'  
-							    'starts_with'  
-							    'ends_with'  
-							    'in'  
-      
+     
     multi_entity                'is' ** Note:  when used on multi_entity, this functions as 
 												you would expect 'contains' to function  
 							    'is_not'  
