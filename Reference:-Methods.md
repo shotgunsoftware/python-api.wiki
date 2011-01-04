@@ -151,15 +151,16 @@ else:
 
 example output: 
 
-> Found 7 assets  
-> [{'code': 'Gopher', 'id': 32, 'sg\_asset\_type': 'Character', 'type': 'Asset'},  
->  {'code': 'Cow', 'id': 33, 'sg\_asset\_type': 'Character', 'type': 'Asset'},  
->  {'code': 'Bird\_1', 'id': 35, 'sg\_asset_type': 'Character', 'type': 'Asset'},  
->  {'code': 'Bird\_2', 'id': 36, 'sg\_asset_type': 'Character', 'type': 'Asset'},  
->  {'code': 'Bird\_3', 'id': 37, 'sg\_asset_type': 'Character', 'type': 'Asset'},  
->  {'code': 'Raccoon', 'id': 45, 'sg\_asset\_type': 'Character', 'type': 'Asset'},  
->  {'code': 'Wet Gopher', 'id': 149, 'sg\_asset\_type': 'Character', 'type': 'Asset'}]  
-> 
+```text
+ Found 7 assets  
+ [{'code': 'Gopher', 'id': 32, 'sg\_asset\_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Cow', 'id': 33, 'sg\_asset\_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Bird\_1', 'id': 35, 'sg\_asset_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Bird\_2', 'id': 36, 'sg\_asset_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Bird\_3', 'id': 37, 'sg\_asset_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Raccoon', 'id': 45, 'sg\_asset\_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Wet Gopher', 'id': 149, 'sg\_asset\_type': 'Character', 'type': 'Asset'}]  
+```
 
 
 
@@ -220,8 +221,9 @@ else:
 
 example output: 
 
-> {'code': 'Gopher', 'id': 32, 'sg\_status\_`list`': 'ip', 'type': 'Asset'} 
-
+```text
+ {'code': 'Gopher', 'id': 32, 'sg\_status\_`list`': 'ip', 'type': 'Asset'} 
+```
 
 
 <a name="create"></a>
@@ -267,15 +269,16 @@ pprint(version)
 
 example output: 
 
-> {  
->    'project': {'type':'Project','id':project_id},  
->    'code':'JohnnyApple\_Design01\_FaceFinal',  
->    'description': 'fixed rig per director final notes',  
->    'sg\_status\_`list`':'rev',  
->    'entity': {'type':'Asset','id':123},  
->    'user': {'type':'User','id':'165'},   'type': 'Version',  
-> }  
-> 
+```text
+ {  
+    'project': {'type':'Project','id':project_id},  
+    'code':'JohnnyApple\_Design01\_FaceFinal',  
+    'description': 'fixed rig per director final notes',  
+    'sg\_status\_`list`':'rev',  
+    'entity': {'type':'Asset','id':123},  
+    'user': {'type':'User','id':'165'},   'type': 'Version',  
+ }  
+```
 
 
 
@@ -324,14 +327,15 @@ pprint(asset)
 
 example output: 
 
-> {'type': 'Shot',  
->  'id': 55,  
->  'sg\_status\_`list`': 'rev',  
->  'shots': [{'id': 40435, 'name': '100_010', 'type': 'Shot', 'valid': 'valid'},  
->            {'id': 40438, 'name': '100_040', 'type': 'Shot', 'valid': 'valid'},  
->            {'id': 40441, 'name': '100_070', 'type': 'Shot', 'valid': 'valid'}]  
-> }  
-> 
+```text
+ {'type': 'Shot',  
+  'id': 55,  
+  'sg\_status\_`list`': 'rev',  
+  'shots': [{'id': 40435, 'name': '100_010', 'type': 'Shot', 'valid': 'valid'},  
+            {'id': 40438, 'name': '100_040', 'type': 'Shot', 'valid': 'valid'},  
+            {'id': 40441, 'name': '100_070', 'type': 'Shot', 'valid': 'valid'}]  
+ }  
+```
 
 
 
@@ -368,8 +372,9 @@ pprint(result)
 
 example output: 
 
-> True 
-  
+```text
+ True 
+``` 
 
 
 <a name="revive"></a>
@@ -404,8 +409,9 @@ pprint(result)
 
 example output: 
 
-> True 
-
+```text
+ True 
+```
 
 
 <a name="batch"></a>
@@ -473,17 +479,18 @@ pprint( sg.batch(batch_data) )
 
 example output: 
 
-> [{'code': 'shot_0001',  
->   'type': 'Shot',  
->   'id': 3624,  
->   'project': {'id': 4, 'name': 'Demo Project', 'type': 'Project'}},  
-> ... and a bunch more ...  
->  {'code': 'shot_0099',  
->   'type': 'Shot',  
->   'id': 3722,  
->   'project': {'id': 4, 'name': 'Demo Project', 'type': 'Project'}}]  
-> 
-  
+```text
+ [{'code': 'shot_0001',  
+   'type': 'Shot',  
+   'id': 3624,  
+   'project': {'id': 4, 'name': 'Demo Project', 'type': 'Project'}},  
+ ... and a bunch more ...  
+  {'code': 'shot_0099',  
+   'type': 'Shot',  
+   'id': 3722,  
+   'project': {'id': 4, 'name': 'Demo Project', 'type': 'Project'}}]  
+ ```
+ 
 ```python
 # ----------------------------------------------
 # All three types of requests in one batch!
@@ -495,15 +502,15 @@ requests = [
 ]
 pprint( sg.batch(requests) )
 
-
 ```
 
 example output: 
 
-> [{'code': 'New Shot 1', 'type': 'Shot', 'id': 3723, 'project': {'id': 4, 'name': 'Demo Project', 'type': 'Project'}},  
->  {'code': 'Changed 1', 'type': 'Shot', 'id': 3624},  
->  True] 
-
+```text
+ [{'code': 'New Shot 1', 'type': 'Shot', 'id': 3723, 'project': {'id': 4, 'name': 'Demo Project', 'type': 'Project'}},  
+  {'code': 'Changed 1', 'type': 'Shot', 'id': 3624},  
+  True] 
+```
 
 
 <a name="upload"></a>
@@ -548,8 +555,9 @@ print result
 
 example output: 
 
-> 72 
-
+```text
+ 72 
+```
 
 
 <a name="upload_thumbnail"></a>
@@ -588,8 +596,9 @@ print result
 
 example output: 
 
-> 36 
-
+```text
+ 36 
+```
 
 
 <a name="download_attachment"></a>
@@ -622,8 +631,9 @@ Returns binary content of Attachment entity with specified id.
 
 example output: 
 
-> None 
-
+```text
+ None 
+```
 
 
 <a name="schema_read"></a>
@@ -657,38 +667,39 @@ pprint(result)
 
 example output (edited for brevity): 
 
-> {'ActionMenuItem': {'entity\_type': {'data\_type': {'editable': False, 'value': 'text'},  
->                                      'description': {'editable': True, 'value': ''},  
->                                      'editable': {'editable': False, 'value': True},  
->                                      'entity_type': {'editable': False, 'value': 'ActionMenuItem'},  
->                                      'mandatory': {'editable': False, 'value': False},  
->                                      'name': {'editable': True, 'value': 'Entity Type'},  
->                                      'properties': {'default_value': {'editable': False, 'value': None},  
->                                                     'summary_default': {'editable': False, 'value': 'none'}}},  
->                      'id': {'data_type': {'editable': False, 'value': 'number'},  
->                             'description': {'editable': True, 'value': ''},  
->                             'editable': {'editable': False, 'value': False},  
->                             'entity_type': {'editable': False, 'value': 'ActionMenuItem'},  
->                             'mandatory': {'editable': False, 'value': False},  
->                             'name': {'editable': True, 'value': 'Id'},  
->                             'properties': {'default_value': {'editable': False, 'value': None},  
->                                            'summary_default': {'editable': False, 'value': 'none'}}},  
->  ...  
->  ...  
->  ...  
->  'ApiUser': {'created\_at': {'data\_type': {'editable': False, 'value': 'date_time'},  
->              'description': {'editable': True, 'value': ''},  
->              'editable': {'editable': False, 'value': True},  
->              'entity_type': {'editable': False, 'value': 'ApiUser'},  
->              'mandatory': {'editable': False, 'value': False},  
->              'name': {'editable': True, 'value': 'Date Created'},  
->              'properties': {'default_value': {'editable': False, 'value': None},  
->                             'summary_default': {'editable': True, 'value': 'none'}}},  
-> ...  
-> ...  
-> ...  
-> } 
-
+```text
+ {'ActionMenuItem': {'entity\_type': {'data\_type': {'editable': False, 'value': 'text'},  
+                                      'description': {'editable': True, 'value': ''},  
+                                      'editable': {'editable': False, 'value': True},  
+                                      'entity_type': {'editable': False, 'value': 'ActionMenuItem'},  
+                                      'mandatory': {'editable': False, 'value': False},  
+                                      'name': {'editable': True, 'value': 'Entity Type'},  
+                                      'properties': {'default_value': {'editable': False, 'value': None},  
+                                                     'summary_default': {'editable': False, 'value': 'none'}}},  
+                      'id': {'data_type': {'editable': False, 'value': 'number'},  
+                             'description': {'editable': True, 'value': ''},  
+                             'editable': {'editable': False, 'value': False},  
+                             'entity_type': {'editable': False, 'value': 'ActionMenuItem'},  
+                             'mandatory': {'editable': False, 'value': False},  
+                             'name': {'editable': True, 'value': 'Id'},  
+                             'properties': {'default_value': {'editable': False, 'value': None},  
+                                            'summary_default': {'editable': False, 'value': 'none'}}},  
+  ...  
+  ...  
+  ...  
+  'ApiUser': {'created\_at': {'data\_type': {'editable': False, 'value': 'date_time'},  
+              'description': {'editable': True, 'value': ''},  
+              'editable': {'editable': False, 'value': True},  
+              'entity_type': {'editable': False, 'value': 'ApiUser'},  
+              'mandatory': {'editable': False, 'value': False},  
+              'name': {'editable': True, 'value': 'Date Created'},  
+              'properties': {'default_value': {'editable': False, 'value': None},  
+                             'summary_default': {'editable': True, 'value': 'none'}}},  
+ ...  
+ ...  
+ ...  
+ } 
+```
 
 
 <a name="schema_field_read"></a>
@@ -723,19 +734,20 @@ pprint(result)
 
 example output: 
 
-> {'shots': {'data\_type': {'editable': False, 'value': 'multi\_entity'},  
->            'description': {'editable': True, 'value': ''},  
->            'editable': {'editable': False, 'value': True},  
->            'entity_type': {'editable': False, 'value': 'Asset'},  
->            'mandatory': {'editable': False, 'value': False},  
->            'name': {'editable': True, 'value': 'Shots'},  
->            'properties': {'default_value': {'editable': False,  
->                                             'value': None},  
->                           'summary_default': {'editable': True,  
->                                               'value': 'none'},  
->                           'valid_types': {'editable': True,  
->                                           'value': ['Shot']}}}} 
-  
+```text
+ {'shots': {'data\_type': {'editable': False, 'value': 'multi\_entity'},  
+            'description': {'editable': True, 'value': ''},  
+            'editable': {'editable': False, 'value': True},  
+            'entity_type': {'editable': False, 'value': 'Asset'},  
+            'mandatory': {'editable': False, 'value': False},  
+            'name': {'editable': True, 'value': 'Shots'},  
+            'properties': {'default_value': {'editable': False,  
+                                             'value': None},  
+                           'summary_default': {'editable': True,  
+                                               'value': 'none'},  
+                           'valid_types': {'editable': True,  
+                                           'value': ['Shot']}}}} 
+```
 
 ### Note 
 
@@ -768,51 +780,52 @@ pprint(result)
 
 example output: 
 
-> {'ApiUser': {'name': {'editable': False, 'value': 'Script'}},  
->  'Asset': {'name': {'editable': False, 'value': 'Asset'}},  
->  'AssetLibrary': {'name': {'editable': False, 'value': 'Asset Library'}},  
->  'Camera': {'name': {'editable': False, 'value': 'Camera'}},  
->  'Candidate': {'name': {'editable': False, 'value': 'Candidate'}},  
->  'CustomEntity01': {'name': {'editable': False, 'value': 'Picture'}},  
->  'CustomEntity02': {'name': {'editable': False, 'value': 'Client'}},  
->  'CustomEntity05': {'name': {'editable': False, 'value': 'Software'}},  
->  'CustomEntity07': {'name': {'editable': False, 'value': 'Hardware'}},  
->  'Cut': {'name': {'editable': False, 'value': 'Cut'}},  
->  'CutItem': {'name': {'editable': False, 'value': 'Cut Item'}},  
->  'DeliveryTarget': {'name': {'editable': False, 'value': 'Delivery Target'}},  
->  'Element': {'name': {'editable': False, 'value': 'Element'}},  
->  'EventLogEntry': {'name': {'editable': False, 'value': 'Event Log Entry'}},  
->  'Group': {'name': {'editable': False, 'value': 'Group'}},  
->  'HumanUser': {'name': {'editable': False, 'value': 'Person'}},  
->  'Launch': {'name': {'editable': False, 'value': 'Launch'}},  
->  'MocapPass': {'name': {'editable': False, 'value': 'Mocap Pass'}},  
->  'MocapSetup': {'name': {'editable': False, 'value': 'Mocap Setup'}},  
->  'MocapTake': {'name': {'editable': False, 'value': 'Mocap Take'}},  
->  'MocapTakeRange': {'name': {'editable': False, 'value': 'Mocap Take Range'}},  
->  'Note': {'name': {'editable': False, 'value': 'Note'}},  
->  'Performer': {'name': {'editable': False, 'value': 'Performer'}},  
->  'PhysicalAsset': {'name': {'editable': False, 'value': 'Physical Asset'}},  
->  'Project': {'name': {'editable': False, 'value': 'Project'}},  
->  'PublishEvent': {'name': {'editable': False, 'value': 'Publish Event'}},  
->  'Release': {'name': {'editable': False, 'value': 'Release'}},  
->  'Reply': {'name': {'editable': False, 'value': 'Reply'}},  
->  'Review': {'name': {'editable': False, 'value': 'Review'}},  
->  'ReviewItem': {'name': {'editable': False, 'value': 'Review Item'}},  
->  'Revision': {'name': {'editable': False, 'value': 'Revision'}},  
->  'Routine': {'name': {'editable': False, 'value': 'Mocap Routine'}},  
->  'Scene': {'name': {'editable': False, 'value': 'Scene'}},  
->  'Sequence': {'name': {'editable': False, 'value': 'Sequence'}},  
->  'ShootDay': {'name': {'editable': False, 'value': 'Shoot Day'}},  
->  'Shot': {'name': {'editable': False, 'value': 'Shot'}},  
->  'Slate': {'name': {'editable': False, 'value': 'Slate'}},  
->  'Task': {'name': {'editable': False, 'value': 'Task'}},  
->  'TaskTemplate': {'name': {'editable': False, 'value': 'Task Template'}},  
->  'TemerityNode': {'name': {'editable': False, 'value': 'Temerity Node'}},  
->  'Ticket': {'name': {'editable': False, 'value': 'Ticket'}},  
->  'TimeLog': {'name': {'editable': False, 'value': 'Time Log'}},  
->  'Tool': {'name': {'editable': False, 'value': 'Tool'}},  
->  'Version': {'name': {'editable': False, 'value': 'Version'}}}  
-
+```text
+ {'ApiUser': {'name': {'editable': False, 'value': 'Script'}},  
+  'Asset': {'name': {'editable': False, 'value': 'Asset'}},  
+  'AssetLibrary': {'name': {'editable': False, 'value': 'Asset Library'}},  
+  'Camera': {'name': {'editable': False, 'value': 'Camera'}},  
+  'Candidate': {'name': {'editable': False, 'value': 'Candidate'}},  
+  'CustomEntity01': {'name': {'editable': False, 'value': 'Picture'}},  
+  'CustomEntity02': {'name': {'editable': False, 'value': 'Client'}},  
+  'CustomEntity05': {'name': {'editable': False, 'value': 'Software'}},  
+  'CustomEntity07': {'name': {'editable': False, 'value': 'Hardware'}},  
+  'Cut': {'name': {'editable': False, 'value': 'Cut'}},  
+  'CutItem': {'name': {'editable': False, 'value': 'Cut Item'}},  
+  'DeliveryTarget': {'name': {'editable': False, 'value': 'Delivery Target'}},  
+  'Element': {'name': {'editable': False, 'value': 'Element'}},  
+  'EventLogEntry': {'name': {'editable': False, 'value': 'Event Log Entry'}},  
+  'Group': {'name': {'editable': False, 'value': 'Group'}},  
+  'HumanUser': {'name': {'editable': False, 'value': 'Person'}},  
+  'Launch': {'name': {'editable': False, 'value': 'Launch'}},  
+  'MocapPass': {'name': {'editable': False, 'value': 'Mocap Pass'}},  
+  'MocapSetup': {'name': {'editable': False, 'value': 'Mocap Setup'}},  
+  'MocapTake': {'name': {'editable': False, 'value': 'Mocap Take'}},  
+  'MocapTakeRange': {'name': {'editable': False, 'value': 'Mocap Take Range'}},  
+  'Note': {'name': {'editable': False, 'value': 'Note'}},  
+  'Performer': {'name': {'editable': False, 'value': 'Performer'}},  
+  'PhysicalAsset': {'name': {'editable': False, 'value': 'Physical Asset'}},  
+  'Project': {'name': {'editable': False, 'value': 'Project'}},  
+  'PublishEvent': {'name': {'editable': False, 'value': 'Publish Event'}},  
+  'Release': {'name': {'editable': False, 'value': 'Release'}},  
+  'Reply': {'name': {'editable': False, 'value': 'Reply'}},  
+  'Review': {'name': {'editable': False, 'value': 'Review'}},  
+  'ReviewItem': {'name': {'editable': False, 'value': 'Review Item'}},  
+  'Revision': {'name': {'editable': False, 'value': 'Revision'}},  
+  'Routine': {'name': {'editable': False, 'value': 'Mocap Routine'}},  
+  'Scene': {'name': {'editable': False, 'value': 'Scene'}},  
+  'Sequence': {'name': {'editable': False, 'value': 'Sequence'}},  
+  'ShootDay': {'name': {'editable': False, 'value': 'Shoot Day'}},  
+  'Shot': {'name': {'editable': False, 'value': 'Shot'}},  
+  'Slate': {'name': {'editable': False, 'value': 'Slate'}},  
+  'Task': {'name': {'editable': False, 'value': 'Task'}},  
+  'TaskTemplate': {'name': {'editable': False, 'value': 'Task Template'}},  
+  'TemerityNode': {'name': {'editable': False, 'value': 'Temerity Node'}},  
+  'Ticket': {'name': {'editable': False, 'value': 'Ticket'}},  
+  'TimeLog': {'name': {'editable': False, 'value': 'Time Log'}},  
+  'Tool': {'name': {'editable': False, 'value': 'Tool'}},  
+  'Version': {'name': {'editable': False, 'value': 'Version'}}}  
+```
 
 
 <a name="schema_field_delete"></a>
@@ -847,8 +860,9 @@ pprint(result)
 
 example output: 
 
-> True 
-
+```text
+ True 
+```
 
 
 <a name="schema_field_update"></a>
@@ -888,8 +902,9 @@ pprint(result)
 
 example output: 
 
-> True 
-
+```text
+ True 
+```
 
 
 <a name="schema_field_create"></a>
@@ -943,8 +958,9 @@ pprint(result)
 
 example output: 
 
-> 'sg_complexity'
-
+```text
+ 'sg_complexity'
+```
 
 
 <a name="set_session_uuid"></a>
