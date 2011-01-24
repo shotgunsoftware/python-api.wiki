@@ -9,7 +9,7 @@ Available API methods
 *   [revive()](#revive)
 *   [batch()](#batch)
 *   [upload()](#upload)
-*   [upload_thumbnail()](upload_thumbnail) 
+*   [upload_thumbnail()](#upload_thumbnail) 
 *   [download_attachment()](#download_attachment) 
 *   [schema_read()](#schema_read)
 *   [schema\_field\_read()](#schema_field_read) 
