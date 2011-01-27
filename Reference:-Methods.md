@@ -66,21 +66,18 @@ Constructor to create a new Shotgun instance.
 ### Returns 
 
 *   `dict` A Shotgun object 
-
-### Attributes
-
-* `api_key`: (*string*) The api_key this script will use for communicating with the Shotgun server. 
-* `api_url`: (*string*) This is the full url path of the Shotgun server API. Example: https://example.shotgunstudio.com/api3/. 
-* `api_ver`: (*string*) The API version being used.  
-* `base_url`: (*string*) This is the root url of the Shotgun server. Example: https://example.shotgunstudio.com. 
-* `convert_datetimes_to_utc`: (*boolean*) Automatically have the API convert datetimes between local time and UTC. Datetimes are stored in the database in UTC. If this is enabled, it will use local machine settings for timezone and daylight saving time to convert to and from UTC. 
-* `http_proxy`: (*string*) URL of your proxy server or `None`
-* `local_path_string`: (*string*) Used internally to populate 'local_path' key for local file links 
-* `platform`: (*string*) Platform current script is running on or `None` if unsupported. ('windows','linux', or 'mac')
-* `script_name`: (*string*) The name of the script calling the API as defined on the Scripts page in Shotgun
-* `server_info`: (*dict*) Information about the Shotgun server the script is connecting to. `'server_info': {'version': [2, 4, 0, 'Dev']}`
-* `sid`: (*string*) Legacy field used internally to store a session id for retrieving files and attachments
-* `supports_paging_info`: (*boolean*) Whether or not the current Shotgun server version supports omitting requests for paging information when performing read requests. Omitting paging information from requests that are limited to a single page will speed up performance. 
+    * `api_key`: (*string*) The api_key this script will use for communicating with the Shotgun server. 
+    * `api_url`: (*string*) This is the full url path of the Shotgun server API. Example: https://example.shotgunstudio.com/api3/. 
+    * `api_ver`: (*string*) The API version being used.  
+    * `base_url`: (*string*) This is the root url of the Shotgun server. Example: https://example.shotgunstudio.com. 
+    * `convert_datetimes_to_utc`: (*boolean*) Automatically have the API convert datetimes between local time and UTC. Datetimes are stored in the database in UTC. If this is enabled, it will use local machine settings for timezone and daylight saving time to convert to and from UTC. 
+    * `http_proxy`: (*string*) URL of your proxy server or `None`
+    * `local_path_string`: (*string*) Used internally to populate 'local_path' key for local file links 
+    * `platform`: (*string*) Platform current script is running on or `None` if unsupported. ('windows','linux', or 'mac')
+    * `script_name`: (*string*) The name of the script calling the API as defined on the Scripts page in Shotgun
+    * `server_info`: (*dict*) Information about the Shotgun server the script is connecting to. `'server_info': {'version': [2, 4, 0, 'Dev']}`
+    * `sid`: (*string*) Legacy field used internally to store a session id for retrieving files and attachments
+    * `supports_paging_info`: (*boolean*) Whether or not the current Shotgun server version supports omitting requests for paging information when performing read requests. Omitting paging information from requests that are limited to a single page will speed up performance. 
 
 ### Usage Example 
 
