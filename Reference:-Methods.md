@@ -257,7 +257,7 @@ example output:
 
 ### Returns 
 
-*   `dict` object containing key/value pairs for each column specified in the fields parameter. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes. Note that this differs from find() which returns an array of `dict`s. 
+*   `dict` object containing key/value pairs for each column specified in the fields parameter as well as the `id` for the created entity and a special `type` key which holds the entity type to make it easy to pipe this hash into another query. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes. Note that this differs from find() which returns an array of `dict`s. 
 
 ### Usage Example 
 
@@ -270,8 +270,10 @@ data = {
     'project': {'type':'Project','id':project_id},
     'code':'JohnnyApple_Design01_FaceFinal',
     'description': 'fixed rig per director final notes',
+    'id': 6007
     'sg_status_list':'rev',
     'entity': {'type':'Asset','id':123},
+    'type': 'Version',
     'user': {'type':'User','id':'165'},
     }
 version = sg.create("Version",data,return_fields=[''])
