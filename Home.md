@@ -37,3 +37,4 @@ To use Shotgun's Python API module, you need to place it in one of the directori
 * [[Handling ActionMenuItems|Example: Handling Shotgun ActionMenuItem calls]]
 * [[Using an ActionMenuItem to Package Versions for a Client|Example: Using an ActionMenuItem to Package Versions for a Client]]
 * [[Smart Cut Fields]]
+* [[Connection Entities|Example: Connection Entities]]
