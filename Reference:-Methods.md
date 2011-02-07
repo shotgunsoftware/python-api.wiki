@@ -45,7 +45,8 @@ Available API methods
 
 ### Description 
 
-> `dict` **Shotgun**(`string` *base_url*, `string` *script_name*, `string` *api_key*, `string` *api_ver*, `boolean` *convert\_datetimes\_to_utc*, `string` *http_proxy*)    
+`dict` **Shotgun**(`string` *base_url*, `string` *script_name*, `string` *api_key*, `string` *api_ver*, `boolean` *convert\_datetimes\_to_utc*, `string` *http_proxy*)  
+
 Constructor to create a new Shotgun instance. 
 
 ### Parameters 
@@ -95,7 +96,8 @@ sg = Shotgun(SERVER_PATH, SCRIPT_USER, SCRIPT_KEY)
 
 ### Description 
 
-> `list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*, `int` *page*)   
+`list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*, `int` *page*)   
+
 Find entities 
 
 ### Parameters 
@@ -181,8 +183,9 @@ example output:
 
 ### Description 
 
-> `list` **find_one**(`string` *entity_type*, `list` *filters*, [`list` *fields*, `list` *order*, `string` *filter_operator*)
- Find one entity. This is a wrapper for find() with a limit=1. 
+`list` **find_one**(`string` *entity_type*, `list` *filters*, [`list` *fields*, `list` *order*, `string` *filter_operator*)
+ 
+Find one entity. This is a wrapper for find() with a limit=1. This will also speeds the request as no paging information is requested from the server.
 
 ### Parameters 
 
@@ -243,8 +246,9 @@ example output:
 
 ### Description 
 
-> `dict` **create**(`string` *entity_type*, `dict` *data*) 
-  Create a new entity. 
+`dict` **create**(`string` *entity_type*, `dict` *data*) 
+  
+Create a new entity with the values provided in the `data` dictionary where keys are the fields to set with their corresponding values.
 
 ### Parameters 
 
@@ -302,7 +306,8 @@ example output:
 
 ### Description 
 
-> `dict` **update**(`string` *entity_type*, `int` *entity_id*, `dict` *data*) 
+`dict` **update**(`string` *entity_type*, `int` *entity_id*, `dict` *data*) 
+
 Update specified entity columns with paired values. 
 
 ### Parameters 
@@ -359,7 +364,8 @@ example output:
 
 ### Description 
 
-> `boolean` **delete**(`string` *entity_type*, `int` *entity_id*) 
+`boolean` **delete**(`string` *entity_type*, `int` *entity_id*) 
+
 Retires the entity matching entity\_type and entity\_id. 
 
 ### Parameters 
@@ -396,7 +402,8 @@ example output:
 
 ### Description 
 
-> `boolean` **revive**(`string` *entity_type*, `int` *entity_id*) 
+`boolean` **revive**(`string` *entity_type*, `int` *entity_id*) 
+
 Revives (un-deletes) the entity matching entity\_type and entity\_id. 
 
 ### Parameters 
@@ -433,7 +440,8 @@ example output:
 
 ### Description 
 
-> `list` **batch**(`list` *requests*) 
+`list` **batch**(`list` *requests*) 
+
 Make a batch request of several create, update, and/or delete calls at one time. This is for performance when making large numbers of requests, as it cuts down on the overhead of roundtrips to the server and back. All requests are performed within a transaction, and if any request fails, all of them will be rolled back. 
 
 ### Parameters 
@@ -532,7 +540,8 @@ example output:
 
 ### Description 
 
-> None **upload**(`string` *entity_type*, `int` *entity_id*, `string` *path*, [`string` *field_name*, `string` *display_name,* `string` *tag_list*]) 
+None **upload**(`string` *entity_type*, `int` *entity_id*, `string` *path*, [`string` *field_name*, `string` *display_name,* `string` *tag_list*]) 
+
 Uploads a file from a local directory and links it to a specified entity. Optionally assign the file to a specific field. Optionally create a display name for the label. 
 
 ### Parameters 
@@ -579,8 +588,9 @@ example output:
 
 ### Description 
 
-> None **upload_thumbnail**(`string` *entity_type*, `int` *entity_id*, `string` *path*) 
-Uploads a file from a local directory and assigns it as the thumbnail for the specified entity. 
+None **upload_thumbnail**(`string` *entity_type*, `int` *entity_id*, `string` *path*) 
+
+Uploads a file from a local directory and assigns it as the thumbnail for the specified entity. **Note**: Currently you cannot un-set or clear a thumbnail on an entity. This is a known issue that has an associated bug ticket. 
 
 ### Parameters 
 
@@ -620,7 +630,8 @@ example output:
 
 ### Description 
 
-> `Binary` **download_attachment**(`int` *entity_id*) 
+`Binary` **download_attachment**(`int` *entity_id*) 
+
 Returns binary content of Attachment entity with specified id. 
 
 ### Parameters 
@@ -657,7 +668,8 @@ example output:
 
 ### Description 
 
-> `list` **schema_read**() 
+`list` **schema_read**() 
+
 Returns properties for all fields for all entities. 
 
 ### Parameters 
@@ -721,7 +733,8 @@ example output (edited for brevity):
 
 ### Description 
 
-> `list` **schema\_field\_read**(`string` *entity_type*, `string` *field_name*) 
+`list` **schema\_field\_read**(`string` *entity_type*, `string` *field_name*) 
+
 Returns properties for a specified field (or all fields if none is specified) for the specified entity. 
 
 ### Parameters 
@@ -774,7 +787,8 @@ Unlike how the results of a find() can be pumped `int`o a create() or update(), 
 
 ### Description 
 
-> `list` **schema\_entity\_read()** 
+`list` **schema\_entity\_read()** 
+
 Returns all active entities and their display names. 
 
 ### Returns 
@@ -847,7 +861,8 @@ example output:
 
 ### Description 
 
-> `boolean` **schema\_field\_delete**(`string` *entity_type*, `string` *field_name*) 
+`boolean` **schema\_field\_delete**(`string` *entity_type*, `string` *field_name*) 
+
 Will delete the field specified for the entity specified. 
 
 ### Parameters 
@@ -884,7 +899,8 @@ example output:
 
 ### Description 
 
-> `boolean` **schema\_field\_update**(`string` *entity_type*, `string` *field_name*, `dict` *properties*) 
+`boolean` **schema\_field\_update**(`string` *entity_type*, `string` *field_name*, `dict` *properties*) 
+
 Updates the specified properties for the specified field on the specified entity.   Note that although the property name may be the key in a nested `dict`ionary, like 'summary_default', it is treated no differently than keys that are up one level, like 'description'.  See [example output][18] of schema\_field\_read(). 
 
  [18]: #schema_field_read_example_output
@@ -926,8 +942,9 @@ example output:
 
 ### Description 
 
-> `string` schema\_field\_create(`string` *entity_type*, `string` *field_type,* `string` *display_name,* `dict` *properties*) 
-  Create a field of specified type on specified Asset.
+`string` schema\_field\_create(`string` *entity_type*, `string` *field_type,* `string` *display_name,* `dict` *properties*) 
+  
+Create a field of specified type on specified Asset.
 
 ### Parameters
 
@@ -982,7 +999,7 @@ example output:
 
 ### Description 
 
-> `None` **set\_session\_uuid**(`string` *session_uuid*)  
+`None` **set\_session\_uuid**(`string` *session_uuid*)  
 
 Sets the browser session_uuid in the current Shotgun API instance. When this is set, any events generated by the API will include the session_uuid value on the corresponding EventLogEntries. If there is a current browser session open with this session_uuid, the browser will display updates for these events.
 
