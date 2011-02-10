@@ -20,7 +20,7 @@ Summary type fields like Query Fields and Pipeline Step summary fields are curre
 * `name:` This is a UI-only field that is a combination of the 'firstname' + ' ' + 'lastname'. 
 
 ### Shot
-* **Smart Cut Fields:** These fields are available only in the browser UI. You can read more about smart cut fields and the API at https://support.shotgunsoftware.com/entries/76524-smart-cut-fields-and-the-api
+* **Smart Cut Fields:** These fields are available only in the browser UI. You can read more about smart cut fields and the API at [[Smart-Cut-Fields]]
     * `smart_cut_in` 
     * `smart_cut_out`
     * `smart_cut_duration`
