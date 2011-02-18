@@ -167,13 +167,13 @@ example output:
 
 ```text
  Found 7 assets  
- [{'code': 'Gopher', 'id': 32, 'sg\_asset\_type': 'Character', 'type': 'Asset'},  
-  {'code': 'Cow', 'id': 33, 'sg\_asset\_type': 'Character', 'type': 'Asset'},  
-  {'code': 'Bird\_1', 'id': 35, 'sg\_asset_type': 'Character', 'type': 'Asset'},  
-  {'code': 'Bird\_2', 'id': 36, 'sg\_asset_type': 'Character', 'type': 'Asset'},  
-  {'code': 'Bird\_3', 'id': 37, 'sg\_asset_type': 'Character', 'type': 'Asset'},  
-  {'code': 'Raccoon', 'id': 45, 'sg\_asset\_type': 'Character', 'type': 'Asset'},  
-  {'code': 'Wet Gopher', 'id': 149, 'sg\_asset\_type': 'Character', 'type': 'Asset'}]  
+ [{'code': 'Gopher', 'id': 32, 'sg_asset_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Cow', 'id': 33, 'sg_asset_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Bird_1', 'id': 35, 'sg_asset_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Bird_2', 'id': 36, 'sg_asset_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Bird_3', 'id': 37, 'sg_asset_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Raccoon', 'id': 45, 'sg_asset_type': 'Character', 'type': 'Asset'},  
+  {'code': 'Wet Gopher', 'id': 149, 'sg_asset_type': 'Character', 'type': 'Asset'}]  
 ```
 
 
@@ -237,7 +237,7 @@ else:
 example output: 
 
 ```text
- {'code': 'Gopher', 'id': 32, 'sg\_status\_`list`': 'ip', 'type': 'Asset'} 
+ {'code': 'Gopher', 'id': 32, 'sg_status_list': 'ip', 'type': 'Asset'} 
 ```
 
 
@@ -290,9 +290,9 @@ example output:
 ```text
  {  
     'project': {'type':'Project','id':project_id},  
-    'code':'JohnnyApple\_Design01\_FaceFinal',  
+    'code':'JohnnyApple_Design01_FaceFinal',  
     'description': 'fixed rig per director final notes',  
-    'sg\_status\_`list`':'rev',  
+    'sg_status_`list`':'rev',  
     'entity': {'type':'Asset','id':123},  
     'user': {'type':'User','id':'165'},   'type': 'Version',  
  }  
@@ -349,7 +349,7 @@ example output:
 ```text
  {'type': 'Shot',  
   'id': 55,  
-  'sg\_status\_`list`': 'rev',  
+  'sg_status_`list`': 'rev',  
   'shots': [{'id': 40435, 'name': '100_010', 'type': 'Shot', 'valid': 'valid'},  
             {'id': 40438, 'name': '100_040', 'type': 'Shot', 'valid': 'valid'},  
             {'id': 40441, 'name': '100_070', 'type': 'Shot', 'valid': 'valid'}]  
@@ -393,8 +393,9 @@ pprint(result)
 example output: 
 
 ```text
- True 
-``` 
+True
+
+```
 
 
 <a name="revive"></a>
@@ -694,7 +695,7 @@ pprint(result)
 example output (edited for brevity): 
 
 ```text
- {'ActionMenuItem': {'entity\_type': {'data\_type': {'editable': False, 'value': 'text'},  
+ {'ActionMenuItem': {'entity_type': {'data_type': {'editable': False, 'value': 'text'},  
                                       'description': {'editable': True, 'value': ''},  
                                       'editable': {'editable': False, 'value': True},  
                                       'entity_type': {'editable': False, 'value': 'ActionMenuItem'},  
@@ -713,7 +714,7 @@ example output (edited for brevity):
   ...  
   ...  
   ...  
-  'ApiUser': {'created\_at': {'data\_type': {'editable': False, 'value': 'date_time'},  
+  'ApiUser': {'created_at': {'data_type': {'editable': False, 'value': 'date_time'},  
               'description': {'editable': True, 'value': ''},  
               'editable': {'editable': False, 'value': True},  
               'entity_type': {'editable': False, 'value': 'ApiUser'},  
@@ -762,7 +763,7 @@ pprint(result)
 example output: 
 
 ```text
- {'shots': {'data\_type': {'editable': False, 'value': 'multi\_entity'},  
+ {'shots': {'data_type': {'editable': False, 'value': 'multi_entity'},  
             'description': {'editable': True, 'value': ''},  
             'editable': {'editable': False, 'value': True},  
             'entity_type': {'editable': False, 'value': 'Asset'},  
