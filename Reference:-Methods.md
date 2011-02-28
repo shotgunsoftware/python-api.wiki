@@ -512,8 +512,8 @@ example output:
    'type': 'Shot',  
    'id': 3722,  
    'project': {'id': 4, 'name': 'Demo Project', 'type': 'Project'}}]  
- ```
- 
+```
+
 ```python
 # ----------------------------------------------
 # All three types of requests in one batch!
