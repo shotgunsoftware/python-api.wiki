@@ -1,4 +1,4 @@
-This is an example ActionMenu Python class to handle the POST request sent from an ActionMenuItem. It doesn't manage dispatching custom protocols but rather takes the arguments from any POST data and parses them into the easily accessible and correctly typed instance variables for your Python scripts.
+This is an example ActionMenu Python class to handle the GET request sent from an ActionMenuItem. It doesn't manage dispatching custom protocols but rather takes the arguments from any GET data and parses them into the easily accessible and correctly typed instance variables for your Python scripts.
 
 ```python
 #!/usr/bin/env python
@@ -8,7 +8,7 @@ This is an example ActionMenu Python class to handle the POST request sent from 
 # Description
 # ---------------------------------------------------------------------------------------------
 """
-The values sent by the Action Menu Item are in the form of a POST request that is similar to the
+The values sent by the Action Menu Item are in the form of a GET request that is similar to the
 format: myCoolProtocol://doSomethingCool?user_id=24&user_login=shotgun&title=All%20Versions&...
 
 In a more human-readable state that would translate to something like this:
@@ -209,7 +209,7 @@ if __name__ == "__main__":
         sa = ShotgunAction(sys.argv[1])
         logger.info("ShotgunAction: Firing... %s" % (sys.argv[1]) )
     except IndexError, e:
-        raise ShotgunActionException("Missing POST arguments")
+        raise ShotgunActionException("Missing GET arguments")
 
     logger.info("ShotgunAction process finished.")
 ```
