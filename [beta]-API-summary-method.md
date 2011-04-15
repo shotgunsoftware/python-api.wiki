@@ -1,3 +1,8 @@
+***
+The summarize() method was added to the Python API after v3.0.7 and is available as a beta feature in the [[summary grouping branch|https://github.com/shotgunsoftware/python-api/tree/summary_grouping]]. It **requires** Shotgun server version v2.4.0+. 
+
+Please submit any bugs directly to Shotgun support, or if you are on the shotgun-dev list, you can send any feedback or comments through there.
+
 <a name="summarize"></a>
 # summarize() 
 
