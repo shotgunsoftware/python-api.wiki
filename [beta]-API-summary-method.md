@@ -111,3 +111,51 @@ example output:
              'summaries': {'duration': 3480, 'id': 5}}],
  'summaries': {'duration': 10980, 'id': 15}}
 ```
+
+## Valid summary operators by field data type
+
+`date` | `datetime`  
+count, record_count, earliest, latest  
+ 
+`number` | `timecode`  
+count, record_count, sum, minimum, maximum, average
+
+`status list`  
+status, status_percentage (requires **value** key in the **summary_fields** dict)
+
+`checkbox`  
+record_count, checked, unchecked
+
+`text`  
+count, record_count  
+
+`list`  
+count, record_count, percentage (requires **value** key in the **summary_fields** dict)
+
+`duration`  
+count, record_count, sum, minimum, maximum, average
+
+`entity` | `multi-entity`  
+count, record_count
+
+
+## Valid grouping options by field data type
+
+`date` | `datetime`  
+exact, day, week, month, year  
+ 
+`number` | `timecode`  
+exact, tens, hundreds, thousands, tensofthousands, hundredsofthousands, millions  
+
+`status list` | `checkbox`  
+exact  
+
+`text` | `list`  
+exact, firstletter  
+
+`duration`  
+exact, oneday, fivedays
+
+`entity` | `multi-entity`  
+exact, entitytype, firstletter
+
