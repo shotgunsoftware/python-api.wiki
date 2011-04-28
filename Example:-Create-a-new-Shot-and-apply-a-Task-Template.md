@@ -4,7 +4,7 @@ Creating a new Shot with a Task Template is just like linking it to another enti
 First we need to find the Task Template we're going to apply. We'll assume you know the name of the Task Template you want to use.
 
 ```python
-filters = [ ['name','is', '3D Shot Template' ]
+filters = [ ['code','is', '3D Shot Template' ]
 template = sg.find_one('TaskTemplate',filters)
 ```
 
