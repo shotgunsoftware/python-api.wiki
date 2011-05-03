@@ -17,7 +17,7 @@ Summarize and optionally group entities based on the given filter and grouping v
 *   `string` **entity_type** (*required*)  
     The entity type to summarize on (in CamelCase format). Example: TimeLog. 
 *   `list` **filters** (*required*)  
-    An array of array conditions used to filter the summarize query. You can find the [reference for filter values here][filter syntax].  
+    An array of array conditions used to filter the summarize query. You can find the [[reference for filter values here|Reference: Filter Syntax]].  
     *   Each condition should be in the format [ column_name, operator, value1(, value2) ] defined as the following: 
     *   column\_name (`string`):  The system name of the column (not the display name) Examples: “code”, “sg\_asset_type”. 
     *   operator (`string`):  the operator as it appears in the query builder. Examples: “is”, “is\_not”, "between", “in\_last”. 
