@@ -75,6 +75,57 @@ sg.update ('Task', 123, {'duration':3600})
 ```
 only `duration` is updated.  
 
+## Task has start_date and due_date (no duration) 
+```python
+# Task = {'start_date': '2011-05-20', 'due_date': '2011-05-25', 'duration': None, 'id':123}
+```
+### Update `start_date`
+```python
+sg.update ('Task', 123, {'start_date':'2011-05-25'})
+# Task = {'start_date': '2011-05-25', 'due_date': '2011-05-25', 'duration': 600, 'id':123}
+```
+`start_date` is updated.  
+`duration` is updated to (`due_date` - `start_date`).
+### Update `due_date`
+```python
+sg.update ('Task', 123, {'due_date':'2011-05-30'})
+# Task = {'start_date': '2011-05-20', 'due_date': '2011-05-30', 'duration': 4200, 'id':123}
+```
+`due_date` is updated.  
+`duration` is updated to (`due_date` - `start_date`) 
+### Update `duration`
+```python
+sg.update ('Task', 123, {'duration':3600})
+# Task = {'start_date': '2011-05-20', 'due_date': '2011-05-27', 'duration': 3600, 'id':123}
+```
+`duration` is updated.  
+`due_date` is updated to (`start_date` + `duration`)
+
+## Task has start_date, due_date, and duration  
+```python
+# Task = {'start_date': '2011-05-20', 'due_date': '2011-05-25', 'duration': 2400, 'id':123}
+```
+### Update `start_date`
+```python
+sg.update ('Task', 123, {'start_date':'2011-05-25'})
+# Task = {'start_date': '2011-05-20', 'due_date': '2011-05-30', 'duration': 2400, 'id':123}
+```
+`start_date` is updated.  
+`due_date` is updated to (`start_date` + `duration`).
+### Update `due_date`
+```python
+sg.update ('Task', 123, {'due_date':'2011-05-30'})
+# Task = {'start_date': '2011-05-20', 'due_date': '2011-05-30', 'duration': 4200, 'id':123}
+```
+`due_date` is updated.  
+`duration` is updated to (`due_date` - `start_date`) 
+### Update `duration`
+```python
+sg.update ('Task', 123, {'duration':3600})
+# Task = {'start_date': '2011-05-20', 'due_date': '2011-05-27', 'duration': 3600, 'id':123}
+```
+`duration` is updated.  
+`due_date` is updated to (`start_date` + `duration`)
 
 
 * Set schedule fields (`milestone`, `duration`, `start_date`, `due_date`) after all other fields, because the Project and Task Assignees affect schedule calculations.
