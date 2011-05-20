@@ -22,7 +22,9 @@ When updating Task dates in an API update() request, there is no specified order
 * If `due_date` and `duration` are set together (without `start_date`), `duration` is set first, then `due_date` (otherwise setting `duration` will change `due_date` after it is set).
 
 # Examples
-The following examples show what the resulting Task object will look like after being run on the initial Task object listed under the header of each section. 
+The following examples show what the resulting Task object will look like after being run on the initial Task object listed under the header of each section.  
+
+The `duration` values in the following examples assume your Shotgun instance is set to 10-hour work days. If your server is configured with a different setting, the `duration` values will vary. (_reminder: the `duration` field stores duration values in minutes_)
 
 ## Universal
 **Regardless of current values on the Task, this behavior rules**
