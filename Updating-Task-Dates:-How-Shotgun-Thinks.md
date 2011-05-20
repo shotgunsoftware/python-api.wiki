@@ -1,22 +1,59 @@
-When updating Task dates in an API update() request, there is no specified order to the values that are passed in. In order to clarify how updates are handled by Shotgun when there are multiple fields provided, we're showing you how Shotgun thinks in the bullet points below:
+When updating Task dates in an API update() request, there is no specified order to the values that are passed in. Shotgun also does automatic calculation of the `start_date`, `due_date`, and `duration` fields for convenience. In order to clarify how updates are handled by Shotgun we are providing some general rules below and examples of what will happen when you make updates to your Tasks.
 
 # General Rules
-* Set schedule fields (`milestone`, `duration`, `start_date`, `due_date`) after all other fields, because the Project and Task Assignees affect schedule calculations.
+* Updating the `start_date` automatically updates the `due_date` (`duration` remains constant)
 
-* If `start_date` and `due_date` are both set, then ignore `duration` (`duration` can often be wrong since it's easy to calculate scheduling incorrectly).
+* Updating the `due_date` automatically updates the `duration` (`start_date` remains constant)
 
-* If both `start_date` and `due_date` are provided, set `start_date` before `due_date`.
+* Updating the `duration` automatically updates the `due_date` (`start_date` remains constant)
 
-* Set `milestone` before other schedule fields (because `start_date`, `due_date`, and duration get lost if `milestone` is not set to false first)
+* When updating Task values, Shotgun sets schedule fields (`milestone`, `duration`, `start_date`, `due_date`) after all other fields, because the Project and Task Assignees affect schedule calculations.
 
-* If `milestone` is being set to `True`, ignore `duration`
+* If `start_date` and `due_date` are both set, `duration` is ignored (`duration` can often be wrong since it's easy to calculate scheduling incorrectly).
 
-* If `milestone` is set to `True` and `start_date` and `due_date` are also being set to conflicting values, raise an Exception.
+* If both `start_date` and `due_date` are provided, Shotgun sets `start_date` before `due_date`.
 
-* If `due_date` and `duration` are set together (without `start_date`), set `due_date` after `duration` (otherwise setting `duration` will change `due_date` after it is set).
+* Set `milestone` before other schedule fields (because `start_date`, `due_date`, and `duration` get lost if `milestone` is not set to `False` first)
+
+* If `milestone` is being set to `True`, `duration` is ignored.
+
+* If `milestone` is set to `True` and `start_date` and `due_date` are also being set to conflicting values, an Exception is raised.
+
+* If `due_date` and `duration` are set together (without `start_date`), `duration` is set first, then `due_date` (otherwise setting `duration` will change `due_date` after it is set).
 
 # Examples
 The following examples show what the resulting Task object will look like after being run on the initial Task object listed under the header of each section. 
+
+## Universal
+**Regardless of current values on the Task, this behavior rules**
+```python
+Task = {'start_date': '2011-05-20', 'due_date': '2011-05-25', 'duration': 2400, 'id':123}
+```
+### Update `start_date` and `due_date`
+`duration` is ignored if also provided. It is instead set automatically as (`due_date` - `start_date`)
+```python
+sg.update ('Task', 123, {'start_date':'2011-05-25', 'due_date':'2011-05-30', 'duration':1200})
+# Task = {'start_date': '2011-05-25', 'due_date': '2011-05-30', 'duration': 2400, 'id':123}
+```
+`start_date` is updated.
+`due_date` is updated.
+`duration` is calculated as (`due_date` - `start_date`) **note the value provided in the update() is ignored. (and in this case was also incorrect).
+### Update `start_date` and `duration`
+```python
+sg.update ('Task', 123, {'start_date':'2011-05-25', 'duration':3600})
+# Task = {'start_date': '2011-05-25', 'due_date': '2011-06-01', 'duration': 3600, 'id':123}
+```
+`start_date` is updated.  
+`duration` is updated.
+`due_date` is updated to (`start_date` + `duration`).
+### Update `due_date` and `duration`
+```python
+sg.update ('Task', 123, {'due_date': '2011-05-20', 'duration':3600})
+# Task = {'start_date': '2011-05-20', 'due_date': '2011-05-20', 'duration': 600, 'id':123}
+```
+`duration` is updated.  
+`due_date` is updated.
+`duration` is calculated as (`due_date` - `start_date`) **note that this means the `duration` provided is overwritten and thus ignored.**
 
 ## Task has start_date only
 ```python
