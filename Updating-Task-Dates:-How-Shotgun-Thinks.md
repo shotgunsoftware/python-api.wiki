@@ -37,25 +37,25 @@ Task = {'start_date': '2011-05-20', 'due_date': '2011-05-25', 'duration': 2400, 
 sg.update ('Task', 123, {'start_date':'2011-05-25', 'due_date':'2011-05-30', 'duration':1200})
 # Task = {'start_date': '2011-05-25', 'due_date': '2011-05-30', 'duration': 2400, 'id':123}
 ```
-`start_date` is updated.
-`due_date` is updated.
-`duration` is calculated as (`due_date` - `start_date`) **note the value provided in the update() is ignored. (and in this case was also incorrect).
+`start_date` is updated.  
+`due_date` is updated.  
+`duration` is calculated as (`due_date` - `start_date`) **Note the value provided in the update() is ignored (and in this case was also incorrect).**  
 ### Update `start_date` and `duration`
 ```python
 sg.update ('Task', 123, {'start_date':'2011-05-25', 'duration':3600})
 # Task = {'start_date': '2011-05-25', 'due_date': '2011-06-01', 'duration': 3600, 'id':123}
 ```
 `start_date` is updated.  
-`duration` is updated.
-`due_date` is updated to (`start_date` + `duration`).
+`duration` is updated.  
+`due_date` is updated to (`start_date` + `duration`).  
 ### Update `due_date` and `duration`
 ```python
 sg.update ('Task', 123, {'due_date': '2011-05-20', 'duration':3600})
 # Task = {'start_date': '2011-05-20', 'due_date': '2011-05-20', 'duration': 600, 'id':123}
 ```
 `duration` is updated.  
-`due_date` is updated.
-`duration` is calculated as (`due_date` - `start_date`) **note that this means the `duration` provided is overwritten and thus ignored.**
+`due_date` is updated.  
+`duration` is calculated as (`due_date` - `start_date`) **Note that this means the `duration` provided is overwritten.**  
 
 ## Task has start_date only
 ```python
@@ -66,7 +66,7 @@ Task = {'start_date': '2011-05-20', 'due_date': None, 'duration': None, 'id':123
 sg.update ('Task', 123, {'start_date':'2011-05-25'})
 # Task = {'start_date': '2011-05-25', 'due_date': None, 'duration': None, 'id':123}
 ```
-Only `start_date` is updated.
+Only `start_date` is updated.  
 ### Update `due_date`
 ```python
 sg.update ('Task', 123, {'due_date':'2011-05-25'})
@@ -80,7 +80,7 @@ sg.update ('Task', 123, {'duration':2400})
 # Task = {'start_date': '2011-05-20', 'due_date': '2011-05-25', 'duration': 2400, 'id':123}
 ```
 `duration` is updated.  
-`due_date` is set to (`start_date` + `duration`)
+`due_date` is set to (`start_date` + `duration`)  
 
 ## Task has due_date only
 ```python
@@ -92,7 +92,7 @@ sg.update ('Task', 123, {'start_date':'2011-05-20'})
 # Task = {'start_date': '2011-05-20', 'due_date': '2011-05-25', 'duration': 2400, 'id':123}
 ```
 `start_date` is updated.  
-`duration` is updated to (`due_date` - `start_date`).
+`duration` is updated to (`due_date` - `start_date`).  
 ### Update `due_date`
 ```python
 sg.update ('Task', 123, {'due_date':'2011-05-20'})
