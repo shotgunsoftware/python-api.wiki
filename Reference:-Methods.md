@@ -278,7 +278,7 @@ data = {
     'sg_status_list':'rev',
     'entity': {'type':'Asset','id':123},
     'type': 'Version',
-    'user': {'type':'User','id':'165'},
+    'user': {'type':'HumanUser','id':'165'},
     }
 version = sg.create("Version",data,return_fields=[''])
 pprint(version)
@@ -294,7 +294,7 @@ example output:
     'description': 'fixed rig per director final notes',  
     'sg_status_`list`':'rev',  
     'entity': {'type':'Asset','id':123},  
-    'user': {'type':'User','id':'165'},   'type': 'Version',  
+    'user': {'type':'HumanUser','id':'165'},   'type': 'Version',  
  }  
 ```
 
