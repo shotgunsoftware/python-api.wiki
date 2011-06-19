@@ -159,10 +159,9 @@
 							    'ends_with'  
 							    'in'  
       
-    tag_list                    'is'  
+    tag_list                    'is'  ** Note:  when used on tag_list, this functions as 
+												you would expect 'contains' to function  
 							    'is_not'  
-							    'contains'  
-							    'not_contains'  
 							    'in'  
 							    'name_contains'  
 							    'name_not_contains'  
