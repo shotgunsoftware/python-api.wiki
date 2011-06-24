@@ -648,9 +648,9 @@ Returns binary content of Attachment entity with specified id.
 
 ```python
 # ----------------------------------------------
-   # Download Attachment
-  # ----------------------------------------------
-   attachment_id = 12
+# Download Attachment
+# ----------------------------------------------
+ attachment_id = 12
  quicktime_file = sg.download_attachment(attachment_id)
 
 ```
