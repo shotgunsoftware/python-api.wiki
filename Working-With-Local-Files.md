@@ -14,9 +14,9 @@ There is a new key in the dictionary that represents file/link fields called `li
 * `link_type`: 'local'
 * `name`: the display name of the local file.  This is set to the filename by default but can be overridden by setting this explicitly.
 * `local_path`: the full path to the file on the current platform. The Python API tries to determine the platform it is currently running on and then copies the value from the corresponding key above to this field for convenience.
-* `local_path_linux`: full path to file on a Mac as defined by the LocalStorage (or None if no Linux path is set)
+* `local_path_linux`: full path to file on a Linux PC as defined by the LocalStorage (or None if no Linux path is set)
 * `local_path_mac`: full path to file on a Mac as defined by the LocalStorage (or None if no Mac path is set)
-* `local_path_windows`: full path to file on a Mac as defined by the LocalStorage (or None if no Windows path is set)
+* `local_path_windows`: full path to file on a Windows PC as defined by the LocalStorage (or None if no Windows path is set)
 * `local_storage`: a dictionary representing which LocalStorage entity is applied for this local file link
 * `url`: a `file://` link provided for convenience pointing to the value in the `local_path`
 
