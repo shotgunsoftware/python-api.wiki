@@ -71,7 +71,7 @@
 
 
 
-## image
+## image (read-only)
 
 **Value**: `"string"` | `None`  
 
