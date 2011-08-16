@@ -489,7 +489,7 @@ Make a batch request of several create, update, and/or delete calls at one time.
 # ----------------------------------------------
 # Make a bunch of shots
 # ----------------------------------------------
-batch_data = `list`()
+batch_data = []
 for i in range(1,100):
 	data = {
 		"code":"shot_%04d" % i,
