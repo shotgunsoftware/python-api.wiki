@@ -45,3 +45,15 @@ Query fields are also summary fields like Pipeline Steps, the query is run from 
 ## Audit Fields
 You can set the `created_by` and `created_at` fields via the API **at creation time**. This is often useful for when you're importing or migrating data from another source and want to keep the history in tact. However, you cannot set the `updated_by` and `updated_at` fields. These are automatically set whenever an entity is created or updated. 
 
+
+
+## Logging
+The wrapper uses standard python logging. The default level is set to ERROR, if you wish to see more verbose output, the level can be set in the calling script:
+
+
+```python
+    import logging
+    sg_log = logging.getLogger('shotgun_api3')
+    sg_log.setLevel(logging.DEBUG)
+    
+```
