@@ -48,12 +48,32 @@ You can set the `created_by` and `created_at` fields via the API **at creation t
 
 
 ## Logging
-The wrapper uses standard python logging. The default level is set to ERROR, if you wish to see more verbose output, the level can be set in the calling script:
+The wrapper uses standard python logging but does not define a handler.   
 
+To see the logging output in stdout, define a streamhandler in your script:  
 
 ```python
     import logging
+    import shotgun_api3 as shotgun                                                                                                                                                                     
+    logging.basicConfig(level=logging.DEBUG)
+ 
+```
+
+To write logging output from the shotgun wrapper to a file, define a file handler in your script:  
+
+```python
+    import logging
+    import shotgun_api3 as shotgun                                                                                                                                                                     
+    logging.basicConfig(level=logging.DEBUG, filename='/path/to/your/log')
+ 
+```  
+
+To suppress the logging output from the wrapper in a script which uses logging, set the level of the shotgun logger to a higher level:   
+
+```python
+    import logging
+    import shotgun_api3 as shotgun                                                                                                                                                                     
     sg_log = logging.getLogger('shotgun_api3')
-    sg_log.setLevel(logging.DEBUG)
+    sg_log.setLevel(logging.ERROR)
     
 ```
