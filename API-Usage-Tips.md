@@ -56,8 +56,9 @@ To see the logging output in stdout, define a streamhandler in your script:
     import logging
     import shotgun_api3 as shotgun                                                                                                                                                                     
     logging.basicConfig(level=logging.DEBUG)
- 
 ```
+
+
 
 To write logging output from the shotgun wrapper to a file, define a file handler in your script:  
 
@@ -65,8 +66,8 @@ To write logging output from the shotgun wrapper to a file, define a file handle
     import logging
     import shotgun_api3 as shotgun                                                                                                                                                                     
     logging.basicConfig(level=logging.DEBUG, filename='/path/to/your/log')
- 
-```  
+```
+
 
 To suppress the logging output from the wrapper in a script which uses logging, set the level of the shotgun logger to a higher level:   
 
