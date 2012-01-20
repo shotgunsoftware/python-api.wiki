@@ -1,3 +1,8 @@
+> NOTE: This is intended to show the basic general workflow of how you can create triggers. It is *not* intended as a guide to writing triggers for the shotgunEventDaemon trigger script in our repository. There is [documentation](http://shotgunsoftware.github.com/shotgunEvents) provided for the [shotgunEventDaemon](https://github.com/shotgunsoftware/shotgunEvents) project that covers writing plugins specifically for that script.
+
+> We strongly recommend using the [shotgunEventDaemon](https://github.com/shotgunsoftware/shotgunEvents) for setting up your triggers as it does most of the dirty work for you and is supported by the Shotgun open source community. However, the below article will provide you a good background of generally how triggers work with Shotgun, so read it anyway!
+
+
 Let's say the status for the "Layout" Task of a shot is marked as 'Final'. It would be really nice to be able to have that automatically set the "Animation" Task status to 'ready to start' so the animator will know it's ready to start working on. Using the API and the EventLog, we can hook that up no problem...
 
 ## Find the current EventLog id
