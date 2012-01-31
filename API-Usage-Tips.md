@@ -78,3 +78,15 @@ To suppress the logging output from the wrapper in a script which uses logging, 
     sg_log.setLevel(logging.ERROR)
     
 ```
+
+
+## IronPython
+The v3.0.7 version of the Python API should work with IronPython out of the box. However, we won't be developing against that version anymore and starting with v3.0.8 the API has been rewritten and supports a JSON transport (instead of XMLRPC). While we don't _officially_ support IronPython, we certainly want to do our best to make the Shotgun API work with it when we can. To that end, some of the steps below are a little hacky, but we'll continue to work on better solutions for you
+
+v3.0.8 can be used with IronPython with a little bit of added work:
+
+* The Python API uses the zlib module to handle decompressing the gzipped response from the server. There's no built-in zlib module in IronPython, but there's a potential solution from Jeff Hardy at https://bitbucket.org/jdhardy/ironpythonzlib/src/. And the blog post about it here http://blog.jdhardy.ca/2008/12/solving-zlib-problem-ironpythonzlib.html
+
+* If you encounter any SSL errors like `unknown field: SERIALNUMBER=0123456789` or `:SSL3_GET_SERVER_CERTIFICATE:certificate verify failed`. For now you can workaround this problem by disabling ssl certificate validation which we've encountered some intermittent issues with. In the [block ~ln 70 of shotgun.py](https://github.com/shotgunsoftware/python-api/blob/master/shotgun_api3/shotgun.py#L70), force `NO_SSL_VALIDATION = True` for either case.
+
+* If you encounter `LookupError: unknown encoding: idna`, you can force utf-8 by changing iri2uri.py ~ln 71 from `authority = authority.encode('idna')` to `authority = authority.encode('utf-8')`
