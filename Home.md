@@ -12,6 +12,7 @@ To use Shotgun's Python API module, you need to place it in one of the directori
 * [[API Overview]]
 * [[Setting Up Shotgun for API Access]]
 * [[API Usage Tips]]
+* [[Shotgun Server API Changelog]]
 
 ## Reference
 * [[Reference: Methods]]
