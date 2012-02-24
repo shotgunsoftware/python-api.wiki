@@ -1,3 +1,4 @@
+
 Available API methods 
 
 *   [Shotgun()](#shotgun)
@@ -11,6 +12,8 @@ Available API methods
 *   [upload()](#upload)
 *   [upload_thumbnail()](#upload_thumbnail) 
 *   [download_attachment()](#download_attachment) 
+*   [work_schedule_read()](#work_schedule_read) 
+*   [work_schedule_update()](#work_schedule_update) 
 *   [schema_read()](#schema_read)
 *   [schema\_field\_read()](#schema_field_read) 
 *   [schema\_entity\_read()](#schema_entity_read)
@@ -30,13 +33,15 @@ Available API methods
  [8]: #upload
  [9]: #upload_thumbnail
  [10]: #download_attachment
- [11]: #schema_read
- [12]: #schema_field_read
- [13]: #schema_entity_read
- [14]: #schema_field_delete
- [15]: #schema_field_update
- [16]: #schema_field_create
- [17]: #set_session_uuid
+ [11]: #work_schedule_read
+ [12]: #work_schedule_update
+ [13]: #schema_read
+ [14]: #schema_field_read
+ [15]: #schema_entity_read
+ [16]: #schema_field_delete
+ [17]: #schema_field_update
+ [18]: #schema_field_create
+ [19]: #set_session_uuid
 
 
 
@@ -491,11 +496,11 @@ Make a batch request of several create, update, and/or delete calls at one time.
 # ----------------------------------------------
 batch_data = []
 for i in range(1,100):
-	data = {
-		"code":"shot_%04d" % i,
-		"project":project
-	}
-	batch_data.append( {"request_type":"create","entity_type":"Shot","data":data} )
+    data = {
+        "code":"shot_%04d" % i,
+        "project":project
+    }
+    batch_data.append( {"request_type":"create","entity_type":"Shot","data":data} )
 pprint( sg.batch(batch_data) )
 
 ```
@@ -662,10 +667,89 @@ example output:
 ```
 
 
+<a name="work_schedule_read"></a>
+# work_schedule_read() 
+*(requires Shotgun server >= v3.2.0 and Python API >= v3.0.9_beta1)*
+
+### Description 
+
+`dict` **work_schedule_read**(`string` *start_date*, `string` *end_date*[, `dict` *project*, `dict` *user*]) 
+
+Get the work day rules for a given date range.  
+
+### Parameters 
+
+*   `string` **start_date** (*required*)  
+    Start date of date range. Example: `2012-02-01` 
+*   `string` **end_date** (*required*)  
+    End date of date range. Example: `2012-02-03`
+*   `dict` **project**
+    Project entity to query WorkDayRules for. Example: `{'type':'Project', 'id':3}`
+*   `dict` **user**
+    HumanUser entity to query WorkDayRules for. Example: `{'type':'HumanUser', 'id':21}`
+
+### Returns 
+
+*   `dict` containing key/value pairs for each date between the start_date and 
+end dates. The key is the date. The value is a `dict` with key/value pairs for each date. These pairs include the keys:
+  * `description`: the description entered into the work day rule exception if applicable.
+  * `reason`: one of six options:
+      * `STUDIO_WORK_WEEK`: standard studio schedule applies
+      * `STUDIO_EXCEPTION`: studio-wide exception applies
+      * `PROJECT_WORK_WEEK`: standard project schedule applies
+      * `PROJECT_EXCEPTION`: project-specific exception applies
+      * `USER_WORK_WEEK`: standard user work week applies
+      * `USER_EXCEPTION`: user-specific exception applies     
+
+### Usage Example 
+
+```python
+# ----------------------------------------------
+# Lookup Christmas Work Week for Studio
+# ----------------------------------------------
+start_date = '2012-12-24'
+end_date = '2012-12-28'
+result = sg.work_schedule_read(start_date, end_date)
+pprint(result)
+
+```
+
+example output: 
+
+```text
+ {'2012-12-24': {'description': 'Christmas Eve',
+                'reason': 'STUDIO_EXCEPTION',
+                'working': False},
+ '2012-12-25': {'description': 'Christmas',
+                'reason': 'STUDIO_EXCEPTION',
+                'working': False},
+ '2012-12-26': {'description': None,
+                'reason': 'STUDIO_WORK_WEEK',
+                'working': True},
+ '2012-12-27': {'description': None,
+                'reason': 'STUDIO_WORK_WEEK',
+                'working': True},
+ '2012-12-28': {'description': None,
+                'reason': 'STUDIO_WORK_WEEK',
+                'working': True}} 
+```
+
+
+<a name="work_schedule_update"></a>
+# work_schedule_update() 
+*(requires Shotgun server >= v3.2.0 and Python API >= v3.0.9_beta1)*
+
+### Description 
+
+`dict` **work_schedule_update**(`string` *date*, `bool` *working*[, `string` *description*, `dict` *project*, `dict` *user*, `string` *recalculate_field*]) 
+
+Update the work schedule for a given date. If neither `project` nor `user` are passed, the studio work schedule will be updated. `project` and `user` can only be used separately.
+
+*more documentation coming*
+
+
 <a name="schema_read"></a>
 # schema_read() 
-
-### **new in Shotgun version 1.11.8** 
 
 ### Description 
 
@@ -949,28 +1033,28 @@ Create a field of specified type on specified Asset.
 
 ### Parameters
 
-*	  `string` **entity_type** (*required*)
-	  The entity type (in CamelCase format). Example: HumanUser.
-*	  `string` **field_type** (*required*)
-	  The type of field you want to create.  Valid values are:
-     	*	checkbox
-     	*	currency
-     	*	date
-     	*	date_time
-     	*	duration
-     	*	entity
-     	*	float
-     	*	list
-     	*	number
-     	*	percent
-     	*	status_list
-     	*	text
-     	*	timecode
-     	*	url
-*	  `string` **display_name** (*required*)
-	  Specifies the display name of the field you are creating.  The system name will be created from this display name and returned upon successful creation.
-*	  `dict` **properties** (*optional*)
-	  Use this to specify other field properties such as the 'description' or 'summary_default'.
+*     `string` **entity_type** (*required*)
+      The entity type (in CamelCase format). Example: HumanUser.
+*     `string` **field_type** (*required*)
+      The type of field you want to create.  Valid values are:
+        *   checkbox
+        *   currency
+        *   date
+        *   date_time
+        *   duration
+        *   entity
+        *   float
+        *   list
+        *   number
+        *   percent
+        *   status_list
+        *   text
+        *   timecode
+        *   url
+*     `string` **display_name** (*required*)
+      Specifies the display name of the field you are creating.  The system name will be created from this display name and returned upon successful creation.
+*     `dict` **properties** (*optional*)
+      Use this to specify other field properties such as the 'description' or 'summary_default'.
 
 ### Returns 
 
@@ -1023,5 +1107,3 @@ sg.set_session_uuid("5a1d49b0-0c69-11e0-a24c-003048d17544")
 
 
 ```
-
-
