@@ -10,6 +10,7 @@ Available API methods
 *   [batch()](#batch)
 *   [upload()](#upload)
 *   [upload_thumbnail()](#upload_thumbnail) 
+*   [upload_filmstrip_thumbnail()](#upload_filmstrip_thumbnail) 
 *   [download_attachment()](#download_attachment) 
 *   [work_schedule_read()](#work_schedule_read) 
 *   [work_schedule_update()](#work_schedule_update) 
@@ -31,16 +32,17 @@ Available API methods
  [7]: #batch
  [8]: #upload
  [9]: #upload_thumbnail
- [10]: #download_attachment
- [11]: #work_schedule_read
- [12]: #work_schedule_update
- [13]: #schema_read
- [14]: #schema_field_read
- [15]: #schema_entity_read
- [16]: #schema_field_delete
- [17]: #schema_field_update
- [18]: #schema_field_create
- [19]: #set_session_uuid
+ [10]: #upload_filmstrip_thumbnail
+ [11]: #download_attachment
+ [12]: #work_schedule_read
+ [13]: #work_schedule_update
+ [14]: #schema_read
+ [15]: #schema_field_read
+ [16]: #schema_entity_read
+ [17]: #schema_field_delete
+ [18]: #schema_field_update
+ [19]: #schema_field_create
+ [20]: #set_session_uuid
 
 
 
@@ -593,7 +595,7 @@ example output:
 
 ### Description 
 
-None **upload_thumbnail**(`string` *entity_type*, `int` *entity_id*, `string` *path*) 
+`int` **upload_thumbnail**(`string` *entity_type*, `int` *entity_id*, `string` *path*) 
 
 Uploads a file from a local directory and assigns it as the thumbnail for the specified entity. **Note**: Currently you cannot un-set or clear a thumbnail on an entity. This is a known issue that has an associated bug ticket. 
 
@@ -627,6 +629,51 @@ example output:
 
 ```text
  36 
+```
+
+
+<a name="upload_filmstrip_thumbnail"></a>
+# upload_filmstrip_thumbnail() 
+*(requires Shotgun server >= v3.1.0 and Python API >= v3.0.9_beta1)*
+
+### Description 
+
+`int` **upload_filmstrip_thumbnail**(`string` *entity_type*, `int` *entity_id*, `string` *path*) 
+
+Uploads a file from a local directory and assigns it as the filmstrip thumbnail for the specified entity. The image must be a horizontal strip of any number of frames that are exactly 240 pixels wide.  So the whole strip must be an exact multiple of 240 pixels in width.  The height can be anything (and will depend on the aspect ratio of the frames). Any image filetype that works for thumbnails will work for filmstrip thumbnails.
+
+Filmstrip thumbnails will only be visible in the Thumbnail field on an entity if a regular thumbnail image is also uploaded to the entity. The standard thumbnail is displayed by default as the poster frame. Then, on hover, the filmstrip thumbnail is displayed and updated based on your horizontal cursor position for scrubbing. On mouseout, the default thumbnail is displayed again as the poster frame.
+
+### Parameters 
+
+*   `string` **entity_type** (*required*)  
+    The entity type to link the filmstrip thumbnail to (in CamelCase format). Example: `MocapTake`
+*   `int` **entity_id** (*required*)  
+    The id of the specific entity to link the filmstrip thumbnail to. Example: `123`. 
+*   `string` **path** (*required*)  
+    The full path to the local filmstrip thumbnail file to upload. Example: `/path/to/my/filmstrip/thumb.png`
+
+### Returns 
+
+*   `int` id of the Attachment entity that was created for the image if the filmstrip thumbnail was uploaded successfully. An error is raised if not. 
+
+### Usage Example 
+
+```python
+# ----------------------------------------------
+# Upload Filmstrip Thumbnail
+# ----------------------------------------------
+version_id = 27
+thumbnail = '/data/show/ne2/100_110/anim/01.mlk-02b_filmstrip.jpg'
+result = sg.upload_thumbnail("Version", version_id, thumbnail)
+print result
+
+```
+
+example output: 
+
+```text
+ 87 
 ```
 
 
