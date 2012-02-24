@@ -1,4 +1,3 @@
-
 Available API methods 
 
 *   [Shotgun()](#shotgun)
@@ -745,8 +744,50 @@ example output:
 
 Update the work schedule for a given date. If neither `project` nor `user` are passed, the studio work schedule will be updated. `project` and `user` can only be used separately.
 
-*more documentation coming*
+### Parameters 
 
+*   `string` **date** (*required*)  
+    Date of WorkDayRule to update.. Example: `2012-12-31` 
+*   `bool` **working** (*required*)  
+    Whether it's a working day or not. Example: `False`
+*   `string` **description**
+    Reason for time off or on. Example: `New Year's Eve`
+*   `dict` **project**
+    Project entity to assign the rule to. Cannot be used with `user` parameter. Example: `{'type':'Project', 'id':3}`
+*   `dict` **user**
+    HumanUser entity to assign the rule to. Cannot be used with `project` parameter. Example: `{'type':'HumanUser', 'id':21}`
+*   `string` **recalculate_field**
+    Choose the schedule field that will be recalculated on Tasks when they are affected by a change in working schedule. Valid options are `due_date` or `duration`. Defaults to the setting defined in the Site Preferences. Example: `due_date`
+
+
+### Returns 
+
+*   `dict` containing key/value pairs for each value of the work day rule created (`date`, `description`, `project`, `user`, `working`).
+    
+
+### Usage Example 
+
+```python
+# ----------------------------------------------
+# Add New Year's Eve as a Studio holiday
+# ----------------------------------------------
+date = '2012-12-31'
+working = False
+description = "New Year's Eve"
+result = sg.work_schedule_update (date, working, description=description, project=None, user=None, recalculate_field=None)
+pprint(result)
+
+```
+
+example output: 
+
+```text
+{'date': '2012-12-31',
+ 'description': "New Year's Eve",
+ 'project': None,
+ 'user': None,
+ 'working': False}
+```
 
 <a name="schema_read"></a>
 # schema_read() 
