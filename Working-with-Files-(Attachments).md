@@ -1,4 +1,4 @@
-# Working With Attachments
+# Working With Files (Attachments)
 
 ## Introduction
 As of Shotgun v2.2.0 the Attachment entity is available via the API. An Attachment entity in the API shows up in the Shotgun UI as a File (on a Files page, or a Files tab in a detail page, for example). You can access Attachments directly to create and modify uploaded files, url links, and local files, and link them to other entities (Shots, Versions, etc). This entity works a lot like other entity types within Shotgun with a few exceptions which are detailed below.
