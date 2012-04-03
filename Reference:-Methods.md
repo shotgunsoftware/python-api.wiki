@@ -66,7 +66,9 @@ Constructor to create a new Shotgun instance.
 *   `string` **api_ver** (*default='api3'*)  
     The API version to use. This is useful for when we upgrade the Shotgun API, you can incrementally update your scripts to take advantage of the new version of the API one by one. 
 *   `boolean` **convert\_datetimes\_to_utc** (*default=True*)  
-    Automatically have the API convert datetimes between local time and UTC. Datetimes are stored in the database in UTC. If this is enabled, it will use local machine settings for timezone and daylight saving time to convert to and from UTC. Make sure they are correct. It is disabled by default to maintain consistency with past versions. 
+    Automatically have the API convert datetimes between local time and UTC. Datetimes are stored in the database in UTC. When this parameter is `True`, it will use local machine settings for timezone and daylight saving time settings in order to convert datetimes to and from UTC. Datetimes that are returned from Shotgun will be converted from UTC to the local time and the datetime object will contain a tzinfo class. Datetimes that are sent to Shotgun will be converted from local time to UTC. 
+    If this parameter is `False` the datetime object returned by Shotgun will be in UTC and will not have a tzinfo class attached. Conversely, datetimes sent to Shotgun will be assumed as UTC and will be stored as such.
+    Make sure the machine the script is running on has the correct timezone and daylight saving time settings. 
 *   `string` **http_proxy** (*default=None*)  
     URL of your proxy server, on the forms `123.123.123.123`, `123.123.123.123:8888` or `user:pass@123.123.123.123:8888`. 
 
