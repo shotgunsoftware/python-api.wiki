@@ -121,7 +121,7 @@ Find entities
     *   value2 (optional for some operators) (`int`): The second value for column comparison. This value is specified for operators such as ”between”. 
 *   `list` **fields** (*default="id"*)  
     The column fields to return for the entities. 
-    *   These are the `int`ernal codes for the columns like sg\_asset\_type not ”Asset Type”. 
+    *   These are the internal codes for the columns like sg\_asset\_type not ”Asset Type”. 
 *   `list` **order** (*default=[]*)  
     Order results using the provided column and direction `string` attributes. 
     *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc'}, {'field_name':'id','direction':'desc'}]. 
@@ -208,7 +208,7 @@ Find one entity. This is a wrapper for find() with a limit=1. This will also spe
     *   value2 (optional for some operators) (`int`):  The second value for column comparison. This value is specified for operators such as ”between”. 
 *   `list` **fields** (*default="id"*)  
     The column fields to return for the entities. 
-    *   These are the `int`ernal codes for the columns like sg\_asset\_type not ”Asset Type”. 
+    *   These are the internal codes for the columns like sg\_asset\_type not ”Asset Type”. 
 *   `list` **order** (*default=[]*)  
     Order results using the provided column and direction `string` attributes. 
     *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc', {'field_name':'id','direction':'desc'}]. 
@@ -953,7 +953,7 @@ example output:
 
 ### Note 
 
-Unlike how the results of a find() can be pumped `int`o a create() or update(), the results of schema\_field\_read() are not compatible with the format used for schema\_field\_create() or schema\_field\_update(). If you need to pipe the results from schema\_field\_read() `int`o a schema\_field\_create() or schema\_field\_update(), you will need to reformat the data in your script. 
+Unlike how the results of a find() can be pumped into a create() or update(), the results of schema\_field\_read() are not compatible with the format used for schema\_field\_create() or schema\_field\_update(). If you need to pipe the results from schema\_field\_read() into a schema\_field\_create() or schema\_field\_update(), you will need to reformat the data in your script. 
 
 
 
