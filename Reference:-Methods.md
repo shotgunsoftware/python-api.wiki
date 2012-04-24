@@ -666,8 +666,8 @@ Filmstrip thumbnails will only be visible in the Thumbnail field on an entity if
 # Upload Filmstrip Thumbnail
 # ----------------------------------------------
 version_id = 27
-thumbnail = '/data/show/ne2/100_110/anim/01.mlk-02b_filmstrip.jpg'
-result = sg.upload_thumbnail("Version", version_id, thumbnail)
+filmstrip_thumbnail = '/data/show/ne2/100_110/anim/01.mlk-02b_filmstrip.jpg'
+result = sg.upload_filmstrip_thumbnail("Version", version_id, filmstrip_thumbnail)
 print result
 
 ```
