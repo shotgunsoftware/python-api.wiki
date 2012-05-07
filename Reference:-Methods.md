@@ -646,6 +646,8 @@ Uploads a file from a local directory and assigns it as the filmstrip thumbnail 
 
 Filmstrip thumbnails will only be visible in the Thumbnail field on an entity if a regular thumbnail image is also uploaded to the entity. The standard thumbnail is displayed by default as the poster frame. Then, on hover, the filmstrip thumbnail is displayed and updated based on your horizontal cursor position for scrubbing. On mouseout, the default thumbnail is displayed again as the poster frame.
 
+The url for a filmstrip thumbnail on an entity is available by querying for the `filmstrip_image` field.
+
 ### Parameters 
 
 *   `string` **entity_type** (*required*)  
