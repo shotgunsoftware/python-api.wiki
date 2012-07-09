@@ -149,7 +149,7 @@ class ShotgunAction():
         try:
             logger.basicConfig(level=logger.DEBUG,
                             format='%(asctime)s %(levelname)-8s %(message)s',
-                            datefmt='%Y-%b-%d %H:%M:%s',
+                            datefmt='%Y-%b-%d %H:%M:%S',
                             filename=filename,
                             filemode='w+')
         except IOError, e:
