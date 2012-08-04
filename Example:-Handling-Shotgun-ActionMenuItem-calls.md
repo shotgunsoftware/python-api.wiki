@@ -1,5 +1,7 @@
 This is an example ActionMenu Python class to handle the GET request sent from an ActionMenuItem. It doesn't manage dispatching custom protocols but rather takes the arguments from any GET data and parses them into the easily accessible and correctly typed instance variables for your Python scripts.
 
+Available as a Gist at https://gist.github.com/3253287
+
 ```python
 #!/usr/bin/env python
 # encoding: utf-8
