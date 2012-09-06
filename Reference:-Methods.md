@@ -602,7 +602,7 @@ example output:
 
 `int` **upload_thumbnail**(`string` *entity_type*, `int` *entity_id*, `string` *path*) 
 
-Uploads a file from a local directory and assigns it as the thumbnail for the specified entity. **Note**: Currently you cannot un-set or clear a thumbnail on an entity. This is a known issue that has an associated bug ticket. 
+Uploads a file from a local directory and assigns it as the thumbnail for the specified entity. **Note**: You can un-set (aka clear) a thumbnail on an entity using the update() method and setting the 'image' field to `None`. This will also unset the filmstrip_thumbnail value if it is set. 
 
 ### Parameters 
 
