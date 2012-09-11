@@ -26,6 +26,7 @@ In a more human-readable state that would translate to something like this:
      'selected_ids': '2,5',
      'sort_direction': 'desc',
      'project_id': '4',
+     'session_uuid': 'd8592bd6-fc41-11e1-b2c5-000c297a5f50',
      'column_display_names': 
     [
         'Version Name',
@@ -143,6 +144,8 @@ class ShotgunAction():
         # user info who launched the ActionMenuItem
         self.user = { 'id':self.params['user_id'], 'login':self.params['user_login']}
 
+        # session_uuid
+        self.session_uuid = self.params['session_uuid']
 
     # ----------------------------------------------
     # Set up logging
@@ -212,6 +215,5 @@ if __name__ == "__main__":
         logger.info("ShotgunAction: Firing... %s" % (sys.argv[1]) )
     except IndexError, e:
         raise ShotgunActionException("Missing GET arguments")
-
     logger.info("ShotgunAction process finished.")
 ```
