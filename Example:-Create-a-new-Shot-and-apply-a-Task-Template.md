@@ -15,8 +15,7 @@ Now we can create the Shot with the link to the TaskTemplate to apply.
 data = { 'project': {'type':'Project','id':4},
          'code': '100_010',
          'description': 'dark shot with wicked cool ninjas',
-         'task_template': template,
-         'user': {'type':'HumanUser', 'id':165} }
+         'task_template': template }
  }
 result = sg.create('Shot', data)
 ```
