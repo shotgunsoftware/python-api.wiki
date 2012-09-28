@@ -3,6 +3,7 @@ Available API methods
 *   [Shotgun()](#shotgun)
 *   [find()](#find) 
 *   [find_one()](#find_one)
+*   [summarize()](#summarize)
 *   [create()](#create) 
 *   [update()](#update)
 *   [delete()](#delete)
@@ -25,6 +26,7 @@ Available API methods
  [1]: #shotgun
  [2]: #find
  [3]: #find_one
+ [21]: #summarize
  [4]: #create
  [5]: #update
  [6]: #delete
@@ -251,6 +253,248 @@ example output:
  {'code': 'Gopher', 'id': 32, 'sg_status_list': 'ip', 'type': 'Asset'} 
 ```
 
+
+
+<a name="summarize"></a>
+# summarize() 
+
+### Description 
+
+`dict` **summarize**(`string` *entity_type*, `list` *filters*, `list` *summary_fields*[, `string` *filter_operator*, `list` *grouping*)
+ 
+Summarize column data returned by a query. This provides the same functionality as the summaries in the UI. You can specify one or more fields to summarize, choose the summary type for each, and optionally group the results which will return summary information for each group as well as the total for the query.
+
+### Parameters 
+
+*   `string` **entity_type** (*required*)  
+    The entity type to summarize (in CamelCase format).  Example: Asset. 
+*   `list` **filters** (*required*)  
+    An array of array conditions used to filter the find query.   You can find the [reference for filter values here][filter syntax].  
+    *   Each condition should be in the format [ column_name, operator, value1(, value2) ] defined as the following: 
+    *   column\_name (`string`): The system name of the column (not the display name).   Examples: “code”, “sg\_asset_type”. 
+    *   operator (`string`):  The operator as it appears in the query builder.  Examples: “is”, “is\_not”, "between", “in\_last”. 
+    *   value (mixed):  The value to compare the column on. 
+    *   value2 (optional for some operators) (`int`):  The second value for column comparison. This value is specified for operators such as ”between”. 
+*   `list` **summary_fields** (*required*)  
+    A list of dictionaries with the following keys:
+    * `field`: which field you are summarizing 
+    * `type`: the type of summary you are performing on the field. Summary types can be any of [record_count, count, sum, maximum, minimum, average, earliest, latest, percentage, status_percentage, status_list, checked, unchecked] depending on the type of field you're summarizing.
+*   `string` **filter_operator** (*default="all"*)  
+    Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query. 
+*   `list` **grouping** 
+    Optional list of dicts with the following keys:
+    * `field`: a string indicating the field on `entity_type` to group results by
+    * `type`: a string indicating the type of grouping to perform for each group. Valid types depend on the type of field you are grouping on and can be one of `[exact, tens, hundreds, thousands, tensofthousands, hundredsofthousands, millions, day, week, month, quarter, year, clustered_date, oneday, fivedays, entitytype, firstletter]`
+    * `direction`: a string that sets the order to display the grouped results. Valid `direction` options are `asc` (default) and `desc`.
+
+### Returns 
+
+*   `dict` object containing `grouping` and `summaries` keys. 
+    * `grouping`: (list) of dictionaries containing grouping information:
+        * `group_name`: (str) human-readable name (aka. display name) of the value that defines the group
+        * `group_value`: data representation of the value that defines the group
+        * `summaries`: (dict) (see summary key)
+        * `groups`: (*for nested groups*): this structure will be repeated with the same structure as defined in the top-level `grouping` key.
+    * `summaries`: (dict) of key/value pairs where the key is the field name and the value is the summary value requested for that field. 
+
+### Usage Example: Count all Assets for a Project
+
+```python
+summaries = sg.summarize(entity_type='Asset', 
+                         filters = [['project', 'is', {'type':'Project', 'id':4}]], 
+                         summary_fields=[{'field':'id', 'type':'count'}])
+```
+
+Result:
+```text
+{'groups': [], 'summaries': {'id': 15}}
+```
+The total summary for the query is returned via the `summaries` dict. Each key is the field summarized and the value is the result of the summary operation for the entire result set. Note you cannot perform more than one summary on a field at a time, but you can summarize several different fields in the same call.
+
+### Usage Example: Count all Assets for a Project, grouped by sg_asset_type
+
+```python
+summaries = sg.summarize(entity_type='Asset', 
+                         filters = [['project', 'is', {'type':'Project', 'id':4}]], 
+                         summary_fields=[{'field':'id', 'type':'count'}],
+                         grouping=[{'field':'sg_asset_type','type':'exact','direction':'asc'}])
+```
+
+Result:
+```text
+{'groups': [{'group_name': 'Character',
+             'group_value': 'Character',
+             'summaries': {'id': 3}},
+            {'group_name': 'Environment',
+             'group_value': 'Environment',
+             'summaries': {'id': 3}},
+            {'group_name': 'Matte Painting',
+             'group_value': 'Matte Painting',
+             'summaries': {'id': 1}},
+            {'group_name': 'Prop',
+             'group_value': 'Prop',
+             'summaries': {'id': 4}},
+            {'group_name': 'Vehicle',
+             'group_value': 'Vehicle',
+             'summaries': {'id': 4}}],
+ 'summaries': {'id': 15}}
+```
+
+The total summary for the query is returned via the `summaries` dict. The summary for each group is returned within the `groups` dict. `group_name` is the display name for the group which is the human name value of the grouping. `group_value` is the actual value of the grouping value. This is often the same as `group_name` but in the case when grouping by entity, the `group_name` may be `PuppyA` and the `group_value` would be `{'type':'Asset','id':922,'name':'PuppyA'}`. `summaries` contains the summary calculation dict for each field requested for that group. 
+
+
+### Usage Example: Count all Tasks for a Sequence and find the latest due_date.
+
+```python
+summaries = sg.summarize(entity_type='Task', 
+                         filters = [
+                            ['entity.Shot.sg_sequence', 'is', {'type':'Sequence', 'id':2}],
+                            ['sg_status_list', 'is_not', 'na']], 
+                         summary_fields=[{'field':'id', 'type':'count'},{'field':'due_date','type':'latest'}])
+```
+
+Result:
+```python
+{'groups': [], 'summaries': {'due_date': '2013-07-05', 'id': 30}}
+``` 
+
+This shows that the there are 30 Tasks for Shots in the Sequence and the latest `due_date` of any Task is `2013-07-05`.
+
+
+### Usage Example: Count all Tasks for a Sequence, find the latest due_date and group by Shot.
+
+```python
+summaries = sg.summarize(entity_type='Task', 
+                         filters = [
+                            ['entity.Shot.sg_sequence', 'is', {'type':'Sequence', 'id':2}],
+                            ['sg_status_list', 'is_not', 'na']], 
+                         summary_fields=[{'field':'id', 'type':'count'},{'field':'due_date','type':'latest'}],
+                         grouping=[{'field':'entity','type':'exact','direction':'asc'}])
+                         )
+```
+
+Result:
+```text
+{'groups': [{'group_name': 'shot_010',
+             'group_value': {'id': 2,
+                             'name': 'shot_010',
+                             'type': 'Shot',
+                             'valid': 'valid'},
+             'summaries': {'due_date': '2013-06-18', 'id': 10}},
+            {'group_name': 'shot_020',
+             'group_value': {'id': 3,
+                             'name': 'shot_020',
+                             'type': 'Shot',
+                             'valid': 'valid'},
+             'summaries': {'due_date': '2013-06-28', 'id': 10}},
+            {'group_name': 'shot_030',
+             'group_value': {'id': 4,
+                             'name': 'shot_030',
+                             'type': 'Shot',
+                             'valid': 'valid'},
+             'summaries': {'due_date': '2013-07-05', 'id': 10}}],
+ 'summaries': {'due_date': '2013-07-05', 'id': 30}}
+```
+This shows that the there are 30 Tasks for Shots in the Sequence and the latest `due_date` of any Task is `2013-07-05`. Because the summary is grouped by `entity`, we can also see the summaries for each Shot returned. Each Shot has 10 Tasks and the latest `due_date` for each Shot. The difference between `group_name` and `group_value` is highlighted in this example as the name of the Shot is different from its value.
+
+
+### Usage Example: Count all Tasks for a Sequence, find the latest due_date, group by Shot and Pipeline Step.
+
+```python
+summaries = sg.summarize(entity_type='Task', 
+                         filters = [
+                            ['entity.Shot.sg_sequence', 'is', {'type':'Sequence', 'id':2}],
+                            ['sg_status_list', 'is_not', 'na']], 
+                         summary_fields=[{'field':'id', 'type':'count'},{'field':'due_date','type':'latest'}],
+                         grouping=[{'field':'entity','type':'exact','direction':'asc'},{'field':'step','type':'exact','direction':'asc'}])
+```
+
+Result:
+```text
+{'groups': [{'group_name': 'shot_010',
+             'group_value': {'id': 2,
+                             'name': 'shot_010',
+                             'type': 'Shot',
+                             'valid': 'valid'},
+             'groups': [{'group_name': 'Client',
+                         'group_value': {'id': 1,
+                                         'name': 'Client',
+                                         'type': 'Step',
+                                         'valid': 'valid'},
+                         'summaries': {'due_date': '2013-05-04', 'id': 1}},
+                        {'group_name': 'Online',
+                         'group_value': {'id': 2,
+                                         'name': 'Online',
+                                         'type': 'Step',
+                                         'valid': 'valid'},
+                         'summaries': {'due_date': '2013-05-05', 'id': 1}},
+                        ...
+                        ... truncated for brevity
+                        ...
+                        {'group_name': 'Comp',
+                         'group_value': {'id': 8,
+                                         'name': 'Comp',
+                                         'type': 'Step',
+                                         'valid': 'valid'},
+                         'summaries': {'due_date': '2013-06-18', 'id': 1}}],
+             'summaries': {'due_date': '2013-06-18', 'id': 10}},
+            {'group_name': 'shot_020',
+             'group_value': {'id': 3,
+                             'name': 'shot_020',
+                             'type': 'Shot',
+                             'valid': 'valid'},
+             'groups': [{'group_name': 'Client',
+                         'group_value': {'id': 1,
+                                         'name': 'Client',
+                                         'type': 'Step',
+                                         'valid': 'valid'},
+                         'summaries': {'due_date': '2013-05-15', 'id': 1}},
+                        {'group_name': 'Online',
+                         'group_value': {'id': 2,
+                                         'name': 'Online',
+                                         'type': 'Step',
+                                         'valid': 'valid'},
+                         'summaries': {'due_date': '2013-05-16', 'id': 1}},
+                        ...
+                        ... truncated for brevity
+                        ...
+                        {'group_name': 'Comp',
+                         'group_value': {'id': 8,
+                                         'name': 'Comp',
+                                         'type': 'Step',
+                                         'valid': 'valid'},
+                         'summaries': {'due_date': '2013-06-28', 'id': 1}}],
+             'summaries': {'due_date': '2013-06-28', 'id': 10}},
+            {'group_name': 'shot_030',
+             'group_value': {'id': 4,
+                             'name': 'shot_030',
+                             'type': 'Shot',
+                             'valid': 'valid'},
+             'groups': [{'group_name': 'Client',
+                         'group_value': {'id': 1,
+                                         'name': 'Client',
+                                         'type': 'Step',
+                                         'valid': 'valid'},
+                         'summaries': {'due_date': '2013-05-20', 'id': 1}},
+                        {'group_name': 'Online',
+                         'group_value': {'id': 2,
+                                         'name': 'Online',
+                                         'type': 'Step',
+                                         'valid': 'valid'},
+                         'summaries': {'due_date': '2013-05-21', 'id': 1}},
+                        ...
+                        ... truncated for brevity
+                        ...
+                        {'group_name': 'Comp',
+                         'group_value': {'id': 8,
+                                         'name': 'Comp',
+                                         'type': 'Step',
+                                         'valid': 'valid'},
+                         'summaries': {'due_date': '2013-07-05', 'id': 1}}],
+             'summaries': {'due_date': '2013-07-05', 'id': 10}}],
+ 'summaries': {'due_date': '2013-07-05', 'id': 30}}
+```
+Note that when grouping my more than one field, the grouping structure is repreated for each sub-group and summary values are returned for each group on each level.
 
 <a name="create"></a>
 # create() 
