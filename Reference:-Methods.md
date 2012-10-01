@@ -501,7 +501,7 @@ Note that when grouping my more than one field, the grouping structure is reprea
 
 ### Description 
 
-`dict` **create**(`string` *entity_type*, `dict` *data*) 
+`dict` **create**(`string` *entity_type*, `dict` *data*, `list` *return_fields*) 
   
 Create a new entity with the values provided in the `data` dictionary where keys are the fields to set with their corresponding values.
 
