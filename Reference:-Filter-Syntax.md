@@ -93,7 +93,6 @@
       
     entity                      'is'  
 							    'is_not'  
-							    'in'  
 							    'type_is'  
 							    'type_is_not'  
 							    'name_contains'  
@@ -117,7 +116,6 @@
     multi_entity                'is' ** Note:  when used on multi_entity, this functions as 
 												you would expect 'contains' to function  
 							    'is_not'  
-							    'in'  
 							    'type_is'  
 							    'type_is_not'  
 							    'name_contains'  
