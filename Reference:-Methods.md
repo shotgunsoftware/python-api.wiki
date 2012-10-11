@@ -1108,7 +1108,7 @@ Authenticate a Shotgun HumanUser. The HumanUser must be an active account.
 
 ### Returns 
 
-*   `dict` or `None` The HumanUser object including the ID if the authentication succeeded or None is unauthorized.  
+*   `dict` or `None` The HumanUser object including the ID if the authentication succeeded or None if unauthorized.  
 
 ### Usage Example 
 
