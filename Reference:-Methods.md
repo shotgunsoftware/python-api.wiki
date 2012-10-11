@@ -15,6 +15,7 @@ Available API methods
 *   [download_attachment()](#download_attachment) 
 *   [work_schedule_read()](#work_schedule_read) 
 *   [work_schedule_update()](#work_schedule_update) 
+*   [authenticate_human_user()](#authenticate_human_user)
 *   [schema_read()](#schema_read)
 *   [schema\_field\_read()](#schema_field_read) 
 *   [schema\_entity\_read()](#schema_entity_read)
@@ -39,6 +40,7 @@ Available API methods
  [12]: #work_schedule_read
  [13]: #work_schedule_update
  [14]: #schema_read
+ [22]: #authenticate_human_user
  [15]: #schema_field_read
  [16]: #schema_entity_read
  [17]: #schema_field_delete
@@ -1085,6 +1087,44 @@ example output:
  'project': None,
  'user': None,
  'working': False}
+```
+
+<a name="authenticate_human_user"></a>
+# authenticate_human_user() 
+
+### Description 
+
+`dict` or `None` **authenticate_human_user**(`string` *user_login*, `string` *user_password*) 
+
+Authenticate a Shotgun HumanUser. The HumanUser must be an active account. 
+
+### Parameters 
+
+*   `string` **user_login** (*required*)  
+    The login of an active HumanUser in Shotgun. 
+*   `string` **user_password** (*required*)  
+    The password that should correspond to the previously supplied login.
+
+
+### Returns 
+
+*   `dict` or `None` The HumanUser object including the ID if the authentication succeeded or None is unauthorized.  
+
+### Usage Example 
+
+```python
+# ----------------------------------------------
+# Authenticate a user
+# ----------------------------------------------
+result = sg.authenticate_human_user('testUser', 'testPassword')
+pprint.pprint(result)
+
+```
+
+example output: 
+
+```text
+{'id': 354, 'login': 'testUser', 'type': 'HumanUser'}
 ```
 
 <a name="schema_read"></a>
