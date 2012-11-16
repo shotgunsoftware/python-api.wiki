@@ -12,6 +12,7 @@ Available API methods
 *   [upload()](#upload)
 *   [upload_thumbnail()](#upload_thumbnail) 
 *   [upload_filmstrip_thumbnail()](#upload_filmstrip_thumbnail) 
+*   [share_thumbnail()](#share_thumbnail)
 *   [download_attachment()](#download_attachment) 
 *   [work_schedule_read()](#work_schedule_read) 
 *   [work_schedule_update()](#work_schedule_update) 
@@ -36,6 +37,7 @@ Available API methods
  [8]: #upload
  [9]: #upload_thumbnail
  [10]: #upload_filmstrip_thumbnail
+ [23]: #share_thumbnail
  [11]: #download_attachment
  [12]: #work_schedule_read
  [13]: #work_schedule_update
@@ -927,6 +929,61 @@ example output:
 
 ```text
  87 
+```
+
+<a name="share_thumbnail"></a>
+# share_thumbnail() 
+*(requires Shotgun server >= v4.0.0 and Python API >= v3.0.9)*
+
+### Description 
+
+`int` **share_thumbnail**(`list` *entities*, `string` *thumbnail_path*, `dict` *source_entity*, `bool` *filmstrip_thumbnail*) 
+
+Share the thumbnail from between entities without requiring uploading the thumbnail file multiple times. You can use this in one of two ways: 1) Upload an image to set as the thumbnail on multiple entities. 2) Update multiple entities to point to an existing entity's thumbnail.
+
+### Parameters 
+
+*   `list` **entities** (*required*)  
+    The entities to update to point to the shared thumbnail provided in standard hash (dict) format Example: `[{'type': 'Version', 'id': 123}, {'type': 'Version', 'id': 456}]`  
+*   `string` **thumbnail_path** (*required if source_entity is not provided*)  
+    The full path to the local thumbnail file to upload and share
+*   `dict` **source_entity** (*required if thumbnail_path is not provided*)  
+    The entity whos thumbnail will be the source for sharing
+*   `bool` **filmstrip_thumbnail**  
+    If `True` the filmstrip_thumbnail will be shared. If `False` (default), the static thumbnail will be shared.
+
+
+### Returns 
+
+*   `int` id of the Attachment entity that was created for the image if a thumbnail was uploaded successfully. An error is raised if not. 
+
+### Usage Example: Upload and share thumbnail
+
+```python
+thumb = '/data/show/ne2/100_110/anim/01.mlk-02b.jpg'
+e = [{'type': 'Version', 'id': 123}, {'type': 'Version', 'id': 456}]
+result = sg.share_thumbnail(entities=e, thumbnail_path=thumb)
+print result
+```
+
+example output: 
+
+```text
+ 4271 
+```
+
+### Usage Example: Share thumbnail from existing entity
+
+```python
+e = [{'type': 'Version', 'id': 123}, {'type': 'Version', 'id': 456}]
+result = sg.share_thumbnail(entities=e, source_entity={'type':'Version', 'id': 789})
+print result
+```
+
+example output: 
+
+```text
+ 4271 
 ```
 
 
