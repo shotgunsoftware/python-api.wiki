@@ -123,7 +123,7 @@
 							    'greater_than'  
 							    'between'  
 							    'not_between'  
-							    'in'  
+							    'in' ** NOTE: This is currently _only_ supported for the id field
       
     password                    ** Filtering by this data type field not supported  
       
