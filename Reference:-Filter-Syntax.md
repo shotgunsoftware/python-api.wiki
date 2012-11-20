@@ -55,41 +55,40 @@
 							    'greater_than'  
 							    'between'  
 							    'not_between'  
-							    'in'  
       
     date                        'is'  
 							    'is_not'  
-							    'less_than'  
 							    'greater_than'  
-							    'between'  
-							    'not_between'  
+							    'less_than'  
 							    'in_last'  
+							    'not_in_last'  
 							    'in_next'  
-							    'in'  
+							    'not_in_next'  
 							    'in_calendar_day'  
 							    'in_calendar_week'  
-							    'in_calendar_month'  
+							    'in_calendar_month' 
+							    'in_calendar_year' 
+							    'between'   
       
     date_time                   'is'  
 							    'is_not'  
-							    'less_than'  
 							    'greater_than'  
-							    'between'  
-							    'not_between'  
+							    'less_than'  
 							    'in_last'  
+							    'not_in_last'  
 							    'in_next'  
-							    'in'  
+							    'not_in_next'  
 							    'in_calendar_day'  
 							    'in_calendar_week'  
-							    'in_calendar_month'  
+							    'in_calendar_month' 
+							    'in_calendar_year' 
+							    'between'
       
     duration                    'is'  
 							    'is_not'  
-							    'less_than'  
 							    'greater_than'  
-							    'between'  
-							    'not_between'  
-							    'in'  
+							    'less_than'  
+							    'between'    
       
     entity                      'is'  
 							    'is_not'  
@@ -97,16 +96,13 @@
 							    'type_is_not'  
 							    'name_contains'  
 							    'name_not_contains'  
-							    'name_starts_with'  
-							    'name_ends_with'  
+							    'name_is'  
       
     float                       'is'  
 							    'is_not'  
-							    'less_than'  
 							    'greater_than'  
-							    'between'  
-							    'not_between'  
-							    'in'  
+							    'less_than'  
+							    'between'   
       
     image                       ** Filtering by this data type not supported 
       
@@ -119,9 +115,7 @@
 							    'type_is'  
 							    'type_is_not'  
 							    'name_contains'  
-							    'name_not_contains'  
-							    'name_starts_with'  
-							    'name_ends_with'  
+							    'name_not_contains'   
       
     number                      'is'  
 							    'is_not'  
@@ -135,11 +129,9 @@
       
     percent                     'is'  
 							    'is_not'  
-							    'less_than'  
 							    'greater_than'  
-							    'between'  
-							    'not_between'  
-							    'in'  
+							    'less_than'  
+							    'between'   
 	
     serializable                ** Filtering by this data type field not supported  
       
@@ -147,38 +139,28 @@
 							    'is_not'  
 
 	summary						** Filtering by this data type field not supported  
-      
-    system_task_type            ** deprecated in favor of Pipeline Steps which are treated as entity fields
-								'is' 
-							    'is_not'  
-							    'contains'  
-							    'not_contains'  
-							    'starts_with'  
-							    'ends_with'  
-							    'in'  
+ 
       
     tag_list                    'is'  ** Note:  when used on tag_list, this functions as 
 												you would expect 'contains' to function  
 							    'is_not'  
-							    'in'  
 							    'name_contains'  
 							    'name_not_contains'  
-							    'name_starts_with'  
-							    'name_ends_with'  
+							    'name_id'  
       
     text                        'is'  
 							    'is_not'  
 							    'contains'  
 							    'not_contains'  
 							    'starts_with'  
-							    'ends_with'  
+							    'ends_with'
+							    'in'
+  
       
     timecode                    'is'  
 							    'is_not'  
-							    'less_than'  
 							    'greater_than'  
-							    'between'  
-							    'not_between'  
-							    'in'  
+							    'less_than'  
+							    'between'    
       
-    url                         (*) Filtering by this data type field is not supported 
+    url                         ** Filtering by this data type field is not supported 
