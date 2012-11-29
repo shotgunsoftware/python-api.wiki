@@ -360,7 +360,7 @@ summaries = sg.summarize(entity_type='Task',
 Result:
 ```python
 {'groups': [], 'summaries': {'due_date': '2013-07-05', 'id': 30}}
-``` 
+```
 
 This shows that the there are 30 Tasks for Shots in the Sequence and the latest `due_date` of any Task is `2013-07-05`.
 
