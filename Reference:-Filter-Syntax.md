@@ -55,6 +55,8 @@
 							    'greater_than'  
 							    'between'  
 							    'not_between'  
+							    'in' 
+							    'not_in' 
       
     date                        'is'  
 							    'is_not'  
@@ -69,7 +71,9 @@
 							    'in_calendar_month' 
 							    'in_calendar_year' 
 							    'between'   
-      
+ 							    'in' 
+							    'not_in' 
+     
     date_time                   'is'  
 							    'is_not'  
 							    'greater_than'  
@@ -83,13 +87,17 @@
 							    'in_calendar_month' 
 							    'in_calendar_year' 
 							    'between'
-      
+  							    'in' 
+							    'not_in' 
+    
     duration                    'is'  
 							    'is_not'  
 							    'greater_than'  
 							    'less_than'  
 							    'between'    
-      
+ 							    'in' 
+							    'not_in' 
+     
     entity                      'is'  
 							    'is_not'  
 							    'type_is'  
@@ -97,17 +105,23 @@
 							    'name_contains'  
 							    'name_not_contains'  
 							    'name_is'  
-      
+ 							    'in' 
+							    'not_in' 
+     
     float                       'is'  
 							    'is_not'  
 							    'greater_than'  
 							    'less_than'  
 							    'between'   
-      
+ 							    'in' 
+							    'not_in' 
+     
     image                       ** Filtering by this data type not supported 
       
     list                        'is'  
 							    'is_not'  
+							    'in' 
+							    'not_in' 
      
     multi_entity                'is' ** Note:  when used on multi_entity, this functions as 
 												you would expect 'contains' to function  
@@ -116,6 +130,8 @@
 							    'type_is_not'  
 							    'name_contains'  
 							    'name_not_contains'   
+							    'in' 
+							    'not_in' 
       
     number                      'is'  
 							    'is_not'  
@@ -123,7 +139,8 @@
 							    'greater_than'  
 							    'between'  
 							    'not_between'  
-							    'in' ** NOTE: This is currently _only_ supported for the id field
+							    'in' 
+							    'not_in' 
       
     password                    ** Filtering by this data type field not supported  
       
@@ -132,11 +149,15 @@
 							    'greater_than'  
 							    'less_than'  
 							    'between'   
+							    'in' 
+							    'not_in' 
 	
     serializable                ** Filtering by this data type field not supported  
       
     status_list                 'is'  
 							    'is_not'  
+							    'in' 
+							    'not_in' 
 
 	summary						** Filtering by this data type field not supported  
  
@@ -154,7 +175,8 @@
 							    'not_contains'  
 							    'starts_with'  
 							    'ends_with'
-							    'in'
+							    'in' 
+							    'not_in' 
   
       
     timecode                    'is'  
@@ -162,5 +184,7 @@
 							    'greater_than'  
 							    'less_than'  
 							    'between'    
+							    'in' 
+							    'not_in' 
       
     url                         ** Filtering by this data type field is not supported 
