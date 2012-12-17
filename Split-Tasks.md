@@ -12,6 +12,21 @@ The Task entity now has a new field called `splits` which is a list of dictionar
 * There should be gaps between each split.
     * Gaps are defined as at least one working day. Non-workdays such as weekends and holidays are not gaps.
 
+If there are multiple splits but there between two or more splits there is no gap, an error will be raised. For example:
+
+```python
+>>> sg.update('Task', 2088, {'splits':[{'start':'2012-12-10', 'end':'2012-12-11'}, {'start':'2012-12-12', 'end':'2012-12-14'}, {'start':'2012-12-19', 'end':'2012-12-20'}]})
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/shotgun/src/python-api/shotgun_api3/shotgun.py", line 600, in update
+    record = self._call_rpc("update", params)
+  File "/shotgun/src/python-api/shotgun_api3/shotgun.py", line 1239, in _call_rpc
+    self._response_errors(response)
+  File "/shotgun/src/python-api/shotgun_api3/shotgun.py", line 1435, in _response_errors
+    "Unknown Error"))
+shotgun_api3.shotgun.Fault: API update() CRUD ERROR #5: Update failed for [Task.splits]: (task.rb) The start date in split segment 2 is only one calendar day away from  the end date of the previous segment. There must be calendar days between split segments.
+```
+
 Alternately, a split value can be set to `None` to remove splits (you can also use an empty list). This will preserve the `start_date` and `due_date` values but recalculate the `duration` value while appropriately considering all workday rules in effect.
 
 # How Do Splits Influence Dates And Dates Influence Splits
