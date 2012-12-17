@@ -175,7 +175,9 @@ Result:
 
 When a due date is set in a gap later splits are removed and the day of the due date is considered a day when work will be done
 
-For this example let's assume as a starting point the result of the 5th example.
+For this example let's assume as a starting point the result of the 5th example:
+
+[[images/Split-Tasks/shorter_duration.png]]
 
 ```python
 sg.update('Task', 2088, {
