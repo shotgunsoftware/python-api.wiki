@@ -36,6 +36,7 @@ To use Shotgun's Python API module, you need to place it in one of the directori
 * [[Task Dependencies|Example: Task Dependencies]]
 * [[Task Status Triggers|Example: Task Status Triggers]]
 * [[Updating Task Dates: How Shotgun Thinks]]
+* [[Split Tasks]]
 * [[Event Types|Event Types]]
 * [[Subversion (SVN) Integration]]
 * [[Handling ActionMenuItems|Example: Handling Shotgun ActionMenuItem calls]]
