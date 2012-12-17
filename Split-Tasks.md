@@ -170,3 +170,29 @@ sg.update('Task', 2088, {
 Result:
 
 [[images/Split-Tasks/shorter_duration2.png]]
+
+## Setting the `due_date` in a gap
+
+When a due date is set in a gap later splits are removed and the day of the due date is considered a day when work will be done
+
+For this example let's assume as a starting point the result of the 5th example.
+
+```python
+sg.update('Task', 2088, {
+    'due_date': '2012-12-13'
+})
+
+# Task = {
+#     'start_date': '2012-12-10',
+#     'due_date': '2012-12-13',
+#     'duration': 1800,
+#     'splits': [
+#         {'start': '2012-12-10', 'end': '2012-12-11'},
+#         {'start': '2012-12-13', 'end': '2012-12-13'}
+#     ]
+# }
+```
+
+Result:
+
+[[images/Split-Tasks/due_date_moved2.png]]
