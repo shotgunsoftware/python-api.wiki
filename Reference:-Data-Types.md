@@ -71,6 +71,13 @@
 
 
 
+## footage
+
+**Value**: `string "FF-ff" | None`  
+**Range**: Frames must be < Preferences value for "Advanced > Number of frames per foot of film"  
+**Note**: Format matches Preference value for "Formatting > Display of footage fields". Example above is default.`F`=Feet `f`=Frames.  
+
+
 ## image (read-only)
 
 **Value**: `"string"` | `None`  
