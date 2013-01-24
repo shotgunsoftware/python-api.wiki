@@ -24,6 +24,8 @@ Available API methods
 *   [schema\_field\_update()](#schema_field_update)
 *   [schema\_field\_create()](#schema_field_create) 
 *   [set\_session\_uuid()](#set_session_uuid)  
+*   [add\_user\_agent()](#add_user_agent)  
+*   [reset\_user\_agent()](#reset_user_agent)  
 
  [1]: #shotgun
  [2]: #find
@@ -49,7 +51,8 @@ Available API methods
  [18]: #schema_field_update
  [19]: #schema_field_create
  [20]: #set_session_uuid
-
+ [24]: #add_user_agent
+ [25]: #reset_user_agent
 
 
 <a name="shotgun"></a>
@@ -1540,6 +1543,67 @@ Sets the browser session_uuid in the current Shotgun API instance. When this is 
 # Set the browser session_uuid
 # ----------------------------------------------
 sg.set_session_uuid("5a1d49b0-0c69-11e0-a24c-003048d17544")
+
+
+```
+
+
+<a name="add_user_agent"></a>
+# add\_user\_agent() 
+*(requires Python API >= v3.0.10)*
+
+### Description 
+
+`None` **add\_user\_agent**(`string` *agent_string*)  
+
+Add agent_string to the user-agent reported to the shotgun server for this connection.  The default user-agent reports on the version of the api in use, but this allows tracking of additional strings in the web logs.
+
+### Parameters 
+
+*   `string` **agent_string** (*required*)  
+    The addtional string to be tracked. Example: 'MyApp v1.0'. 
+
+### Returns 
+
+*   `None` 
+
+### Usage Example 
+
+```python
+# ----------------------------------------------
+# Add a string to the user-agent
+# ----------------------------------------------
+sg.add_user_agent("MyApp v1.0")
+
+
+```
+
+
+<a name="reset_user_agent"></a>
+# reset\_user\_agent() 
+*(requires Python API >= v3.0.10)*
+
+### Description 
+
+`None` **reset\_user\_agent**()  
+
+Add agent_string to the user-agent reported to the shotgun server for this connection.  The default user-agent reports on the version of the api in use, but this allows tracking of additional strings in the web logs.
+
+### Parameters 
+
+*   **none** 
+
+### Returns 
+
+*   `None` 
+
+### Usage Example 
+
+```python
+# ----------------------------------------------
+# Reset the user-agent to the default
+# ----------------------------------------------
+sg.reset_user_agent()
 
 
 ```
