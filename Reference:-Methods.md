@@ -125,15 +125,7 @@ Find entities
 *   `string` **entity_type** (*required*)  
     The entity type to find (in CamelCase format). Example: MocapTake. 
 *   `list` **filters** (*required*)  
-    An array of array conditions used to filter the find query. You can find the [reference for filter values here][filter syntax].  
-    *   Each condition should be in the format [ column_name, operator, value1(, value2) ] defined as the following: 
-    *   column\_name (`string`):  The system name of the column (not the display name) Examples: “code”, “sg\_asset_type”. 
-    *   operator (`string`):  the operator as it appears in the query builder. Examples: “is”, “is\_not”, "between", “in\_last”. 
-    *   value (mixed):  The value to compare the column on. 
-    *   value2 (optional for some operators) (`int`): The second value for column comparison. This value is specified for operators such as ”between”. 
-*   `list` **fields** (*default="id"*)  
-    The column fields to return for the entities. 
-    *   These are the internal codes for the columns like sg\_asset\_type not ”Asset Type”. 
+    An array of conditions used to filter the find query. You can find the [reference for filter values here][filter syntax].
 *   `list` **order** (*default=[]*)  
     Order results using the provided column and direction `string` attributes. 
     *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc'}, {'field_name':'id','direction':'desc'}]. 
@@ -212,12 +204,7 @@ Find one entity. This is a wrapper for find() with a limit=1. This will also spe
 *   `string` **entity_type** (*required*)  
     The entity type to find (in CamelCase format).  Example: MocapTake. 
 *   `list` **filters** (*required*)  
-    An array of array conditions used to filter the find query.   You can find the [reference for filter values here][filter syntax].  
-    *   Each condition should be in the format [ column_name, operator, value1(, value2) ] defined as the following: 
-    *   column\_name (`string`): The system name of the column (not the display name).   Examples: “code”, “sg\_asset_type”. 
-    *   operator (`string`):  The operator as it appears in the query builder.  Examples: “is”, “is\_not”, "between", “in\_last”. 
-    *   value (mixed):  The value to compare the column on. 
-    *   value2 (optional for some operators) (`int`):  The second value for column comparison. This value is specified for operators such as ”between”. 
+    An array of conditions used to filter the find query.   You can find the [reference for filter values here][filter syntax].  
 *   `list` **fields** (*default="id"*)  
     The column fields to return for the entities. 
     *   These are the internal codes for the columns like sg\_asset\_type not ”Asset Type”. 
@@ -276,12 +263,7 @@ Summarize column data returned by a query. This provides the same functionality 
 *   `string` **entity_type** (*required*)  
     The entity type to summarize (in CamelCase format).  Example: Asset. 
 *   `list` **filters** (*required*)  
-    An array of array conditions used to filter the find query.   You can find the [reference for filter values here][filter syntax].  
-    *   Each condition should be in the format [ column_name, operator, value1(, value2) ] defined as the following: 
-    *   column\_name (`string`): The system name of the column (not the display name).   Examples: “code”, “sg\_asset_type”. 
-    *   operator (`string`):  The operator as it appears in the query builder.  Examples: “is”, “is\_not”, "between", “in\_last”. 
-    *   value (mixed):  The value to compare the column on. 
-    *   value2 (optional for some operators) (`int`):  The second value for column comparison. This value is specified for operators such as ”between”. 
+    An array of conditions used to filter the find query.   You can find the [reference for filter values here][filter syntax].  
 *   `list` **summary_fields** (*required*)  
     A list of dictionaries with the following keys:
     * `field`: which field you are summarizing 
