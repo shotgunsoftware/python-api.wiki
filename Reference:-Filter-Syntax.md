@@ -2,7 +2,7 @@
 
 Filters are represented as a list of conditions that will be combined using the supplied filter_operator (any or all). Each condition can be either in the simple form:
 
-`[ <field>, <relation>, <value> ]`
+`[ <field>, <relation>, <value(s)> ]`
 
 ... or in API 3.0.11+, it can be a dictionary that represents a complex sub-condition of the form:
 
