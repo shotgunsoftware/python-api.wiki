@@ -12,7 +12,7 @@ Filters are represented as a list of conditions that will be combined using the 
 
 Using the default filter_operator "all", the following filters will return all Shots whose status is "ip" AND is linked to either Asset #9 OR Asset #23.
 
-```
+```python
 filters = [
     ["sg_status_list", "is", "ip"],
     {
