@@ -8,6 +8,25 @@ Filters are represented as a list of conditions that will be combined using the 
 
 ` { "filter_operator": "any", "filters": [ <list of conditions> ] } `
 
+#### Example Complex Filter
+
+Using the default filter_operator "all", the following filters will return all Shots whose status is "ip" AND is linked to either Asset #9 OR Asset #23.
+
+```
+filters = [
+    ["sg_status_list", "is", "ip"],
+    {
+        "filter_operator": "any",
+        "filters": [
+            [ "assets", "is", { "type": "Asset", "id": 9 } ],
+            [ "assets", "is", { "type": "Asset", "id": 23 } ]
+        ]
+    }
+]
+
+result = sg.find("Shot", filters)
+```
+
 #### 'relation' comparison operators: 
 
     Operator                    Arguments  
