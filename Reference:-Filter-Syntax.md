@@ -4,7 +4,7 @@ Filters are represented as a list of conditions that will be combined using the 
 
 `[ <field>, <relation>, <value> ]`
 
-... or in API 3.0.11+ it can be a dictionary that represents a complex sub-condition of the form:
+... or in API 3.0.11+, it can be a dictionary that represents a complex sub-condition of the form:
 
 ` { "filter_operator": "any", "filters": [ <list of conditions> ] } `
 
