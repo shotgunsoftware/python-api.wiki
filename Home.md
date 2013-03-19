@@ -33,6 +33,7 @@ To use Shotgun's Python API module, you need to place it in one of the directori
 * [[Upload a Thumbnail to a Version|Example: Upload a thumbnail for a Version]]
 
 ## Examples + Advanced Usage
+* [[Accessing CustomEntities via the API]]
 * [[Task Dependencies|Example: Task Dependencies]]
 * [[Task Status Triggers|Example: Task Status Triggers]]
 * [[Updating Task Dates: How Shotgun Thinks]]
