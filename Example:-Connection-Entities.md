@@ -1,4 +1,4 @@
-**Question: "How do I access connection entities via the API? For example, I want to be able to query Versions in a Playlist but the sort order is stored neither on the Version nor the Playlist. How to I access it?" **
+### Question: "How do I access connection entities via the API? For example, I want to be able to query Versions in a Playlist but the sort order is stored neither on the Version nor the Playlist. How to I access it?" 
 
 The sort order (`sg_sort_order`) field is an example of a field that resides on the connection entity between Playlists and Versions, appropriately called `PlaylistVersionConnection`. Because any Version can exist in multiple Playlists, the sort order isn't specific to the Version, it's specific to each _instance_ of the Version in a Playlist. These instances are tracked using connection entities in Shtogun and are accessible just like any other entity type in Shotgun.
 
