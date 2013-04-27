@@ -44,4 +44,4 @@ To use Shotgun's Python API module, you need to place it in one of the directori
 * [[Using an ActionMenuItem to Package Versions for a Client|Example: Using an ActionMenuItem to Package Versions for a Client]]
 * [[Smart Cut Fields]]
 * [[Connection Entities|Example: Connection Entities]]
-* [[Packaging an application with py2app (or py2exe)]] (master branch only)
+* [[Packaging an application with py2app (or py2exe)]]
