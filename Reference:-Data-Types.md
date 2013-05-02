@@ -23,7 +23,7 @@
 
 ## color
 
-**Value**: `string`: `(255,0,0)` | `pipeline_step`  
+**Value**: `string`: `"(255,0,0)"` | `"pipeline_step"`  
 **Note**: `pipeline_step` indicates the Task color inherits from the Pipeline Step color  
 
 
