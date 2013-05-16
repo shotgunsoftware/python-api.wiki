@@ -145,8 +145,8 @@ result = sg.find("Shot", filters)
  							    'in' 
 							    'not_in' 
      
-    image                       'is'  
-							    'is_not' ** Note:  only supported value is None, to check for the presence or lack of a thumbnail.
+    image                       'is' ** Note: For both 'is' and 'is_not', the only supported value is None,
+							    'is_not' **  which supports detecting the presence or lack of a thumbnail.
       
     list                        'is'  
 							    'is_not'  
