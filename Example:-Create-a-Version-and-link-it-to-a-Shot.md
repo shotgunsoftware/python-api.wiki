@@ -41,3 +41,7 @@ The variable result now contains the `id` of the new Version that was created.
 ```python
 214
 ```
+
+## Upload a movie for review in Screening Room
+
+If Screening Room's transcoding feature is enabled on your site, then you can use the [upload() method](https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Methods#wiki-upload) to upload a QuickTime movie, PDF or still image to the sg_uploaded_movie field on a Version.  Once the movie is uploaded, it will automatically be queued for transcoding.  When transcoding is complete, the Version will be playable in the Screening Room app, or in the Overlay player by clicking on the Play button that will appear on the Version's thumbnail.  (Note: transcoding also generates a thumbnail and filmstrip thumbnail automatically.)
