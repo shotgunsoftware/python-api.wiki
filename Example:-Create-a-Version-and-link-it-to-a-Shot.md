@@ -15,8 +15,8 @@ Now we can create the Version with the link to the Shot
 ```python
 data = { 'project': {'type':'Project','id':4},
          'code': '100_010_anim_v1',
-         'description': 'first pass at opening shot with bunnies'
-         'sg_path_to_frames': '/v1/gun/s100/010/frames/anim/100_010_animv1_jack',
+         'description': 'first pass at opening shot with bunnies',
+         'sg_path_to_frames': '/v1/gun/s100/010/frames/anim/100_010_animv1_jack.#.jpg',
          'sg_status_list': 'rev',
          'entity': {'type':'Shot', 'id':shot['id']},
          'user': {'type':'HumanUser', 'id':165} }
