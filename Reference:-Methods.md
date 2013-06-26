@@ -797,7 +797,7 @@ Uploads a file from a local directory and links it to a specified entity. Option
     The id of the specific entity to link the uploaded file to. 
 *   `string` **path** (*required*)  
     The full path to the local file to upload. 
-*   `string` **field_name** (*default="sg_attachment"*)  
+*   `string` **field_name**  
     Optional name of the field within Shotgun to assign the file to.  Must be a field of type File/Link. 
 *   `string` **display_name** (*default=None*)  
     Optional text to display as the link to the file. The default is the original file name. 
