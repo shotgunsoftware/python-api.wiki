@@ -974,21 +974,32 @@ example output:
 
 <a name="download_attachment"></a>
 # download_attachment() 
+  
+_updated in v3.0.14_  
 
 ### Description 
 
-`Binary` **download_attachment**(`int` *entity_id*) 
+`mixed` **download_attachment**(`mixed` *attachment* [, `str` *file_path*, `int` *attachment_id*]) 
 
-Returns binary content of Attachment entity with specified id. 
+Download the file associated with an Attachment entity. Supports both locally stored files as well as files on S3, or any linked content that is readable. 
+
+You must provide at least one of the following or a `TypeError` will be raised:
+*  `attachment`: (dict) representing an Attachment entity
+*  `attachment`: (_deprecated_) (int) representing the `id` of and Attachment entity
+*  `attachment_id`: via keyword argument (_deprecated_) (int) representing the `id` of and Attachment entity
 
 ### Parameters 
 
-*   `int` **entity_id** (*required*)  
-    The id of the Attachment to download. 
+*   `mixed` **attachment** (*default=False*)
+    A dict representing an Attachment entity. _For backwards compatibility, this will also accept an integer which is presumed to be the `id` of an Attachment entity to download._ 
+*   `str` **file_path** (*default=None*)
+    The complete local path to write the file to. When this is provided, the file will be written directly to disk rather than loaded into memory. This saves memory especially for large files, and is likely what you want to do anyway. 
+*   `int` **attachment_id** (*default=None*)
+    For backwards compatibility only. The `id` of the Attachment to download. Since we have changed the primary (first) parameter name, we include this option _only_ for legacy scripts that may be specifying keyword args when calling this method.
 
 ### Returns 
 
-*   `binary` content of the Attachment entity. 
+*   `mixed` If `file_path` is not provided, returns binary content of Attachment entity. If `file_path` is provided, returns `file_path` on success. Raises `ShotgunFileDownloadError` exception on failure.
 
 ### Usage Example 
 
@@ -996,16 +1007,11 @@ Returns binary content of Attachment entity with specified id.
 # ----------------------------------------------
 # Download Attachment
 # ----------------------------------------------
- attachment_id = 12
- quicktime_file = sg.download_attachment(attachment_id)
-
+ path = "/studio/path/to/some/file.mov
+ version = sg.find_one('Version', [['id', 'is', 123]], ['sg_uploaded_movie'])
+ attachment = sg.download_attachment(attachment=version['sg_uploaded_movie'], file_path=path)
 ```
 
-example output: 
-
-```text
- None 
-```
 
 
 <a name="work_schedule_read"></a>
