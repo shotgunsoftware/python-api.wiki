@@ -19,6 +19,7 @@ To use Shotgun's Python API module, you need to place it in one of the directori
 * [[Reference: Methods]]
 * [[Reference: Data Types]]
 * [[Reference: Filter Syntax]]
+* [[Reference: List of available service types and fields]]
 
 ## Files
 * [[Working With Local Files]]
