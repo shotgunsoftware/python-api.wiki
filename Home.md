@@ -24,6 +24,7 @@ To use Shotgun's Python API module, you need to place it in one of the directori
 * [[Working With Files (Attachments)]]
 
 ## Tutorial Examples
+* [[Create the Server Connection|Example: Creating the Server Connection]]
 * [[Create a Shot|Example: Creating a Shot]]
 * [[Find a Shot|Example: Finding a Shot]]
 * [[Update a Shot|Example: Updating a Shot]]
