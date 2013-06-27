@@ -1,10 +1,10 @@
 ### Install Code
-git clone <python-api-url> <folder-name>
-cd <folder-name>
+git clone git-python-api-url folder-name
+cd folder-name
 
 sudo python setup.py install
 
-### create python file: <your-script-name>.py
+### create python file: your-script-name.py
 
 ```python
 from shotgun_api3 import Shotgun
