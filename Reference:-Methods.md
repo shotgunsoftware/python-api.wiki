@@ -60,7 +60,7 @@ Available API methods
 
 ### Description 
 
-`dict` **Shotgun**(`string` *base_url*, `string` *script_name*, `string` *api_key*, `string` *api_ver*, `boolean` *convert\_datetimes\_to_utc*, `string` *http_proxy*)  
+`dict` **Shotgun**(`string` *base_url*, `string` *script_name*, `string` *api_key*, `string` *api_ver*, `boolean` *convert\_datetimes\_to_utc*, `string` *http_proxy*, `string` *login*, `string` *password*)  
 
 Constructor to create a new Shotgun instance. 
 
@@ -80,6 +80,12 @@ Constructor to create a new Shotgun instance.
     Make sure the machine the script is running on has the correct timezone and daylight saving time settings. 
 *   `string` **http_proxy** (*default=None*)  
     URL of your proxy server, on the forms `123.123.123.123`, `123.123.123.123:8888` or `user:pass@123.123.123.123:8888`.
+*   `string` **login** (*default=None*)
+    The login of the user to authenticate as.
+*   `string` **password** (*default=None*)
+    The password for the user to authenticate as.
+
+_A NOTE ABOUT AUTHENTICATION: To create an API connection to Shotgun you must provide either a script_name/api_key pair or a login/password pair._
 
 _A NOTE ABOUT PROXY CONNECTIONS: If you are using Python <= v2.6.2, HTTPS connections through a proxy server will not work due to a bug in the urllib2.py library (see http://bugs.python.org/issue1424152). This will affect upload and download-related methods in the Shotgun API (eg. `upload()`, `upload_thumbnail()`, `upload_filmstrip_thumbnail`, and `download_attachment()`). Normal CRUD methods for passing JSON data should still work fine. If you cannot upgrade your Python installation, you can see the patch merged into Python v2.6.3 (http://hg.python.org/cpython/rev/0f57b30a152f/) and try and hack it into your installation but YMMV. For older versions of Python there are other patches that were proposed in the bug report that may help you as well._
 
@@ -100,7 +106,7 @@ _A NOTE ABOUT PROXY CONNECTIONS: If you are using Python <= v2.6.2, HTTPS connec
     * `sid`: (*string*) Legacy field used internally to store a session id for retrieving files and attachments
     * `supports_paging_info`: (*boolean*) Whether or not the current Shotgun server version supports omitting requests for paging information when performing read requests. Omitting paging information from requests that are limited to a single page will speed up performance. 
 
-### Usage Example 
+### Usage Examples
 
 ```python
 from shotgun import Shotgun 
@@ -108,6 +114,14 @@ SERVER_PATH = 'http://shotgun.examplestudio.com' # change this to https if your 
 SCRIPT_USER = 'trigger_script'
 SCRIPT_KEY = '2350acafb1826c92e4121986fe663043b77bb8da'
 sg = Shotgun(SERVER_PATH, SCRIPT_USER, SCRIPT_KEY)
+```
+
+```python
+from shotgun import Shotgun
+SERVER_PATH = 'http://shotgun.examplestudio.com' # change this to https if your studio uses SSL
+USER_LOGIN = 'iamauser'
+USER_PASSWORD = 'th1sp@ssw0rd1ssup3rs4f3'
+sg = Shotgun(SERVER_PATH, login=USER_LOGIN, password=USER_PASSWORD)
 ```
 
 
