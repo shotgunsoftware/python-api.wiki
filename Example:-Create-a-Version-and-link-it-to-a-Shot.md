@@ -16,7 +16,7 @@ Now we find the Task that the Version relates to, again so we can use the 'id' t
 filters = [ ['project','is', {'type':'Project','id':4}],
 	     ['entity','is',{'type':'Shot','id':shot['id']}],
 	     ['content','is','Animation'] ]
-task = sg.find_one('Shot',filters)
+task = sg.find_one('Task',filters)
 ```
 
 ## Create the Version
