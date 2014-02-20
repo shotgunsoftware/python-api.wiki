@@ -926,6 +926,8 @@ example output:
 
 Share the thumbnail from between entities without requiring uploading the thumbnail file multiple times. You can use this in one of two ways: 1) Upload an image to set as the thumbnail on multiple entities. 2) Update multiple entities to point to an existing entity's thumbnail.
 
+Please note that when sharing a filmstrip thumbnail it is required to have a static thumbnail in place before the filmstrip will be displayed in the Shotgun web UI.
+
 ### Parameters 
 
 *   `list` **entities** (*required*)  
