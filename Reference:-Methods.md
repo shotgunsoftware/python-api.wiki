@@ -195,7 +195,7 @@ example output:
 
 ### Description 
 
-`list` **find_one**(`string` *entity_type*, `list` *filters*, [`list` *fields*, `list` *order*, `string` *filter_operator*)
+`dict` **find_one**(`string` *entity_type*, `list` *filters*, [`list` *fields*, `list` *order*, `string` *filter_operator*)
  
 Find one entity. This is a wrapper for find() with a limit=1. This will also speeds the request as no paging information is requested from the server.
 
