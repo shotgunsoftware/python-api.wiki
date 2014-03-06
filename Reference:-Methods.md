@@ -3,6 +3,9 @@ Available API methods
 *   [Shotgun()](#shotgun)
 *   [find()](#find) 
 *   [find_one()](#find_one)
+*   [follow()](#follow)
+*   [followers()](#followers)
+*   [unfollow()](#unfollow)
 *   [summarize()](#summarize)
 *   [create()](#create) 
 *   [update()](#update)
@@ -484,6 +487,123 @@ Result:
  'summaries': {'due_date': '2013-07-05', 'id': 30}}
 ```
 Note that when grouping my more than one field, the grouping structure is repreated for each sub-group and summary values are returned for each group on each level.
+
+<a name="follow"></a>
+# follow()
+
+### Description
+
+`dict` **follow**(`dict` *user*, `dict` *entity*)
+
+Adds the entity to the user's followed entities (or does nothing if the user is already following the entity)
+
+### Parameters
+
+*   `dict` **user** (*required*)
+    User entity to follow the entity
+*   `dict` **entity** (*required*)
+    Entity to be followed
+
+### Returns
+
+*   `dict` with 'followed'=true, and dicts for the 'user' and 'entity' that were passed in
+
+### Usage Example
+
+```python
+# ----------------------------------------------
+# Have user follow a shot
+# ----------------------------------------------
+human = {'id': 32, 'type': 'HumanUser'}
+shot = {'id': 860, 'type': 'Shot'}
+sg.follow(human, shot)
+
+```
+
+
+example output:
+
+```text
+{'entity': {'id': 860, 'type': 'Shot'},'followed': True, 'user': {'id': 32, 'type': 'HumanUser'}}
+```
+
+<a name="followers">
+# followers()
+
+### Description
+
+`list` **followers**(`dict` *entity*)
+
+Gets all followers of the entity.
+
+### Parameters
+
+*   `dict` **entity** (*required*)
+    Find all followers of this entity
+
+### Returns
+
+*   `list` of dicts for all the users following the entity
+
+### Usage Example
+
+```python
+# ----------------------------------------------
+# Find followers for a shot
+# ----------------------------------------------
+shot = {'id': 860, 'type': 'Shot'}
+sg.followers(shot)
+```
+
+example output:
+
+```text
+[{'id': 32,
+  'name': 'Admin 2',
+  'status': 'act',
+  'type': 'HumanUser',
+  'uuid': '9b31b966-0302-11df-b8e3-00304898dbee',
+  'valid': 'valid'}]
+```
+
+<a name="unfollow"></a>
+# unfollow()
+
+### Description
+
+`dict` **unfollow**(`dict` *user*, `dict` *entity*)
+
+Removes entity from the user's followed entities (or does nothing if the user is not following the entity)
+
+### Parameters
+
+*   `dict` **user** (*required*)
+    User entity to unfollow the entity
+*   `dict` **entity** (*required*)
+    Entity to be unfollowed
+
+### Returns
+
+*   `dict` with 'unfollowed'=true, and dicts for the 'user' and 'entity' that were passed in
+
+### Usage Example
+
+```python
+# ----------------------------------------------
+# Unfollow shot
+# ----------------------------------------------
+shot = {'id': 860, 'type': 'Shot'}
+human = {'id':32, 'type': 'HumanUser'}
+sg.unfollow(human, shot)
+```
+
+example output:
+
+```text
+{'entity': {'id': 860, 'type': 'Shot'},
+ 'unfollowed': True,
+ 'user': {'id': 32, 'type': 'HumanUser'}}
+```
 
 <a name="create"></a>
 # create() 
