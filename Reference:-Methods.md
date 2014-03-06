@@ -63,7 +63,7 @@ Available API methods
 
 ### Description 
 
-`dict` **Shotgun**(`string` *base_url*, `string` *script_name*, `string` *api_key*, `string` *api_ver*, `boolean` *convert\_datetimes\_to_utc*, `string` *http_proxy*)  
+`dict` **Shotgun**(`string` *base_url*, `string` *script_name*, `string` *api_key*, `bool` *convert\_datetimes\_to_utc*, `string` *http_proxy*, `bool` *ensure_ascii*, `bool` *connect*, `string` *ca_certs*, `string` *login*, `string` *password*)  
 
 Constructor to create a new Shotgun instance. 
 
@@ -74,34 +74,24 @@ Constructor to create a new Shotgun instance.
 *   `string` **script_name** (*default=None*)  
     The name of the script as defined on the Scripts page in Shotgun (see [setup](https://shotgunsoftware.zendesk.com/forums/31279/entries/21646 Set up Shotgun for API Access) ). 
 *   `string` **api_key** (*default=None*)  
-    The api_key this script will use for communicating with the Shotgun server. 
-*   `string` **api_ver** (*default='api3'*)  
-    The API version to use. This is useful for when we upgrade the Shotgun API, you can incrementally update your scripts to take advantage of the new version of the API one by one. 
+    The api_key this script will use for communicating with the Shotgun server.  
 *   `boolean` **convert\_datetimes\_to_utc** (*default=True*)  
     Automatically have the API convert datetimes between local time and UTC. Datetimes are stored in the database in UTC. When this parameter is `True`, it will use local machine settings for timezone and daylight saving time settings in order to convert datetimes to and from UTC. Datetimes that are returned from Shotgun will be converted from UTC to the local time and the datetime object will contain a tzinfo class. Datetimes that are sent to Shotgun will be converted from local time to UTC. 
     If this parameter is `False` the datetime object returned by Shotgun will be in UTC and will not have a tzinfo class attached. Conversely, datetimes sent to Shotgun will be assumed as UTC and will be stored as such.
     Make sure the machine the script is running on has the correct timezone and daylight saving time settings. 
 *   `string` **http_proxy** (*default=None*)  
     URL of your proxy server, on the forms `123.123.123.123`, `123.123.123.123:8888` or `user:pass@123.123.123.123:8888`.
+*   `bool` **connect** (*default=True*)
+    If True, connect to the server. Only used for testing.
+*   `string` **ca_certs** (*default=None*)
+    The path to the SSL certificate file. Useful for users who would like to package their application into an executable.
+*   `string` **login** (*default=None*)
+    The login to use to authenticate to the server. If login is provided, then password must be as well and neither script_name nor api_key can be provided.
+*   `string` **password** (*default=None*)
+    The password for the login to use to authenticate to the server. If password is provided, then login must be as well and neither script_name nor api_key can be provided.
 
 _A NOTE ABOUT PROXY CONNECTIONS: If you are using Python <= v2.6.2, HTTPS connections through a proxy server will not work due to a bug in the urllib2.py library (see http://bugs.python.org/issue1424152). This will affect upload and download-related methods in the Shotgun API (eg. `upload()`, `upload_thumbnail()`, `upload_filmstrip_thumbnail`, and `download_attachment()`). Normal CRUD methods for passing JSON data should still work fine. If you cannot upgrade your Python installation, you can see the patch merged into Python v2.6.3 (http://hg.python.org/cpython/rev/0f57b30a152f/) and try and hack it into your installation but YMMV. For older versions of Python there are other patches that were proposed in the bug report that may help you as well._
 
-
-### Returns 
-
-*   `dict` A Shotgun object 
-    * `api_key`: (*string*) The api_key this script will use for communicating with the Shotgun server. 
-    * `api_url`: (*string*) This is the full url path of the Shotgun server API. Example: https://example.shotgunstudio.com/api3/. 
-    * `api_ver`: (*string*) The API version being used.  
-    * `base_url`: (*string*) This is the root url of the Shotgun server. Example: https://example.shotgunstudio.com. 
-    * `convert_datetimes_to_utc`: (*boolean*) Automatically have the API convert datetimes between local time and UTC. Datetimes are stored in the database in UTC. If this is enabled, it will use local machine settings for timezone and daylight saving time to convert to and from UTC. 
-    * `http_proxy`: (*string*) URL of your proxy server or `None`
-    * `local_path_string`: (*string*) Used internally to populate 'local_path' key for local file links 
-    * `platform`: (*string*) Platform current script is running on or `None` if unsupported. ('windows','linux', or 'mac')
-    * `script_name`: (*string*) The name of the script calling the API as defined on the Scripts page in Shotgun
-    * `server_info`: (*dict*) Information about the Shotgun server the script is connecting to. `'server_info': {'version': [2, 4, 0, 'Dev']}`
-    * `sid`: (*string*) Legacy field used internally to store a session id for retrieving files and attachments
-    * `supports_paging_info`: (*boolean*) Whether or not the current Shotgun server version supports omitting requests for paging information when performing read requests. Omitting paging information from requests that are limited to a single page will speed up performance. 
 
 ### Usage Example 
 
