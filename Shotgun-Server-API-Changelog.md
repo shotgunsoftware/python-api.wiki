@@ -4,7 +4,7 @@ These updates should also appear on the general [Release Notes pages](https://su
 
 Format: **[Shotgun server version]**: Description of change made. [internal ticket #]
 
-* **[5.2.0]**: Added followers, follow, and unfollow methods to code handling api requests. [20562]
+* **[5.1.22]**: Added followers, follow, and unfollow methods to code handling api requests. [20562]
 * **[3.3.1]**: Modified CRUD code so that if a request reads, sorts, or summarizes a join (ConnectionEntity) field, and the parent entity has not been passed in the request, the code will try to infer it from the filter conditions. Prior to this fix on 3.3 - the API was returning an error when trying to sort Versions on playlists.PlaylistVersionConnection.sg_sort_order. Note that if the parent entity cannot be inferred automatically, this error will still occur. [17107]
 * **[3.3.0]**: Added support for returning the full paths of thumbnail fields in regular api calls. This works for thumbnail fields on the entity, linked thumbnails, and filmstrip thumbnails. [10693]
 * **[3.0.0]**: We've released v3.08 of the Python API which now includes a JSON backend. The JSON transport is up to 40% faster than the XML-RPC based transport. The XML-RPC interface will continue to be supported but may not include new features, so previous versions of the API will still be supported as-is.
