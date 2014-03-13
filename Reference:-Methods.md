@@ -203,7 +203,7 @@ Find one entity. This is a wrapper for find() with a limit=1. This will also spe
     *   These are the internal codes for the columns like sg\_asset\_type not ”Asset Type”. 
 *   `list` **order** (*default=[]*)  
     Order results using the provided column and direction `string` attributes. 
-    *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc', {'field_name':'id','direction':'desc'}]. 
+    *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc'}, {'field_name':'id','direction':'desc'}]. 
     *   The default will return the records in whatever order the database returns them by default. 
 *   `string` **filter_operator** (*default="all"*)  
     Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query. 
