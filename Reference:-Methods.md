@@ -119,6 +119,9 @@ Find entities
     The entity type to find (in CamelCase format). Example: MocapTake. 
 *   `list` **filters** (*required*)  
     An array of conditions used to filter the find query. You can find the [reference for filter values here][filter syntax].
+*   `list` **fields** (*default="id"*)
+    The column fields to return for the entities.
+    These are the internal codes for the columns like `sg_asset_type`.
 *   `list` **order** (*default=[]*)  
     Order results using the provided column and direction `string` attributes. 
     *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc'}, {'field_name':'id','direction':'desc'}]. 
