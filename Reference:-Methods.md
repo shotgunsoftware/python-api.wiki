@@ -89,6 +89,8 @@ Constructor to create a new Shotgun instance.
     The login to use to authenticate to the server. If login is provided, then password must be as well and neither script_name nor api_key can be provided.
 *   `string` **password** (*default=None*)
     The password for the login to use to authenticate to the server. If password is provided, then login must be as well and neither script_name nor api_key can be provided.
+*   `string` **sudo_as_login** (*default=None*)
+     A user login string for the user whose permissions will be applied to all actions and who will be logged as the user performing all actions. Note that logged events will have an additional extra meta-data parameter 'sudo_actual_user' indicating the script or user that actually authenticated.
 
 _A NOTE ABOUT PROXY CONNECTIONS: If you are using Python <= v2.6.2, HTTPS connections through a proxy server will not work due to a bug in the urllib2.py library (see http://bugs.python.org/issue1424152). This will affect upload and download-related methods in the Shotgun API (eg. `upload()`, `upload_thumbnail()`, `upload_filmstrip_thumbnail`, and `download_attachment()`). Normal CRUD methods for passing JSON data should still work fine. If you cannot upgrade your Python installation, you can see the patch merged into Python v2.6.3 (http://hg.python.org/cpython/rev/0f57b30a152f/) and try and hack it into your installation but YMMV. For older versions of Python there are other patches that were proposed in the bug report that may help you as well._
 
