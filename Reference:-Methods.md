@@ -111,7 +111,7 @@ sg = Shotgun(SERVER_PATH, SCRIPT_USER, SCRIPT_KEY)
 
 ### Description 
 
-`list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*, `int` *page*)   
+`list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*, `int` *page*, `boolean` *include_archived_projects*)   
 
 Find entities 
 
@@ -141,6 +141,9 @@ Find entities
     Return a single specified page number of records instead of the entire result set 
     *   By default find() returns all records. Specifying a value of `0` will have the same effect. 
     *   Shotgun processes results in pages of 500 records by default. You can use the limit() parameter to set this lower but it cannot be set higher.
+*   `boolean` **include_archived_projects** (*default=True*)
+    Return entities whose projects have been retired.
+    *   By default find() does not exclude entities whose projects are retired.
 
 
  [filter syntax]: https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Filter-Syntax
