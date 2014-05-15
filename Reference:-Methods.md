@@ -196,7 +196,7 @@ example output:
 
 ### Description 
 
-`dict` **find_one**(`string` *entity_type*, `list` *filters*, [`list` *fields*, `list` *order*, `string` *filter_operator*)
+`dict` **find_one**(`string` *entity_type*, `list` *filters*, [`list` *fields*, `list` *order*, `string` *filter_operator*, `boolean` *include_archived_projects`)
  
 Find one entity. This is a wrapper for find() with a limit=1. This will also speeds the request as no paging information is requested from the server.
 
@@ -215,6 +215,9 @@ Find one entity. This is a wrapper for find() with a limit=1. This will also spe
     *   The default will return the records in whatever order the database returns them by default. 
 *   `string` **filter_operator** (*default="all"*)  
     Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query. 
+*   `boolean` **include_archived_projects** (*default=True*)
+    Return entities whose projects have been retired.
+    *   By default find_one() does not exclude entities whose projects are retired.
 
 ### Returns 
 
