@@ -4,6 +4,8 @@ These updates should also appear on the general [Release Notes pages](https://su
 
 Format: **[Shotgun server version]**: Description of change made. [internal ticket #]
 
+* **[5.3.15]**: Added filtering out Archived projects. [25082] 
+* **[5.3.12]**: Added support for api sudo as user. [19989]
 * **[5.1.22]**: Added followers, follow, and unfollow methods to code handling api requests. [20562]
 * **[3.3.1]**: Modified CRUD code so that if a request reads, sorts, or summarizes a join (ConnectionEntity) field, and the parent entity has not been passed in the request, the code will try to infer it from the filter conditions. Prior to this fix on 3.3 - the API was returning an error when trying to sort Versions on playlists.PlaylistVersionConnection.sg_sort_order. Note that if the parent entity cannot be inferred automatically, this error will still occur. [17107]
 * **[3.3.0]**: Added support for returning the full paths of thumbnail fields in regular api calls. This works for thumbnail fields on the entity, linked thumbnails, and filmstrip thumbnails. [10693]
