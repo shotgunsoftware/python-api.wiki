@@ -958,7 +958,9 @@ example output:
 
 Uploads a file from a local directory and assigns it as the thumbnail for the specified entity. **Note**: You can un-set (aka clear) a thumbnail on an entity using the update() method and setting the 'image' field to `None`. This will also unset the filmstrip_thumbnail value if it is set.
 
-Supported image file types include jpg and png (preferred). Thumbnail fields will also accept gif, tip, tiff, bmp, exr, dpx, and tga.
+Supported image file types include .jpg and .png (preferred). 
+
+Thumbnail fields will also accept .gif, .tif, .tiff, .bmp, .exr, .dpx, and .tga.
 
 ### Parameters 
 
