@@ -20,6 +20,7 @@ Available API methods
 *   [work_schedule_read()](#work_schedule_read) 
 *   [work_schedule_update()](#work_schedule_update) 
 *   [authenticate_human_user()](#authenticate_human_user)
+*   [update_project_last_accessed()](#update_project_last_accessed)
 *   [schema_read()](#schema_read)
 *   [schema\_field\_read()](#schema_field_read) 
 *   [schema\_entity\_read()](#schema_entity_read)
@@ -1300,6 +1301,46 @@ example output:
 
 ```text
 {'id': 354, 'login': 'testUser', 'type': 'HumanUser'}
+```
+
+<a name="update_project_last_accessed"></a>
+# update_project_last_accessed() 
+
+### Description 
+
+`None` **update_project_last_accessed**(`dict` *project*[, `dict` *user*]) 
+
+Update a Project's `last_accessed_by_current_user` field.
+
+### Parameters 
+
+*   `dict` **project** (*required*)  
+    Project entity to update the `last_accessed_by_current_user` field for.
+*   `dict` **user**  
+    HumanUser entity to update the field for. This field is optional if using the **sudo_as_login** or **login** and **password** parameters when instantiating the [Shotgun()](#shotgun) object. In these cases, if `user` is not provided, the **sudo_as_login** value or **login** value from the current instance will be used instead.
+
+
+### Returns 
+
+*   `None` 
+
+### Usage Example 
+
+```python
+# ----------------------------------------------
+# Update Project's last accessed by user value
+# ----------------------------------------------
+my_project = {'type': 'Project', 'id': 123}
+jimmy_rock = {'type': 'HumanUser', 'id': 42}
+result = sg.last_accessed_by_current_user(project=my_project, user=jimmy_rock)
+pprint.pprint(result)
+
+```
+
+example output: 
+
+```text
+None
 ```
 
 <a name="schema_read"></a>
