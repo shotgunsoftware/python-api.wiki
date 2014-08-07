@@ -640,13 +640,11 @@ data = {
     'project': {'type':'Project','id':project_id},
     'code':'JohnnyApple_Design01_FaceFinal',
     'description': 'fixed rig per director final notes',
-    'id': 6007
     'sg_status_list':'rev',
     'entity': {'type':'Asset','id':123},
-    'type': 'Version',
     'user': {'type':'HumanUser','id':'165'},
     }
-version = sg.create("Version",data,return_fields=[''])
+version = sg.create("Version",data)
 pprint(version)
 
 ```
