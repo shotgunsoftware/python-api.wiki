@@ -81,9 +81,11 @@ To suppress the logging output from the wrapper in a script which uses logging, 
 
 
 ## IronPython
-The v3.0.7 version of the Python API should work with IronPython out of the box. However, we won't be developing against that version anymore and starting with v3.0.8 the API has been rewritten and supports a JSON transport (instead of XMLRPC). While we don't _officially_ support IronPython, we certainly want to do our best to help figure out any issues that come up when using it.
+The v3.0.7 version of the Python API should work with IronPython out of the box. However, we won't be developing against that version anymore and starting with v3.0.8 the API has been rewritten and supports a JSON transport (instead of XMLRPC).
 
-As of Nov 20, 2014 you can look at this fork of the repo to see what changes were needed as of that date to make things work.  The original fork was as of v3.0.17 of the API.  Big thanks to our awesome clients Pixomondo for letting us refer to their work:
+We do not test against IronPython and cannot be sure that we won't introduce breaking changes or that we will be compatible with future releases of IronPython. While we don't _officially_ support IronPython, we certainly will do our best to figure out any issues that come up while using it and how to avoid them.
+
+As of Nov 20, 2014 you can look at this fork of the repo to see what changes were needed as of that date to make things work.  The original fork was as of v3.0.17 of the API.  Big thanks to our awesome clients Pixomondo for making their work public and letting us refer to it:
 https://github.com/Pixomondo/python-api/tree/IronPythonSupport
 
 v3.0.8 can be used with IronPython with a little bit of added work:
