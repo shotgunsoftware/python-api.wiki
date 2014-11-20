@@ -86,6 +86,7 @@ The v3.0.7 version of the Python API should work with IronPython out of the box.
 We do not test against IronPython and cannot be sure that we won't introduce breaking changes or that we will be compatible with future releases of IronPython. While we don't _officially_ support IronPython, we certainly will do our best to figure out any issues that come up while using it and how to avoid them.
 
 As of Nov 20, 2014 you can look at this fork of the repo to see what changes were needed as of that date to make things work.  The original fork was as of v3.0.17 of the API.  Big thanks to our awesome clients Pixomondo for making their work public and letting us refer to it:
+
 https://github.com/Pixomondo/python-api/tree/IronPythonSupport
 
 v3.0.8 can be used with IronPython with a little bit of added work:
