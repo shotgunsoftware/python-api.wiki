@@ -81,7 +81,10 @@ To suppress the logging output from the wrapper in a script which uses logging, 
 
 
 ## IronPython
-The v3.0.7 version of the Python API should work with IronPython out of the box. However, we won't be developing against that version anymore and starting with v3.0.8 the API has been rewritten and supports a JSON transport (instead of XMLRPC). While we don't _officially_ support IronPython, we certainly want to do our best to make the Shotgun API work with it when we can. To that end, some of the steps below are a little hacky, but we'll continue to work on better solutions for you
+The v3.0.7 version of the Python API should work with IronPython out of the box. However, we won't be developing against that version anymore and starting with v3.0.8 the API has been rewritten and supports a JSON transport (instead of XMLRPC). While we don't _officially_ support IronPython, we certainly want to do our best to help figure out any issues that come up when using it.
+
+As of Nov 20, 2014 you can look at this fork of the repo to see what changes were needed as of that date to make things work.  The original fork was as of v3.0.17 of the API.  Big thanks to our awesome clients Pixomondo for letting us refer to their work:
+https://github.com/Pixomondo/python-api/tree/IronPythonSupport
 
 v3.0.8 can be used with IronPython with a little bit of added work:
 
