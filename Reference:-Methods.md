@@ -1341,24 +1341,31 @@ example output:
 None
 ```
 
-<a name="schema_read"></a>
+Va name="schema_read"></a>
 # schema_read() 
 
 ### Description 
 
-`list` **schema_read**() 
+`list` **schema_read**(`dict` *project*)
 
 Returns properties for all fields for all entities. 
 
 ### Parameters 
 
-*   **none** 
+*   `dict` **project** (*optional*)
+    Project entity, to query the project visibility for the field. Example: `{'type': 'Project', 'id': 3}`
 
 ### Returns 
 
 *   `dict` A (nested) `dict` object containing a key/value pair for all fields of all entity types.  Properties that are 'editable': True, can be updated using the schema\_field\_update method.  
 
+### Notes
+
+*   Without a specified project, everything is reported as visible.
+
 ### Usage Example 
+
+#### With no project specified
 
 ```python
 # ----------------------------------------------
@@ -1369,7 +1376,7 @@ pprint(result)
 
 ```
 
-example output (edited for brevity): 
+example output:
 
 ```text
  {'ActionMenuItem': {'entity_type': {'data_type': {'editable': False, 'value': 'text'},  
@@ -1379,7 +1386,8 @@ example output (edited for brevity):
                                       'mandatory': {'editable': False, 'value': False},  
                                       'name': {'editable': True, 'value': 'Entity Type'},  
                                       'properties': {'default_value': {'editable': False, 'value': None},  
-                                                     'summary_default': {'editable': False, 'value': 'none'}}},  
+                                                     'summary_default': {'editable': False, 'value': 'none'}},  
+                                      ‘visible’: {'editable': False, 'value': True}},
                       'id': {'data_type': {'editable': False, 'value': 'number'},  
                              'description': {'editable': True, 'value': ''},  
                              'editable': {'editable': False, 'value': False},  
@@ -1388,45 +1396,89 @@ example output (edited for brevity):
                              'name': {'editable': True, 'value': 'Id'},  
                              'properties': {'default_value': {'editable': False, 'value': None},  
                                             'summary_default': {'editable': False, 'value': 'none'}}},  
+                             ‘visible’: {'editable': False, 'value': True}},
   ...  
   ...  
   ...  
-  'ApiUser': {'created_at': {'data_type': {'editable': False, 'value': 'date_time'},  
+  'ApiUser': {'created_at': {'data_type': {'editable': False, 'value': 'date_time'}},  
               'description': {'editable': True, 'value': ''},  
               'editable': {'editable': False, 'value': True},  
               'entity_type': {'editable': False, 'value': 'ApiUser'},  
               'mandatory': {'editable': False, 'value': False},  
               'name': {'editable': True, 'value': 'Date Created'},  
               'properties': {'default_value': {'editable': False, 'value': None},  
-                             'summary_default': {'editable': True, 'value': 'none'}}},  
+                             'summary_default': {'editable': True, 'value': 'none'}},  
+              ‘visible’: {'editable': False, 'value': True}},
  ...  
  ...  
  ...  
  } 
 ```
 
+#### With a project specified
+
+```python
+# -------------------------------------------------------------------------
+# Get full Shotgun schema
+#
+# This example assumes that Asset is hidden in the project while Version is
+# visible.
+# -------------------------------------------------------------------------
+result = sg.schema_read({'type': 'Project', 'id': 3})
+pprint(result)
+
+```
+
+example output:
+
+```text
+ {
+  (... snipped for brevity...)
+  'Asset': {'created_at': {'data_type': {'editable': False, 'value': 'date_time'}},
+              'description': {'editable': True, 'value': ''},
+              'editable': {'editable': False, 'value': True},
+              'entity_type': {'editable': False, 'value': 'Asset'},
+              'mandatory': {'editable': False, 'value': False},
+              'name': {'editable': True, 'value': 'Date Created'},
+              'properties': {'default_value': {'editable': False, 'value': None},
+                             'summary_default': {'editable': True, 'value': 'none'}},
+              ‘visible’: {'editable': False, 'value': False}},
+ (... snipped for brevity...)
+ }
+```
 
 <a name="schema_field_read"></a>
-# schema\_field\_read() 
+# schema\_field\_read()
 
-### Description 
+### Description
 
-`list` **schema\_field\_read**(`string` *entity_type*, `string` *field_name*) 
+`list` **schema\_field\_read**(`string` *entity_type*, `string` *field_name*, `dict` *project*) 
 
 Returns properties for a specified field (or all fields if none is specified) for the specified entity. 
+If the project is not specified, all fields are reported as visible.
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
     The entity type to find (in CamelCase format). Example: HumanUser. 
 *   `string` **field_name** (*optional*)  
     Specifies the field you want.  If this parameter is excluded,  data structures of \*all\* fields will be returned. 
+*   `dict` **project** (*optional*)
+    Project entity, to query the project visibility for the field. Example: `{'type': 'Project', 'id': 3}`
 
-### Returns 
+### Returns
 
 *   `dict` a (nested) `dict` object containing a key/value pair for the field\_name specified and its properties, or if no field\_name is specified, for all the fields of the entity\_type.  Properties that are 'editable': True, can be updated using the schema\_field_update method.  
 
-### Usage Example 
+### Notes
+
+*   Unlike how the results of a find() can be pumped into a create() or update(), the results of schema\_field\_read() are not compatible with the format used for schema\_field\_create() or schema\_field\_update(). If you need to pipe the results from schema\_field\_read() into a schema\_field\_create() or schema\_field\_update(), you will need to reformat the data in your script.
+
+*   Without a specified project, everything is reported as visible.
+
+### Usage Examples
+
+#### With no project specified
 
 ```python
 # ----------------------------------------------
@@ -1437,43 +1489,72 @@ pprint(result)
 
 ```
 
-example output: 
+example output:
 
 ```text
- {'shots': {'data_type': {'editable': False, 'value': 'multi_entity'},  
-            'description': {'editable': True, 'value': ''},  
-            'editable': {'editable': False, 'value': True},  
-            'entity_type': {'editable': False, 'value': 'Asset'},  
-            'mandatory': {'editable': False, 'value': False},  
-            'name': {'editable': True, 'value': 'Shots'},  
-            'properties': {'default_value': {'editable': False,  
-                                             'value': None},  
-                           'summary_default': {'editable': True,  
-                                               'value': 'none'},  
-                           'valid_types': {'editable': True,  
-                                           'value': ['Shot']}}}} 
+ {'shots': {'data_type': {'editable': False, 'value': 'multi_entity'},__
+            'description': {'editable': True, 'value': ''},__
+            'editable': {'editable': False, 'value': True},__
+            'entity_type': {'editable': False, 'value': 'Asset'},__
+            'mandatory': {'editable': False, 'value': False},__
+            'name': {'editable': True, 'value': 'Shots'},__
+            'properties': {'default_value': {'editable': False,__
+                                             'value': None},__
+                           'summary_default': {'editable': True,__
+                                               'value': 'none'},__
+                           'valid_types': {'editable': True,__
+                                           'value': ['Shot']}},__
+            'visible': {'editable': false, 'value': True}}}__
 ```
 
-### Note 
+#### With a project specified
 
-Unlike how the results of a find() can be pumped into a create() or update(), the results of schema\_field\_read() are not compatible with the format used for schema\_field\_create() or schema\_field\_update(). If you need to pipe the results from schema\_field\_read() into a schema\_field\_create() or schema\_field\_update(), you will need to reformat the data in your script. 
+```python
+# ----------------------------------------------
+# Get schema for the 'shots' field on Asset for
+# given project.
+#
+# Assuming shots field is hidden for the project
+# Notice
+# ----------------------------------------------
+result = sg.schema_field_read('Asset','shots',{'type': 'Project', 'id': 3})
+pprint(result)
 
+```text
+ {'shots': {'data_type': {'editable': False, 'value': 'multi_entity'},__
+            (...output snipped for brevity...)__
+            'visible': {'editable': false, 'value': False}}__
+ }__
+```
 
+```
 
 <a name="schema_entity_read"></a>
-# schema\_entity\_read() 
+# schema\_entity\_read(`dict` *project*)
 
-### Description 
+### Description
 
-`list` **schema\_entity\_read()** 
+`list` **schema\_entity\_read()**
 
-Returns all active entities and their display names. 
+Returns all active entities, their display names and their visibility.
+If the project is not specified, all entities are reported as visible.
 
-### Returns 
+### Parameters
 
-*   `dict` a (nested) `dict` object containing key/value containing the names and display names for all active entities. 
+*   `dict` **project** (*optional*)
+    Project entity, to query the project visibility for the entity. Example: `{'type': 'Project', 'id': 3}`
 
-### Usage Example 
+### Returns
+
+*   `dict` a (nested) `dict` object containing key/value containing the names, display names and visibility for all active entities. 
+
+### Notes
+
+*   Without a specified project, everything is reported as visible.
+
+### Usage Examples
+
+#### With no project specified
 
 ```python
 # ----------------------------------------------
@@ -1484,53 +1565,77 @@ pprint(result)
 
 ```
 
-example output: 
+example output:
 
 ```text
- {'ApiUser': {'name': {'editable': False, 'value': 'Script'}},  
-  'Asset': {'name': {'editable': False, 'value': 'Asset'}},  
-  'AssetLibrary': {'name': {'editable': False, 'value': 'Asset Library'}},  
-  'Camera': {'name': {'editable': False, 'value': 'Camera'}},  
-  'Candidate': {'name': {'editable': False, 'value': 'Candidate'}},  
-  'CustomEntity01': {'name': {'editable': False, 'value': 'Picture'}},  
-  'CustomEntity02': {'name': {'editable': False, 'value': 'Client'}},  
-  'CustomEntity05': {'name': {'editable': False, 'value': 'Software'}},  
-  'CustomEntity07': {'name': {'editable': False, 'value': 'Hardware'}},  
-  'Cut': {'name': {'editable': False, 'value': 'Cut'}},  
-  'CutItem': {'name': {'editable': False, 'value': 'Cut Item'}},  
-  'DeliveryTarget': {'name': {'editable': False, 'value': 'Delivery Target'}},  
-  'Element': {'name': {'editable': False, 'value': 'Element'}},  
-  'EventLogEntry': {'name': {'editable': False, 'value': 'Event Log Entry'}},  
-  'Group': {'name': {'editable': False, 'value': 'Group'}},  
-  'HumanUser': {'name': {'editable': False, 'value': 'Person'}},  
-  'Launch': {'name': {'editable': False, 'value': 'Launch'}},  
-  'MocapPass': {'name': {'editable': False, 'value': 'Mocap Pass'}},  
-  'MocapSetup': {'name': {'editable': False, 'value': 'Mocap Setup'}},  
-  'MocapTake': {'name': {'editable': False, 'value': 'Mocap Take'}},  
-  'MocapTakeRange': {'name': {'editable': False, 'value': 'Mocap Take Range'}},  
-  'Note': {'name': {'editable': False, 'value': 'Note'}},  
-  'Performer': {'name': {'editable': False, 'value': 'Performer'}},  
-  'PhysicalAsset': {'name': {'editable': False, 'value': 'Physical Asset'}},  
-  'Project': {'name': {'editable': False, 'value': 'Project'}},  
-  'PublishEvent': {'name': {'editable': False, 'value': 'Publish Event'}},  
-  'Release': {'name': {'editable': False, 'value': 'Release'}},  
-  'Reply': {'name': {'editable': False, 'value': 'Reply'}},  
-  'Review': {'name': {'editable': False, 'value': 'Review'}},  
-  'ReviewItem': {'name': {'editable': False, 'value': 'Review Item'}},  
-  'Revision': {'name': {'editable': False, 'value': 'Revision'}},  
-  'Routine': {'name': {'editable': False, 'value': 'Mocap Routine'}},  
-  'Scene': {'name': {'editable': False, 'value': 'Scene'}},  
-  'Sequence': {'name': {'editable': False, 'value': 'Sequence'}},  
-  'ShootDay': {'name': {'editable': False, 'value': 'Shoot Day'}},  
-  'Shot': {'name': {'editable': False, 'value': 'Shot'}},  
-  'Slate': {'name': {'editable': False, 'value': 'Slate'}},  
-  'Task': {'name': {'editable': False, 'value': 'Task'}},  
-  'TaskTemplate': {'name': {'editable': False, 'value': 'Task Template'}},  
-  'TemerityNode': {'name': {'editable': False, 'value': 'Temerity Node'}},  
-  'Ticket': {'name': {'editable': False, 'value': 'Ticket'}},  
-  'TimeLog': {'name': {'editable': False, 'value': 'Time Log'}},  
-  'Tool': {'name': {'editable': False, 'value': 'Tool'}},  
-  'Version': {'name': {'editable': False, 'value': 'Version'}}}  
+ {'ApiUser': {'name': {'editable': False, 'value': 'Script'}, {'visible': {'editable': False, 'value': True}}},__
+  'Asset': {'name': {'editable': False, 'value': 'Asset'}, {'visible': {'editable': False, 'value': True}}},__
+  'AssetLibrary': {'name': {'editable': False, 'value': 'Asset Library'}, {'visible': {'editable': False, 'value': True}}},__
+  'Camera': {'name': {'editable': False, 'value': 'Camera'}, {'visible': {'editable': False, 'value': True}}},__
+  'Candidate': {'name': {'editable': False, 'value': 'Candidate'}, {'visible': {'editable': False, 'value': True}}},__
+  'CustomEntity01': {'name': {'editable': False, 'value': 'Picture'}, {'visible': {'editable': False, 'value': True}}},__
+  'CustomEntity02': {'name': {'editable': False, 'value': 'Client'}, {'visible': {'editable': False, 'value': True}}},__
+  'CustomEntity05': {'name': {'editable': False, 'value': 'Software'}, {'visible': {'editable': False, 'value': True}}},__
+  'CustomEntity07': {'name': {'editable': False, 'value': 'Hardware'}, {'visible': {'editable': False, 'value': True}}},__
+  'Cut': {'name': {'editable': False, 'value': 'Cut'}, {'visible': {'editable': False, 'value': True}}},__
+  'CutItem': {'name': {'editable': False, 'value': 'Cut Item'}, {'visible': {'editable': False, 'value': True}}},__
+  'DeliveryTarget': {'name': {'editable': False, 'value': 'Delivery Target'}, {'visible': {'editable': False, 'value': True}}},__
+  'Element': {'name': {'editable': False, 'value': 'Element'}, {'visible': {'editable': False, 'value': True}}},__
+  'EventLogEntry': {'name': {'editable': False, 'value': 'Event Log Entry'}, {'visible': {'editable': False, 'value': True}}},__
+  'Group': {'name': {'editable': False, 'value': 'Group'}, {'visible': {'editable': False, 'value': True}}},__
+  'HumanUser': {'name': {'editable': False, 'value': 'Person'}, {'visible': {'editable': False, 'value': True}}},__
+  'Launch': {'name': {'editable': False, 'value': 'Launch'}, {'visible': {'editable': False, 'value': True}}},__
+  'MocapPass': {'name': {'editable': False, 'value': 'Mocap Pass'}, {'visible': {'editable': False, 'value': True}}},__
+  'MocapSetup': {'name': {'editable': False, 'value': 'Mocap Setup'}, {'visible': {'editable': False, 'value': True}}},__
+  'MocapTake': {'name': {'editable': False, 'value': 'Mocap Take'}, {'visible': {'editable': False, 'value': True}}},__
+  'MocapTakeRange': {'name': {'editable': False, 'value': 'Mocap Take Range'}, {'visible': {'editable': False, 'value': True}}},__
+  'Note': {'name': {'editable': False, 'value': 'Note'}, {'visible': {'editable': False, 'value': True}}},__
+  'Performer': {'name': {'editable': False, 'value': 'Performer'}, {'visible': {'editable': False, 'value': True}}},__
+  'PhysicalAsset': {'name': {'editable': False, 'value': 'Physical Asset'}, {'visible': {'editable': False, 'value': True}}},__
+  'Project': {'name': {'editable': False, 'value': 'Project'}, {'visible': {'editable': False, 'value': True}}},__
+  'PublishEvent': {'name': {'editable': False, 'value': 'Publish Event'}, {'visible': {'editable': False, 'value': True}}},__
+  'Release': {'name': {'editable': False, 'value': 'Release'}, {'visible': {'editable': False, 'value': True}}},__
+  'Reply': {'name': {'editable': False, 'value': 'Reply'}, {'visible': {'editable': False, 'value': True}}},__
+  'Review': {'name': {'editable': False, 'value': 'Review'}, {'visible': {'editable': False, 'value': True}}},__
+  'ReviewItem': {'name': {'editable': False, 'value': 'Review Item'}, {'visible': {'editable': False, 'value': True}}},__
+  'Revision': {'name': {'editable': False, 'value': 'Revision'}, {'visible': {'editable': False, 'value': True}}},__
+  'Routine': {'name': {'editable': False, 'value': 'Mocap Routine'}, {'visible': {'editable': False, 'value': True}}},__
+  'Scene': {'name': {'editable': False, 'value': 'Scene'}, {'visible': {'editable': False, 'value': True}}},__
+  'Sequence': {'name': {'editable': False, 'value': 'Sequence'}, {'visible': {'editable': False, 'value': True}}},__
+  'ShootDay': {'name': {'editable': False, 'value': 'Shoot Day'}, {'visible': {'editable': False, 'value': True}}},__
+  'Shot': {'name': {'editable': False, 'value': 'Shot'}, {'visible': {'editable': False, 'value': True}}},__
+  'Slate': {'name': {'editable': False, 'value': 'Slate'}, {'visible': {'editable': False, 'value': True}}},__
+  'Task': {'name': {'editable': False, 'value': 'Task'}, {'visible': {'editable': False, 'value': True}}},__
+  'TaskTemplate': {'name': {'editable': False, 'value': 'Task Template'}, {'visible': {'editable': False, 'value': True}}},__
+  'TemerityNode': {'name': {'editable': False, 'value': 'Temerity Node'}, {'visible': {'editable': False, 'value': True}}},__
+  'Ticket': {'name': {'editable': False, 'value': 'Ticket'}, {'visible': {'editable': False, 'value': True}}},__
+  'TimeLog': {'name': {'editable': False, 'value': 'Time Log'}, {'visible': {'editable': False, 'value': True}}},__
+  'Tool': {'name': {'editable': False, 'value': 'Tool'}, {'visible': {'editable': False, 'value': True}}},__
+  'Version': {'name': {'editable': False, 'value': 'Version'}, {'visible': {'editable': False, 'value': True}}}__
+ }
+```
+
+#### With a project specified
+
+```python
+# ----------------------------------------------------------------------------
+# Get all active entities, their display names and their visibility for given
+# project.
+#
+# This example assumes that Asset is hidden in the project while Version is
+# visible.
+# ----------------------------------------------------------------------------
+result = sg.schema_entity_read({'type': 'Project', 'id': 3})
+pprint(result)
+
+```
+```text
+ {
+  (...output snipped for brevity...)
+  'Asset': {'name': {'editable': False, 'value': 'Asset'}, {'visible': {'editable': False, 'value': False}}},__
+  'Version': {'name': {'editable': False, 'value': 'Version'}, {'visible': {'editable': False, 'value': True}}}__
+  (...output snipped for brevity...)
+ }
 ```
 
 
