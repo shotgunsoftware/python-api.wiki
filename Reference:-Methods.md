@@ -1527,8 +1527,6 @@ pprint(result)
  }__
 ```
 
-```
-
 <a name="schema_entity_read"></a>
 # schema\_entity\_read(`dict` *project*)
 
