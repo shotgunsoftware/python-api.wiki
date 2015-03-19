@@ -1535,7 +1535,7 @@ example output:
 
 ### Description
 
-`list` **schema\_entity\_read( `dict` *project* )**
+`list` **schema\_entity\_read( `dict` project )**
 
 Returns all active entity types, their display names and their visibility.
 If the `project` parameter is specified, the schema visibility for the given project is being returned. If the `project` parameter is omitted or set to `None`, a full listing is returned where per project entity type visibility settings are not considered.
