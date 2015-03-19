@@ -1546,8 +1546,6 @@ If the `project` parameter is specified, the schema visibility for the given pro
     Project entity specifying which project to return the listing for. If set to `None`, per-project  
     visibility settings are not taken into consideration and the global list is returned. Example: `{'type': 'Project', 'id': 3}`.
 
-Project entity to update the
-
 ### Returns
 
 *   `dict` a (nested) `dict` object containing key/value containing the names, display names and visibility for all active entities. 
