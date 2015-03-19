@@ -1571,50 +1571,50 @@ pprint(result)
 example output:
 
 ```text
- {'ApiUser': {'name': {'editable': False, 'value': 'Script'}, {'visible': {'editable': False, 'value': True}}},__
-  'Asset': {'name': {'editable': False, 'value': 'Asset'}, {'visible': {'editable': False, 'value': True}}},__
-  'AssetLibrary': {'name': {'editable': False, 'value': 'Asset Library'}, {'visible': {'editable': False, 'value': True}}},__
-  'Camera': {'name': {'editable': False, 'value': 'Camera'}, {'visible': {'editable': False, 'value': True}}},__
-  'Candidate': {'name': {'editable': False, 'value': 'Candidate'}, {'visible': {'editable': False, 'value': True}}},__
-  'CustomEntity01': {'name': {'editable': False, 'value': 'Picture'}, {'visible': {'editable': False, 'value': True}}},__
-  'CustomEntity02': {'name': {'editable': False, 'value': 'Client'}, {'visible': {'editable': False, 'value': True}}},__
-  'CustomEntity05': {'name': {'editable': False, 'value': 'Software'}, {'visible': {'editable': False, 'value': True}}},__
-  'CustomEntity07': {'name': {'editable': False, 'value': 'Hardware'}, {'visible': {'editable': False, 'value': True}}},__
-  'Cut': {'name': {'editable': False, 'value': 'Cut'}, {'visible': {'editable': False, 'value': True}}},__
-  'CutItem': {'name': {'editable': False, 'value': 'Cut Item'}, {'visible': {'editable': False, 'value': True}}},__
-  'DeliveryTarget': {'name': {'editable': False, 'value': 'Delivery Target'}, {'visible': {'editable': False, 'value': True}}},__
-  'Element': {'name': {'editable': False, 'value': 'Element'}, {'visible': {'editable': False, 'value': True}}},__
-  'EventLogEntry': {'name': {'editable': False, 'value': 'Event Log Entry'}, {'visible': {'editable': False, 'value': True}}},__
-  'Group': {'name': {'editable': False, 'value': 'Group'}, {'visible': {'editable': False, 'value': True}}},__
-  'HumanUser': {'name': {'editable': False, 'value': 'Person'}, {'visible': {'editable': False, 'value': True}}},__
-  'Launch': {'name': {'editable': False, 'value': 'Launch'}, {'visible': {'editable': False, 'value': True}}},__
-  'MocapPass': {'name': {'editable': False, 'value': 'Mocap Pass'}, {'visible': {'editable': False, 'value': True}}},__
-  'MocapSetup': {'name': {'editable': False, 'value': 'Mocap Setup'}, {'visible': {'editable': False, 'value': True}}},__
-  'MocapTake': {'name': {'editable': False, 'value': 'Mocap Take'}, {'visible': {'editable': False, 'value': True}}},__
-  'MocapTakeRange': {'name': {'editable': False, 'value': 'Mocap Take Range'}, {'visible': {'editable': False, 'value': True}}},__
-  'Note': {'name': {'editable': False, 'value': 'Note'}, {'visible': {'editable': False, 'value': True}}},__
-  'Performer': {'name': {'editable': False, 'value': 'Performer'}, {'visible': {'editable': False, 'value': True}}},__
-  'PhysicalAsset': {'name': {'editable': False, 'value': 'Physical Asset'}, {'visible': {'editable': False, 'value': True}}},__
-  'Project': {'name': {'editable': False, 'value': 'Project'}, {'visible': {'editable': False, 'value': True}}},__
-  'PublishEvent': {'name': {'editable': False, 'value': 'Publish Event'}, {'visible': {'editable': False, 'value': True}}},__
-  'Release': {'name': {'editable': False, 'value': 'Release'}, {'visible': {'editable': False, 'value': True}}},__
-  'Reply': {'name': {'editable': False, 'value': 'Reply'}, {'visible': {'editable': False, 'value': True}}},__
-  'Review': {'name': {'editable': False, 'value': 'Review'}, {'visible': {'editable': False, 'value': True}}},__
-  'ReviewItem': {'name': {'editable': False, 'value': 'Review Item'}, {'visible': {'editable': False, 'value': True}}},__
-  'Revision': {'name': {'editable': False, 'value': 'Revision'}, {'visible': {'editable': False, 'value': True}}},__
-  'Routine': {'name': {'editable': False, 'value': 'Mocap Routine'}, {'visible': {'editable': False, 'value': True}}},__
-  'Scene': {'name': {'editable': False, 'value': 'Scene'}, {'visible': {'editable': False, 'value': True}}},__
-  'Sequence': {'name': {'editable': False, 'value': 'Sequence'}, {'visible': {'editable': False, 'value': True}}},__
-  'ShootDay': {'name': {'editable': False, 'value': 'Shoot Day'}, {'visible': {'editable': False, 'value': True}}},__
-  'Shot': {'name': {'editable': False, 'value': 'Shot'}, {'visible': {'editable': False, 'value': True}}},__
-  'Slate': {'name': {'editable': False, 'value': 'Slate'}, {'visible': {'editable': False, 'value': True}}},__
-  'Task': {'name': {'editable': False, 'value': 'Task'}, {'visible': {'editable': False, 'value': True}}},__
-  'TaskTemplate': {'name': {'editable': False, 'value': 'Task Template'}, {'visible': {'editable': False, 'value': True}}},__
-  'TemerityNode': {'name': {'editable': False, 'value': 'Temerity Node'}, {'visible': {'editable': False, 'value': True}}},__
-  'Ticket': {'name': {'editable': False, 'value': 'Ticket'}, {'visible': {'editable': False, 'value': True}}},__
-  'TimeLog': {'name': {'editable': False, 'value': 'Time Log'}, {'visible': {'editable': False, 'value': True}}},__
-  'Tool': {'name': {'editable': False, 'value': 'Tool'}, {'visible': {'editable': False, 'value': True}}},__
-  'Version': {'name': {'editable': False, 'value': 'Version'}, {'visible': {'editable': False, 'value': True}}}__
+ {'ApiUser': {'name': {'editable': False, 'value': 'Script'}, {'visible': {'editable': False, 'value': True}}},
+  'Asset': {'name': {'editable': False, 'value': 'Asset'}, {'visible': {'editable': False, 'value': True}}},
+  'AssetLibrary': {'name': {'editable': False, 'value': 'Asset Library'}, {'visible': {'editable': False, 'value': True}}},
+  'Camera': {'name': {'editable': False, 'value': 'Camera'}, {'visible': {'editable': False, 'value': True}}},
+  'Candidate': {'name': {'editable': False, 'value': 'Candidate'}, {'visible': {'editable': False, 'value': True}}},
+  'CustomEntity01': {'name': {'editable': False, 'value': 'Picture'}, {'visible': {'editable': False, 'value': True}}},
+  'CustomEntity02': {'name': {'editable': False, 'value': 'Client'}, {'visible': {'editable': False, 'value': True}}},
+  'CustomEntity05': {'name': {'editable': False, 'value': 'Software'}, {'visible': {'editable': False, 'value': True}}},
+  'CustomEntity07': {'name': {'editable': False, 'value': 'Hardware'}, {'visible': {'editable': False, 'value': True}}},
+  'Cut': {'name': {'editable': False, 'value': 'Cut'}, {'visible': {'editable': False, 'value': True}}},
+  'CutItem': {'name': {'editable': False, 'value': 'Cut Item'}, {'visible': {'editable': False, 'value': True}}},
+  'DeliveryTarget': {'name': {'editable': False, 'value': 'Delivery Target'}, {'visible': {'editable': False, 'value': True}}},
+  'Element': {'name': {'editable': False, 'value': 'Element'}, {'visible': {'editable': False, 'value': True}}},
+  'EventLogEntry': {'name': {'editable': False, 'value': 'Event Log Entry'}, {'visible': {'editable': False, 'value': True}}},
+  'Group': {'name': {'editable': False, 'value': 'Group'}, {'visible': {'editable': False, 'value': True}}},
+  'HumanUser': {'name': {'editable': False, 'value': 'Person'}, {'visible': {'editable': False, 'value': True}}},
+  'Launch': {'name': {'editable': False, 'value': 'Launch'}, {'visible': {'editable': False, 'value': True}}},
+  'MocapPass': {'name': {'editable': False, 'value': 'Mocap Pass'}, {'visible': {'editable': False, 'value': True}}},
+  'MocapSetup': {'name': {'editable': False, 'value': 'Mocap Setup'}, {'visible': {'editable': False, 'value': True}}},
+  'MocapTake': {'name': {'editable': False, 'value': 'Mocap Take'}, {'visible': {'editable': False, 'value': True}}},
+  'MocapTakeRange': {'name': {'editable': False, 'value': 'Mocap Take Range'}, {'visible': {'editable': False, 'value': True}}},
+  'Note': {'name': {'editable': False, 'value': 'Note'}, {'visible': {'editable': False, 'value': True}}},
+  'Performer': {'name': {'editable': False, 'value': 'Performer'}, {'visible': {'editable': False, 'value': True}}},
+  'PhysicalAsset': {'name': {'editable': False, 'value': 'Physical Asset'}, {'visible': {'editable': False, 'value': True}}},
+  'Project': {'name': {'editable': False, 'value': 'Project'}, {'visible': {'editable': False, 'value': True}}},
+  'PublishEvent': {'name': {'editable': False, 'value': 'Publish Event'}, {'visible': {'editable': False, 'value': True}}},
+  'Release': {'name': {'editable': False, 'value': 'Release'}, {'visible': {'editable': False, 'value': True}}},
+  'Reply': {'name': {'editable': False, 'value': 'Reply'}, {'visible': {'editable': False, 'value': True}}},
+  'Review': {'name': {'editable': False, 'value': 'Review'}, {'visible': {'editable': False, 'value': True}}},
+  'ReviewItem': {'name': {'editable': False, 'value': 'Review Item'}, {'visible': {'editable': False, 'value': True}}},
+  'Revision': {'name': {'editable': False, 'value': 'Revision'}, {'visible': {'editable': False, 'value': True}}},
+  'Routine': {'name': {'editable': False, 'value': 'Mocap Routine'}, {'visible': {'editable': False, 'value': True}}},
+  'Scene': {'name': {'editable': False, 'value': 'Scene'}, {'visible': {'editable': False, 'value': True}}},
+  'Sequence': {'name': {'editable': False, 'value': 'Sequence'}, {'visible': {'editable': False, 'value': True}}},
+  'ShootDay': {'name': {'editable': False, 'value': 'Shoot Day'}, {'visible': {'editable': False, 'value': True}}},
+  'Shot': {'name': {'editable': False, 'value': 'Shot'}, {'visible': {'editable': False, 'value': True}}},
+  'Slate': {'name': {'editable': False, 'value': 'Slate'}, {'visible': {'editable': False, 'value': True}}},
+  'Task': {'name': {'editable': False, 'value': 'Task'}, {'visible': {'editable': False, 'value': True}}},
+  'TaskTemplate': {'name': {'editable': False, 'value': 'Task Template'}, {'visible': {'editable': False, 'value': True}}},
+  'TemerityNode': {'name': {'editable': False, 'value': 'Temerity Node'}, {'visible': {'editable': False, 'value': True}}},
+  'Ticket': {'name': {'editable': False, 'value': 'Ticket'}, {'visible': {'editable': False, 'value': True}}},
+  'TimeLog': {'name': {'editable': False, 'value': 'Time Log'}, {'visible': {'editable': False, 'value': True}}},
+  'Tool': {'name': {'editable': False, 'value': 'Tool'}, {'visible': {'editable': False, 'value': True}}},
+  'Version': {'name': {'editable': False, 'value': 'Version'}, {'visible': {'editable': False, 'value': True}}}
  }
 ```
 
@@ -1638,8 +1638,8 @@ example output:
 ```text
  {
   (...output snipped for brevity...)
-  'Asset': {'name': {'editable': False, 'value': 'Asset'}, {'visible': {'editable': False, 'value': False}}},__
-  'Version': {'name': {'editable': False, 'value': 'Version'}, {'visible': {'editable': False, 'value': True}}}__
+  'Asset': {'name': {'editable': False, 'value': 'Asset'}, {'visible': {'editable': False, 'value': False}}},
+  'Version': {'name': {'editable': False, 'value': 'Version'}, {'visible': {'editable': False, 'value': True}}}
   (...output snipped for brevity...)
  }
 ```
