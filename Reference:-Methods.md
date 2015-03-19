@@ -1353,7 +1353,7 @@ Returns properties for all fields for all entities.
 ### Parameters 
 
 *   `dict` **project** (*optional*)
-    Project entity, to query the project visibility for the field. Example: `{'type': 'Project', 'id': 3}`
+    Project entity specifying which project to return the listing for. If set to `None`, per-project visibility settings are not taken into consideration and the global list is returned. Example: `{'type': 'Project', 'id': 3}`.
 
 ### Returns 
 
@@ -1464,7 +1464,7 @@ If the project is not specified, all fields are reported as visible.
 *   `string` **field_name** (*optional*)  
     Specifies the field you want.  If this parameter is excluded,  data structures of \*all\* fields will be returned. 
 *   `dict` **project** (*optional*)
-    Project entity, to query the project visibility for the field. Example: `{'type': 'Project', 'id': 3}`
+    Project entity specifying which project to return the listing for. If set to `None`, per-project visibility settings are not taken into consideration and the global list is returned. Example: `{'type': 'Project', 'id': 3}`.
 
 ### Returns
 
