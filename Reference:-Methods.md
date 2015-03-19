@@ -1543,8 +1543,7 @@ If the `project` parameter is specified, the schema visibility for the given pro
 ### Parameters
 
 *   `dict` **project** (*optional*)
-    Project entity specifying which project to return the listing for. If set to `None`, per-project  
-    visibility settings are not taken into consideration and the global list is returned. Example: `{'type': 'Project', 'id': 3}`.
+    Project entity specifying which project to return the listing for. If set to `None`, per-project visibility settings are not taken into consideration and the global list is returned. Example: `{'type': 'Project', 'id': 3}`.
 
 ### Returns
 
