@@ -1543,7 +1543,10 @@ If the `project` parameter is specified, the schema visibility for the given pro
 ### Parameters
 
 *   `dict` **project** (*optional*)
-    Entity dictionary with keys `type` and `id`, where `type` needs to be set to project. Specifying this means that the method will return the entity types visible for the given project rather than the global list of types. Example: `{'type': 'Project', 'id': 3}`.
+    Project entity specifying which project to return the listing for. If set to `None`, per-project  
+    visibility settings are not taken into consideration and the global list is returned. Example: `{'type': 'Project', 'id': 3}`.
+
+Project entity to update the
 
 ### Returns
 
