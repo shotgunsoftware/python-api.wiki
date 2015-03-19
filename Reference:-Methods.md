@@ -1519,6 +1519,9 @@ example output:
 # ----------------------------------------------
 result = sg.schema_field_read('Asset','shots',{'type': 'Project', 'id': 3})
 pprint(result)
+```
+
+example output:
 
 ```text
  {'shots': {'data_type': {'editable': False, 'value': 'multi_entity'},__
