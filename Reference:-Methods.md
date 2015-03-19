@@ -1492,19 +1492,19 @@ pprint(result)
 example output:
 
 ```text
- {'shots': {'data_type': {'editable': False, 'value': 'multi_entity'},__
-            'description': {'editable': True, 'value': ''},__
-            'editable': {'editable': False, 'value': True},__
-            'entity_type': {'editable': False, 'value': 'Asset'},__
-            'mandatory': {'editable': False, 'value': False},__
-            'name': {'editable': True, 'value': 'Shots'},__
-            'properties': {'default_value': {'editable': False,__
-                                             'value': None},__
-                           'summary_default': {'editable': True,__
-                                               'value': 'none'},__
-                           'valid_types': {'editable': True,__
-                                           'value': ['Shot']}},__
-            'visible': {'editable': false, 'value': True}}}__
+ {'shots': {'data_type': {'editable': False, 'value': 'multi_entity'},
+            'description': {'editable': True, 'value': ''},
+            'editable': {'editable': False, 'value': True},
+            'entity_type': {'editable': False, 'value': 'Asset'},
+            'mandatory': {'editable': False, 'value': False},
+            'name': {'editable': True, 'value': 'Shots'},
+            'properties': {'default_value': {'editable': False,
+                                             'value': None},
+                           'summary_default': {'editable': True,
+                                               'value': 'none'},
+                           'valid_types': {'editable': True,
+                                           'value': ['Shot']}},
+            'visible': {'editable': false, 'value': True}}}
 ```
 
 #### With a project specified
@@ -1524,10 +1524,10 @@ pprint(result)
 example output:
 
 ```text
- {'shots': {'data_type': {'editable': False, 'value': 'multi_entity'},__
-            (...output snipped for brevity...)__
-            'visible': {'editable': false, 'value': False}}__
- }__
+ {'shots': {'data_type': {'editable': False, 'value': 'multi_entity'},
+            (...output snipped for brevity...)
+            'visible': {'editable': false, 'value': False}}
+ }
 ```
 
 <a name="schema_entity_read"></a>
