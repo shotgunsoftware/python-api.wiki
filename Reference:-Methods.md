@@ -1528,19 +1528,19 @@ pprint(result)
 ```
 
 <a name="schema_entity_read"></a>
-# schema\_entity\_read(`dict` *project*)
+# schema\_entity\_read()
 
 ### Description
 
-`list` **schema\_entity\_read()**
+`list` **schema\_entity\_read( `dict` *project* )**
 
-Returns all active entities, their display names and their visibility.
-If the project is not specified, all entities are reported as visible.
+Returns all active entity types, their display names and their visibility.
+If the `project` parameter is specified, the schema visibility for the given project is being returned. If the `project` parameter is omitted or set to `None`, a full listing is returned where per project entity type visibility settings are not considered.
 
 ### Parameters
 
 *   `dict` **project** (*optional*)
-    Project entity, to query the project visibility for the entity. Example: `{'type': 'Project', 'id': 3}`
+    Entity dictionary with keys `type` and `id`, where `type` needs to be set to project. Specifying this means that the method will return the entity types visible for the given project rather than the global list of types. Example: `{'type': 'Project', 'id': 3}`.
 
 ### Returns
 
