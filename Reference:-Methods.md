@@ -29,7 +29,8 @@ Available API methods
 *   [schema\_field\_create()](#schema_field_create) 
 *   [set\_session\_uuid()](#set_session_uuid)  
 *   [add\_user\_agent()](#add_user_agent)  
-*   [reset\_user\_agent()](#reset_user_agent)  
+*   [reset\_user\_agent()](#reset_user_agent)
+*   [get\_session\_token()](#get_session_token)
 
  [1]: #shotgun
  [2]: #find
@@ -57,6 +58,7 @@ Available API methods
  [20]: #set_session_uuid
  [24]: #add_user_agent
  [25]: #reset_user_agent
+ [26]: #get_session_token
 
 
 <a name="shotgun"></a>
@@ -1871,4 +1873,38 @@ Add agent_string to the user-agent reported to the shotgun server for this conne
 sg.reset_user_agent()
 
 
+```
+
+
+<a name="get_session_token"></a>
+# get\_session\_token() 
+*(requires Python API >= v3.0.19)*
+
+### Description 
+
+`str` **get\_session\_token**()  
+
+Returns the session token associated with this API session. The session token identifies a 
+particular user and can be used to instantiate new instances of the Shotgun API via the `session_token`
+constructor parameter.
+
+### Parameters 
+
+*   **none** 
+
+### Returns 
+
+*   `str` containing a session token
+
+### Usage Example 
+
+```python
+p = sg.get_session_token()
+print p
+```
+
+example output:
+
+```
+3de782b3f0ba03da2d68fa7ba39ca2dd
 ```
