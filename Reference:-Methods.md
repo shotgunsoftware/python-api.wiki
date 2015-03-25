@@ -85,11 +85,11 @@ Constructor to create a new Shotgun instance.
 *   `bool` **connect** (*default=True*)
     If True, connect to the server. Only used for testing.
 *   `string` **ca_certs** (*default=None*)
-    The path to the SSL certificate file. Useful for users who would like to package their application into an executable.
+    Optional path to an external SSL certificates file. By default, the Shotgun API will use its own built-in certificates file which stores root certificates for the most common Certificate Authorities (CAs). If you are using a corporate or internal CA, or are packaging an application into an executable, it may be necessary to point to your own certificates file. You can do this by passing in the full path to the file via this parameter or by setting the environment variable `SHOTGUN_API_CACERTS`. In the case both are set, this parameter will take precedence.
 *   `string` **login** (*default=None*)
-    The login to use to authenticate to the server. If login is provided, then password must be as well and neither script_name nor api_key can be provided.
+    The login to use to authenticate to the server. If `login` is provided, then `password` must be as well and neither `script_name` nor `api_key` can be provided.
 *   `string` **password** (*default=None*)
-    The password for the login to use to authenticate to the server. If password is provided, then login must be as well and neither script_name nor api_key can be provided.
+    The password for the login to use to authenticate to the server. If `password` is provided, then `login` must be as well and neither `script_name` nor `api_key` can be provided.
 *   `string` **sudo_as_login** (*default=None*)
      A user login string for the user whose permissions will be applied to all actions and who will be logged as the user performing all actions. Note that logged events will have an additional extra meta-data parameter 'sudo_actual_user' indicating the script or user that actually authenticated.
 
@@ -100,7 +100,7 @@ _A NOTE ABOUT PROXY CONNECTIONS: If you are using Python <= v2.6.2, HTTPS connec
 
 ```python
 from shotgun import Shotgun 
-SERVER_PATH = 'http://shotgun.examplestudio.com' # change this to https if your studio uses SSL
+SERVER_PATH = 'https://example.shotgunstudio.com' # change this to http if you have a local install not using HTTPS
 SCRIPT_USER = 'trigger_script'
 SCRIPT_KEY = '2350acafb1826c92e4121986fe663043b77bb8da'
 sg = Shotgun(SERVER_PATH, SCRIPT_USER, SCRIPT_KEY)
