@@ -66,7 +66,7 @@ Available API methods
 
 ### Description 
 
-`dict` **Shotgun**(`string` *base_url*, `string` *script_name*, `string` *api_key*, `bool` *convert\_datetimes\_to_utc*, `string` *http_proxy*, `bool` *ensure_ascii*, `bool` *connect*, `string` *ca_certs*, `string` *login*, `string` *password*)  
+`dict` **Shotgun**(`string` *base_url*, `string` *script_name*, `string` *api_key*, `bool` *convert\_datetimes\_to_utc*, `string` *http_proxy*, `bool` *ensure_ascii*, `bool` *connect*, `string` *ca_certs*, `string` *login*, `string` *password*, `string` *sudo_as_login*, `string` *session_token* )  
 
 Constructor to create a new Shotgun instance. 
 
@@ -94,6 +94,8 @@ Constructor to create a new Shotgun instance.
     The password for the login to use to authenticate to the server. If `password` is provided, then `login` must be as well and neither `script_name` nor `api_key` can be provided.
 *   `string` **sudo_as_login** (*default=None*)
      A user login string for the user whose permissions will be applied to all actions and who will be logged as the user performing all actions. Note that logged events will have an additional extra meta-data parameter 'sudo_actual_user' indicating the script or user that actually authenticated.
+*   `string` **session_token** (*default=None*)
+    A session token to use to authenticate to the server. If `session_token` is provided, neither `login`/ `password` nor `script_name`/`api_key` should be provided. Session tokens can be generated via the [get\_session\_token()](#get_session_token) method.
 
 _A NOTE ABOUT PROXY CONNECTIONS: If you are using Python <= v2.6.2, HTTPS connections through a proxy server will not work due to a bug in the urllib2.py library (see http://bugs.python.org/issue1424152). This will affect upload and download-related methods in the Shotgun API (eg. `upload()`, `upload_thumbnail()`, `upload_filmstrip_thumbnail`, and `download_attachment()`). Normal CRUD methods for passing JSON data should still work fine. If you cannot upgrade your Python installation, you can see the patch merged into Python v2.6.3 (http://hg.python.org/cpython/rev/0f57b30a152f/) and try and hack it into your installation but YMMV. For older versions of Python there are other patches that were proposed in the bug report that may help you as well._
 
