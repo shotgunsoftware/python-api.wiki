@@ -64,7 +64,7 @@ if __name__ == '__main__':
     filters = [ ['id','is',40435], ]
     result = sg.find_one('Shot',filters)    
     pprint(result)
-    print "The id of the %s is %s." % (result['type'], result['id])
+    print "The id of the %s is %s." % (result['type'], result['id'])
 ```
 
 Results:
