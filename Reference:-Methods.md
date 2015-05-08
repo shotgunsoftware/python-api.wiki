@@ -172,7 +172,7 @@ filters = [
     ['sequences', 'is', {'type':'Sequence','id':sequence_id}]
     ]
 assets= sg.find("Asset",filters,fields)
-if len(assets) &lt; 1:
+if len(assets) < 1:
     print "couldn't find any assets"
     exit(0)
 else:
