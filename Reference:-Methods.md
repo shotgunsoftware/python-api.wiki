@@ -66,7 +66,8 @@ Available API methods
 
 ### Description 
 
-`dict` **Shotgun**(`string` *base_url*, `string` *script_name*, `string` *api_key*, `bool` *convert\_datetimes\_to_utc*, `string` *http_proxy*, `bool` *ensure_ascii*, `bool` *connect*, `string` *ca_certs*, `string` *login*, `string` *password*, `string` *sudo_as_login*, `string` *session_token* )  
+`dict` **Shotgun**(`string` *base_url*, 
+                   `string` *script_name*, `string` *api_key*, `bool` *convert\_datetimes\_to_utc*, `string` *http_proxy*, `bool` *ensure_ascii*, `bool` *connect*, `string` *ca_certs*, `string` *login*, `string` *password*, `string` *sudo_as_login*, `string` *session_token*, `string` *auth_token* )  
 
 Constructor to create a new Shotgun instance. 
 
@@ -84,18 +85,21 @@ Constructor to create a new Shotgun instance.
     Make sure the machine the script is running on has the correct timezone and daylight saving time settings. 
 *   `string` **http_proxy** (*default=None*)  
     URL of your proxy server, on the forms `123.123.123.123`, `123.123.123.123:8888` or `user:pass@123.123.123.123:8888`.
-*   `bool` **connect** (*default=True*)
+*   `bool` **connect** (*default=True*)  
     If True, connect to the server. Only used for testing.
-*   `string` **ca_certs** (*default=None*)
+*   `string` **ca_certs** (*default=None*)  
     Optional path to an external SSL certificates file. By default, the Shotgun API will use its own built-in certificates file which stores root certificates for the most common Certificate Authorities (CAs). If you are using a corporate or internal CA, or are packaging an application into an executable, it may be necessary to point to your own certificates file. You can do this by passing in the full path to the file via this parameter or by setting the environment variable `SHOTGUN_API_CACERTS`. In the case both are set, this parameter will take precedence.
-*   `string` **login** (*default=None*)
+*   `string` **login** (*default=None*)  
     The login to use to authenticate to the server. If `login` is provided, then `password` must be as well and neither `script_name` nor `api_key` can be provided.
-*   `string` **password** (*default=None*)
+*   `string` **password** (*default=None*)  
     The password for the login to use to authenticate to the server. If `password` is provided, then `login` must be as well and neither `script_name` nor `api_key` can be provided.
-*   `string` **sudo_as_login** (*default=None*)
+*   `string` **sudo_as_login** (*default=None*)  
      A user login string for the user whose permissions will be applied to all actions and who will be logged as the user performing all actions. Note that logged events will have an additional extra meta-data parameter 'sudo_actual_user' indicating the script or user that actually authenticated.
-*   `string` **session_token** (*default=None*)
+*   `string` **session_token** (*default=None*)  
     A session token to use to authenticate to the server. If `session_token` is provided, neither `login`/ `password` nor `script_name`/`api_key` should be provided. Session tokens can be generated via the [get\_session\_token()](#get_session_token) method. Session based authentication requires Shotgun server version 5.3.0 or above.
+*   `string` **auth_token** (*default=None*)  
+    Authentication token required to authenticate to a server with two-factor authentication turned on. If `auth_token` is provided, then `login` and `password` must be as well and neither `script_name` nor `api_key` can be provided. Note that these tokens can be short lived so a session is established right away if an auth_token is provided. A `MissingTwoFactorAuthenticationFault` will be raised if the `auth_token` is invalid.  
+_2FA support is currently in beta and requires Shotgun server version v6.1.0+. [Contact support](mailto://support@shotgunsoftware.com?subject="Inquiry about 2FA support in Shotgun") for more info._
 
 _A NOTE ABOUT PROXY CONNECTIONS: If you are using Python <= v2.6.2, HTTPS connections through a proxy server will not work due to a bug in the urllib2.py library (see http://bugs.python.org/issue1424152). This will affect upload and download-related methods in the Shotgun API (eg. `upload()`, `upload_thumbnail()`, `upload_filmstrip_thumbnail`, and `download_attachment()`). Normal CRUD methods for passing JSON data should still work fine. If you cannot upgrade your Python installation, you can see the patch merged into Python v2.6.3 (http://hg.python.org/cpython/rev/0f57b30a152f/) and try and hack it into your installation but YMMV. For older versions of Python there are other patches that were proposed in the bug report that may help you as well._
 
