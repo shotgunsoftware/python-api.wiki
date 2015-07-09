@@ -1,4 +1,4 @@
-Reducing round-trips for data in the API can significantly improve the speed of your application.
+Reducing round-trips for data via the API can significantly improve the speed of your application.
 
 Much like "Bubble Fields" / "Field Hopping" in the UI, we can poll Shotgun for data on the fields of entities linked to our main query, both as a part of the query parameters as well as in the data returned.
 
