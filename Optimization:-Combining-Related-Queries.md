@@ -22,5 +22,6 @@ As you can see above, the syntax is to use "." dot notation, joining field names
 Now that we've demonstrated querying using dot notation, let's take a look at returning linked data by adding the status of each Sequence entity associted with each Shot in our previous query:
 
     # Get shot codes and sequence status all in one query
+    projectName = 'Big Buck Bunny'
     sgShots = sg.find("Shot", [['project.Project.name','is',projectName]],
                               ['code','sg_sequence.Sequence.sg_status_list'])
