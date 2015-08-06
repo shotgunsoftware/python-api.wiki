@@ -57,7 +57,7 @@ Tasks each have an `upstream_tasks` field and a `downstream_tasks` field. Each f
 
 ```python
     # make 'Layout' and upstream Task to 'Anm'. (aka, make 'Anm' dependent on 'Layout')
-    result = sg.update('Task', 557, {'upstream_tasks':[{'type':'Task','id':556}])
+    result = sg.update('Task', 557, {'upstream_tasks':[{'type':'Task','id':556}]})
 ```
 
 Returns:
