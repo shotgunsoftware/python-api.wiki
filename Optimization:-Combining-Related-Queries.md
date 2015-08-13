@@ -25,3 +25,5 @@ Now that we've demonstrated querying using dot notation, let's take a look at re
     projectName = 'Big Buck Bunny'
     sgShots = sg.find("Shot", [['project.Project.name','is',projectName]],
                               ['code','sg_sequence.Sequence.sg_status_list'])
+
+PLEASE NOTE : Due to performance concerns with deep linking, we only support using dot syntax chains for single-entity relationships.  This means that if you try to pull data through a multi-entity field you will not get the desired result.
