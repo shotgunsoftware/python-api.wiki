@@ -1749,20 +1749,20 @@ Create a field of specified type on specified Asset.
       The entity type (in CamelCase format). Example: HumanUser.
 *     `string` **field_type** (*required*)
       The type of field you want to create.  Valid values are:
-        *   checkbox
-        *   currency
-        *   date
-        *   date_time
-        *   duration
-        *   entity
-        *   float
-        *   list
-        *   number
-        *   percent
-        *   status_list
-        *   text
-        *   timecode
-        *   url
+  *   checkbox
+  *   currency
+  *   date
+  *   date_time
+  *   duration
+  *   entity
+  *   float
+  *   list
+  *   number
+  *   percent
+  *   status_list
+  *   text
+  *   timecode
+  *   url
 *     `string` **display_name** (*required*)
       Specifies the display name of the field you are creating.  The system name will be created from this display name and returned upon successful creation.
 *     `dict` **properties** (*optional*)
