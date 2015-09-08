@@ -530,11 +530,11 @@ Several ways to limit the results of the query are available:
   `find()` method. For example - to constrain the search to all shots
   but character assets only:
 
-      ```
-      { "Asset": [["sg_asset_type", "is", "character"]],
-        "Shot":  []  
-      }
-      ```
+```
+{ "Asset": [["sg_asset_type", "is", "character"]],
+  "Shot":  []  
+}
+```
 
 ### Parameters
 
