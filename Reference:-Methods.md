@@ -1,7 +1,7 @@
-Available API methods 
+Available API methods
 
 *   [Shotgun()](#shotgun)
-*   [find()](#find) 
+*   [find()](#find)
 *   [find_one()](#find_one)
 *   [follow()](#follow)
 *   [followers()](#followers)
@@ -10,26 +10,26 @@ Available API methods
 *   [text_search()](#text_search)
 *   [activity_stream_read()](#activity_stream_read)
 *   [note_thread_read()](#note_thread_read)
-*   [create()](#create) 
+*   [create()](#create)
 *   [update()](#update)
 *   [delete()](#delete)
 *   [revive()](#revive)
 *   [batch()](#batch)
 *   [upload()](#upload)
-*   [upload_thumbnail()](#upload_thumbnail) 
-*   [upload_filmstrip_thumbnail()](#upload_filmstrip_thumbnail) 
+*   [upload_thumbnail()](#upload_thumbnail)
+*   [upload_filmstrip_thumbnail()](#upload_filmstrip_thumbnail)
 *   [share_thumbnail()](#share_thumbnail)
-*   [download_attachment()](#download_attachment) 
-*   [work_schedule_read()](#work_schedule_read) 
-*   [work_schedule_update()](#work_schedule_update) 
+*   [download_attachment()](#download_attachment)
+*   [work_schedule_read()](#work_schedule_read)
+*   [work_schedule_update()](#work_schedule_update)
 *   [authenticate_human_user()](#authenticate_human_user)
 *   [update_project_last_accessed()](#update_project_last_accessed)
 *   [schema_read()](#schema_read)
-*   [schema\_field\_read()](#schema_field_read) 
+*   [schema\_field\_read()](#schema_field_read)
 *   [schema\_entity\_read()](#schema_entity_read)
-*   [schema\_field\_delete()](#schema_field_delete) 
+*   [schema\_field\_delete()](#schema_field_delete)
 *   [schema\_field\_update()](#schema_field_update)
-*   [schema\_field\_create()](#schema_field_create) 
+*   [schema\_field\_create()](#schema_field_create)
 *   [set\_session\_uuid()](#set_session_uuid)  
 *   [add\_user\_agent()](#add_user_agent)  
 *   [reset\_user\_agent()](#reset_user_agent)
@@ -67,27 +67,27 @@ Available API methods
 
 
 <a name="shotgun"></a>
-# Shotgun() 
+# Shotgun()
 
-### Description 
+### Description
 
-`dict` **Shotgun**(`string` *base_url*, 
+`dict` **Shotgun**(`string` *base_url*,
                    `string` *script_name*, `string` *api_key*, `bool` *convert\_datetimes\_to_utc*, `string` *http_proxy*, `bool` *ensure_ascii*, `bool` *connect*, `string` *ca_certs*, `string` *login*, `string` *password*, `string` *sudo_as_login*, `string` *session_token*, `string` *auth_token* )  
 
-Constructor to create a new Shotgun instance. 
+Constructor to create a new Shotgun instance.
 
-### Parameters 
+### Parameters
 
 *   `string` **base_url** (*required*)  
-    This is the url of the Shotgun server. Make sure you include the 'http:' ('https:' if you are using SSL). Do not include the trailing slash. Example: https://example.shotgunstudio.com. 
+    This is the url of the Shotgun server. Make sure you include the 'http:' ('https:' if you are using SSL). Do not include the trailing slash. Example: https://example.shotgunstudio.com.
 *   `string` **script_name** (*default=None*)  
-    The name of the script as defined on the Scripts page in Shotgun (see [setup](https://shotgunsoftware.zendesk.com/forums/31279/entries/21646 Set up Shotgun for API Access) ). 
+    The name of the script as defined on the Scripts page in Shotgun (see [setup](https://shotgunsoftware.zendesk.com/forums/31279/entries/21646 Set up Shotgun for API Access) ).
 *   `string` **api_key** (*default=None*)  
     The api_key this script will use for communicating with the Shotgun server.  
 *   `boolean` **convert\_datetimes\_to_utc** (*default=True*)  
-    Automatically have the API convert datetimes between local time and UTC. Datetimes are stored in the database in UTC. When this parameter is `True`, it will use local machine settings for timezone and daylight saving time settings in order to convert datetimes to and from UTC. Datetimes that are returned from Shotgun will be converted from UTC to the local time and the datetime object will contain a tzinfo class. Datetimes that are sent to Shotgun will be converted from local time to UTC. 
+    Automatically have the API convert datetimes between local time and UTC. Datetimes are stored in the database in UTC. When this parameter is `True`, it will use local machine settings for timezone and daylight saving time settings in order to convert datetimes to and from UTC. Datetimes that are returned from Shotgun will be converted from UTC to the local time and the datetime object will contain a tzinfo class. Datetimes that are sent to Shotgun will be converted from local time to UTC.
     If this parameter is `False` the datetime object returned by Shotgun will be in UTC and will not have a tzinfo class attached. Conversely, datetimes sent to Shotgun will be assumed as UTC and will be stored as such.
-    Make sure the machine the script is running on has the correct timezone and daylight saving time settings. 
+    Make sure the machine the script is running on has the correct timezone and daylight saving time settings.
 *   `string` **http_proxy** (*default=None*)  
     URL of your proxy server, on the forms `123.123.123.123`, `123.123.123.123:8888` or `user:pass@123.123.123.123:8888`.
 *   `bool` **connect** (*default=True*)  
@@ -109,10 +109,10 @@ _2FA support is currently in beta and requires Shotgun server version v6.1.0+. [
 _A NOTE ABOUT PROXY CONNECTIONS: If you are using Python <= v2.6.2, HTTPS connections through a proxy server will not work due to a bug in the urllib2.py library (see http://bugs.python.org/issue1424152). This will affect upload and download-related methods in the Shotgun API (eg. `upload()`, `upload_thumbnail()`, `upload_filmstrip_thumbnail`, and `download_attachment()`). Normal CRUD methods for passing JSON data should still work fine. If you cannot upgrade your Python installation, you can see the patch merged into Python v2.6.3 (http://hg.python.org/cpython/rev/0f57b30a152f/) and try and hack it into your installation but YMMV. For older versions of Python there are other patches that were proposed in the bug report that may help you as well._
 
 
-### Usage Example 
+### Usage Example
 
 ```python
-from shotgun import Shotgun 
+from shotgun import Shotgun
 SERVER_PATH = 'https://example.shotgunstudio.com' # change this to http if you have a local install not using HTTPS
 SCRIPT_USER = 'trigger_script'
 SCRIPT_KEY = '2350acafb1826c92e4121986fe663043b77bb8da'
@@ -121,39 +121,39 @@ sg = Shotgun(SERVER_PATH, SCRIPT_USER, SCRIPT_KEY)
 
 
 <a name="find"></a>
-# find() 
+# find()
 
-### Description 
+### Description
 
 `list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*, `int` *page*, `boolean` *include_archived_projects*)   
 
-Find entities 
+Find entities
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The entity type to find (in CamelCase format). Example: MocapTake. 
+    The entity type to find (in CamelCase format). Example: MocapTake.
 *   `list` **filters** (*required*)  
     An array of conditions used to filter the find query. You can find the [reference for filter values here][filter syntax].
 *   `list` **fields** (*default="id"*)
     The column fields to return for the entities.
     These are the internal codes for the columns like `sg_asset_type`.
 *   `list` **order** (*default=[]*)  
-    Order results using the provided column and direction `string` attributes. 
-    *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc'}, {'field_name':'id','direction':'desc'}]. 
-    *   The default will return the records in whatever order the database returns them by default. 
+    Order results using the provided column and direction `string` attributes.
+    *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc'}, {'field_name':'id','direction':'desc'}].
+    *   The default will return the records in whatever order the database returns them by default.
 *   `string` **filter_operator** (*default="all"*)  
-    Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query. 
+    Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query.
 *   `int` **limit** (*default=0*)  
     Limit the number of results returned.
-    *   A value of 0 will not limit the results. 
+    *   A value of 0 will not limit the results.
 *   `boolean` **retired_only** (*default=False*)  
-    Return only retired entities. 
-    *   By default find() returns ONLY active entities. 
-    *   There is no way to return both active and retired entities in the same query. 
+    Return only retired entities.
+    *   By default find() returns ONLY active entities.
+    *   There is no way to return both active and retired entities in the same query.
 *   `int` **page** (*default=0*)  
-    Return a single specified page number of records instead of the entire result set 
-    *   By default find() returns all records. Specifying a value of `0` will have the same effect. 
+    Return a single specified page number of records instead of the entire result set
+    *   By default find() returns all records. Specifying a value of `0` will have the same effect.
     *   Shotgun processes results in pages of 500 records by default. You can use the limit() parameter to set this lower but it cannot be set higher.
 *   `boolean` **include_archived_projects** (*default=True*)
     Return entities whose projects have been retired.
@@ -162,11 +162,11 @@ Find entities
 
  [filter syntax]: https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Filter-Syntax
 
-### Returns 
+### Returns
 
-*   `list` of `dict` objects containing key/value pairs for each column specified in the fields parameter. Returns a minimum of the 'id' and 'type' fields representing the entity type and id of the record(s) returned. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes. 
+*   `list` of `dict` objects containing key/value pairs for each column specified in the fields parameter. Returns a minimum of the 'id' and 'type' fields representing the entity type and id of the record(s) returned. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -190,7 +190,7 @@ else:
 
 ```
 
-example output: 
+example output:
 
 ```text
  Found 7 assets  
@@ -206,38 +206,38 @@ example output:
 
 
 <a name="find_one"></a>
-# find_one() 
+# find_one()
 
-### Description 
+### Description
 
 `dict` **find_one**(`string` *entity_type*, `list` *filters*, [`list` *fields*, `list` *order*, `string` *filter_operator*, `boolean` *include_archived_projects*)
- 
+
 Find one entity. This is a wrapper for find() with a limit=1. This will also speeds the request as no paging information is requested from the server.
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The entity type to find (in CamelCase format).  Example: MocapTake. 
+    The entity type to find (in CamelCase format).  Example: MocapTake.
 *   `list` **filters** (*required*)  
     An array of conditions used to filter the find query.   You can find the [reference for filter values here][filter syntax].  
 *   `list` **fields** (*default="id"*)  
-    The column fields to return for the entities. 
-    *   These are the internal codes for the columns like sg\_asset\_type not ”Asset Type”. 
+    The column fields to return for the entities.
+    *   These are the internal codes for the columns like sg\_asset\_type not ”Asset Type”.
 *   `list` **order** (*default=[]*)  
-    Order results using the provided column and direction `string` attributes. 
-    *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc'}, {'field_name':'id','direction':'desc'}]. 
-    *   The default will return the records in whatever order the database returns them by default. 
+    Order results using the provided column and direction `string` attributes.
+    *   The order parameter takes an array of `dict` objects to allow for multiple sorting rules. Example: [{'field\_name':'created\_at','direction':'asc'}, {'field_name':'id','direction':'desc'}].
+    *   The default will return the records in whatever order the database returns them by default.
 *   `string` **filter_operator** (*default="all"*)  
-    Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query. 
+    Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query.
 *   `boolean` **include_archived_projects** (*default=True*)
     Return entities whose projects have been retired.
     *   By default find_one() does not exclude entities whose projects are retired.
 
-### Returns 
+### Returns
 
-*   `dict` object containing key/value pairs for each column specified in the fields parameter. Returns a minimum of the 'id' and 'type' fields representing the entity type and id of the record returned. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes. Note that this differs from find() which returns an array of `dict`s. 
+*   `dict` object containing key/value pairs for each column specified in the fields parameter. Returns a minimum of the 'id' and 'type' fields representing the entity type and id of the record returned. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes. Note that this differs from find() which returns an array of `dict`s.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -259,56 +259,56 @@ else:
 
 ```
 
-example output: 
+example output:
 
 ```text
- {'code': 'Gopher', 'id': 32, 'sg_status_list': 'ip', 'type': 'Asset'} 
+ {'code': 'Gopher', 'id': 32, 'sg_status_list': 'ip', 'type': 'Asset'}
 ```
 
 
 
 <a name="summarize"></a>
-# summarize() 
+# summarize()
 
-### Description 
+### Description
 
 `dict` **summarize**(`string` *entity_type*, `list` *filters*, `list` *summary_fields*[, `string` *filter_operator*, `list` *grouping*)
- 
+
 Summarize column data returned by a query. This provides the same functionality as the summaries in the UI. You can specify one or more fields to summarize, choose the summary type for each, and optionally group the results which will return summary information for each group as well as the total for the query.
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The entity type to summarize (in CamelCase format).  Example: Asset. 
+    The entity type to summarize (in CamelCase format).  Example: Asset.
 *   `list` **filters** (*required*)  
     An array of conditions used to filter the find query.   You can find the [reference for filter values here][filter syntax].  
 *   `list` **summary_fields** (*required*)  
     A list of dictionaries with the following keys:
-    * `field`: which field you are summarizing 
+    * `field`: which field you are summarizing
     * `type`: the type of summary you are performing on the field. Summary types can be any of [record_count, count, sum, maximum, minimum, average, earliest, latest, percentage, status_percentage, status_list, checked, unchecked] depending on the type of field you're summarizing.
 *   `string` **filter_operator** (*default="all"*)  
-    Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query. 
-*   `list` **grouping** 
+    Controls how the filters are matched. There are only two valid options: all and any. You cannot currently combine the two options in the same query.
+*   `list` **grouping**
     Optional list of dicts with the following keys:
     * `field`: a string indicating the field on `entity_type` to group results by
     * `type`: a string indicating the type of grouping to perform for each group. Valid types depend on the type of field you are grouping on and can be one of `[exact, tens, hundreds, thousands, tensofthousands, hundredsofthousands, millions, day, week, month, quarter, year, clustered_date, oneday, fivedays, entitytype, firstletter]`
     * `direction`: a string that sets the order to display the grouped results. Valid `direction` options are `asc` (default) and `desc`.
 
-### Returns 
+### Returns
 
-*   `dict` object containing `grouping` and `summaries` keys. 
+*   `dict` object containing `grouping` and `summaries` keys.
     * `grouping`: (list) of dictionaries containing grouping information:
         * `group_name`: (str) human-readable name (aka. display name) of the value that defines the group
         * `group_value`: data representation of the value that defines the group
         * `summaries`: (dict) (see summary key)
         * `groups`: (*for nested groups*): this structure will be repeated with the same structure as defined in the top-level `grouping` key.
-    * `summaries`: (dict) of key/value pairs where the key is the field name and the value is the summary value requested for that field. 
+    * `summaries`: (dict) of key/value pairs where the key is the field name and the value is the summary value requested for that field.
 
 ### Usage Example: Count all Assets for a Project
 
 ```python
-summaries = sg.summarize(entity_type='Asset', 
-                         filters = [['project', 'is', {'type':'Project', 'id':4}]], 
+summaries = sg.summarize(entity_type='Asset',
+                         filters = [['project', 'is', {'type':'Project', 'id':4}]],
                          summary_fields=[{'field':'id', 'type':'count'}])
 ```
 
@@ -321,8 +321,8 @@ The total summary for the query is returned via the `summaries` dict. Each key i
 ### Usage Example: Count all Assets for a Project, grouped by sg_asset_type
 
 ```python
-summaries = sg.summarize(entity_type='Asset', 
-                         filters = [['project', 'is', {'type':'Project', 'id':4}]], 
+summaries = sg.summarize(entity_type='Asset',
+                         filters = [['project', 'is', {'type':'Project', 'id':4}]],
                          summary_fields=[{'field':'id', 'type':'count'}],
                          grouping=[{'field':'sg_asset_type','type':'exact','direction':'asc'}])
 ```
@@ -347,16 +347,16 @@ Result:
  'summaries': {'id': 15}}
 ```
 
-The total summary for the query is returned via the `summaries` dict. The summary for each group is returned within the `groups` dict. `group_name` is the display name for the group which is the human name value of the grouping. `group_value` is the actual value of the grouping value. This is often the same as `group_name` but in the case when grouping by entity, the `group_name` may be `PuppyA` and the `group_value` would be `{'type':'Asset','id':922,'name':'PuppyA'}`. `summaries` contains the summary calculation dict for each field requested for that group. 
+The total summary for the query is returned via the `summaries` dict. The summary for each group is returned within the `groups` dict. `group_name` is the display name for the group which is the human name value of the grouping. `group_value` is the actual value of the grouping value. This is often the same as `group_name` but in the case when grouping by entity, the `group_name` may be `PuppyA` and the `group_value` would be `{'type':'Asset','id':922,'name':'PuppyA'}`. `summaries` contains the summary calculation dict for each field requested for that group.
 
 
 ### Usage Example: Count all Tasks for a Sequence and find the latest due_date.
 
 ```python
-summaries = sg.summarize(entity_type='Task', 
+summaries = sg.summarize(entity_type='Task',
                          filters = [
                             ['entity.Shot.sg_sequence', 'is', {'type':'Sequence', 'id':2}],
-                            ['sg_status_list', 'is_not', 'na']], 
+                            ['sg_status_list', 'is_not', 'na']],
                          summary_fields=[{'field':'id', 'type':'count'},{'field':'due_date','type':'latest'}])
 ```
 
@@ -371,10 +371,10 @@ This shows that the there are 30 Tasks for Shots in the Sequence and the latest 
 ### Usage Example: Count all Tasks for a Sequence, find the latest due_date and group by Shot.
 
 ```python
-summaries = sg.summarize(entity_type='Task', 
+summaries = sg.summarize(entity_type='Task',
                          filters = [
                             ['entity.Shot.sg_sequence', 'is', {'type':'Sequence', 'id':2}],
-                            ['sg_status_list', 'is_not', 'na']], 
+                            ['sg_status_list', 'is_not', 'na']],
                          summary_fields=[{'field':'id', 'type':'count'},{'field':'due_date','type':'latest'}],
                          grouping=[{'field':'entity','type':'exact','direction':'asc'}])
                          )
@@ -408,10 +408,10 @@ This shows that the there are 30 Tasks for Shots in the Sequence and the latest 
 ### Usage Example: Count all Tasks for a Sequence, find the latest due_date, group by Shot and Pipeline Step.
 
 ```python
-summaries = sg.summarize(entity_type='Task', 
+summaries = sg.summarize(entity_type='Task',
                          filters = [
                             ['entity.Shot.sg_sequence', 'is', {'type':'Sequence', 'id':2}],
-                            ['sg_status_list', 'is_not', 'na']], 
+                            ['sg_status_list', 'is_not', 'na']],
                          summary_fields=[{'field':'id', 'type':'count'},{'field':'due_date','type':'latest'}],
                          grouping=[{'field':'entity','type':'exact','direction':'asc'},{'field':'step','type':'exact','direction':'asc'}])
 ```
@@ -502,6 +502,234 @@ Result:
  'summaries': {'due_date': '2013-07-05', 'id': 30}}
 ```
 Note that when grouping my more than one field, the grouping structure is repreated for each sub-group and summary values are returned for each group on each level.
+
+
+<a name="text_search"></a>
+# text_search()
+
+### Description
+
+`dict` **text_search**(`str` *text*, `dict` *entity_types*, `list` *project_ids=None*, `int` *limit=None*)
+
+Searches across the specified entity types for the given text.
+
+This method can be used to implement auto completion or a Shotgun
+global search. The method requires a text input phrase that is at least
+three characters long, or an exception will be raised.
+
+Several ways to limit the results of the query are available:
+
+- Using the `project_ids` parameter, you can provide a list
+  of project ids to search across. Leaving this at its default
+  value of `None` will search across all Shotgun data.
+
+- You need to define which subset of entity types to search using the
+  `entity_types` parameter. Each of these entity types can be associated
+  with a filter query to further reduce the list of matches. The filter
+  list is using the standard filter syntax used by for example the
+  `find()` method. For example - to constrain the search to all shots
+  but character assets only:
+
+      ```
+      { "Asset": [["sg_asset_type", "is", "character"]],
+        "Shot":  []  
+      }
+      ```
+
+### Parameters
+
+*   `str` **text** (*required*)
+    Text to search for. This must be at least three characters long,
+    or an exception will be raised.
+*   `dict` **entity_types** (*required*)
+    Dictionary to specify which entity types to search. See above for usage examples.
+*   `list` **project_ids** (*optional*)
+    List of projects to search. By default, all projects will be searched.
+*   `int` **limit** (*optional*)
+    Specify the maximum number of matches to return.
+
+### Returns
+
+A dictionary with keys `terms` and `matches` will be returned:
+
+```
+{'matches': [{'id': 734,
+              'type': 'Asset',
+              'name': 'Bunny',
+              'project_id': 65,                      
+              'image': 'https://...',
+              'links': ['', ''],
+              'status': 'fin'},
+
+              {'id': 558,
+               'type': 'Task'
+               'name': 'FX',
+               'project_id': 65,
+               'image': 'https://...',
+               'links': ['Shot', 'bunny_010_0010'],
+               'status': 'fin'}],
+    'terms': ['bunny']}
+```
+
+The links field will contain information about any linked entity.
+This is useful when for example presenting tasks and you want to
+display what shot or asset the task is associated with.
+
+
+
+<a name="activity_stream_read"></a>
+# activity_stream_read()
+
+### Description
+
+`dict` **activity_stream_read**(`str` *entity_type*, `int` *entity_id*, `dict` *entity_fields=None*, `int` *min_id=None*, `int` *max_id=None*, `int` *limit=None*)
+
+Retrieves activity stream data from Shotgun.
+This data corresponds to the data that is displayed in the
+Activity tab for an entity in the Shotgun Web UI.
+
+By using the entity_fields parameter, you can extend the returned data to include
+additional fields. If for example you wanted to return the asset type
+for all assets and the linked sequence for all Shots, pass the
+following entity_fields:
+
+```
+{"Shot": ["sg_sequence"], "Asset": ["sg_asset_type"]}
+```
+
+Deep queries can be used in this syntax if you want to
+traverse into connected data.
+
+### Parameters
+
+
+*   `str` **entity_type** (*required*)
+    Entity type to retrieve activity stream for.
+*   `int` **entity_id** (*required*)
+    Entity id to retrieve activity stream for.
+*   `list` **entity_fields** (*optional*)
+    List of additional fields to include.
+    See above for details
+*   `int` **max_id** (*optional*)
+    Do not retrieve ids greater than this id.
+    This is useful when implementing paging.
+*   `int` **min_id** (*optional*)
+    Do not retrieve ids lesser than this id.
+    This is useful when implementing caching of
+    the event stream data and you want to
+    "top up" an existing cache.
+*   `int` **limit** (*optional*)
+    Specify the maximum number of matches to return. If not specified,
+    the system default will be used.
+
+### Returns
+
+A complex data structure on the following form will be
+returned from Shotgun:
+
+```
+{'earliest_update_id': 50,
+ 'entity_id': 65,
+ 'entity_type': 'Project',
+ 'latest_update_id': 79,
+ 'updates': [{'created_at': '2015-07-15 11:06:55 UTC',
+              'created_by': {'id': 38,
+                             'image': '6641',
+                             'name': 'John Smith',
+                             'status': 'act',
+                             'type': 'HumanUser'},
+              'id': 79,
+              'meta': {'entity_id': 6004,
+                       'entity_type': 'Version',
+                       'type': 'new_entity'},
+              'primary_entity': {'id': 6004,
+                                 'name': 'Review_turntable_v2',
+                                 'status': 'rev',
+                                 'type': 'Version'},
+              'read': False,
+              'update_type': 'create'},        
+]}
+```
+
+The main payload of the return data can be found inside the `updates`
+key, containing a list of dictionaries. This list is always returned
+in descending date order. Each item may contain different fields
+depending on their update type. The `primary_entity` key represents the
+main Shotgun entity that is associated with the update. By default,
+this entity is returned with a set of standard fields but this list can
+be extended using the `entity_fields` parameter.
+
+<a name="note_thread_read"></a>
+# note_thread_read()
+
+### Description
+
+`list` **note_thread_read**(`int` *note_id*, `dict` *entity_fields=None*)
+
+Returns the full conversation for a given note, including
+replies and attachments.
+
+If you wish to include additional fields beyond the ones that are
+returned by default, you can specify these in an entity_fields
+dictionary. This dictonary should be keyed by entity type and each
+key should contain a list of fields to retrieve, for example:
+
+    { "Note":       ["created_by.HumanUser.image",
+                     "addressings_to",
+                     "playlist",
+                     "user" ],
+      "Reply":      ["content"],
+      "Attachment": ["filmstrip_image",
+                    "local_storage",
+                    "this_file",
+                    "image"]
+    }
+
+### Parameters
+
+*   `int` **note_id** (*required*)
+    The id for the note to be retrieved
+*   `list` **entity_fields** (*optional*)
+    Additional fields to retrieve as part
+    of the request. See above for details.
+
+### Returns
+
+Returns a complex data structure on the following form:
+
+```
+[{'content': 'Please add more awesomeness to the color grading.',
+  'created_at': '2015-07-14 21:33:28 UTC',
+  'created_by': {'id': 38,
+                 'name': 'John Pink',
+                 'status': 'act',
+                 'type': 'HumanUser',
+                 'valid': 'valid'},
+  'id': 6013,
+  'type': 'Note'},
+ {'created_at': '2015-07-14 21:33:32 UTC',
+  'created_by': {'id': 38,
+                 'name': 'John Pink',
+                 'status': 'act',
+                 'type': 'HumanUser',
+                 'valid': 'valid'},
+  'id': 159,
+  'type': 'Attachment'},
+ {'content': 'More awesomeness added',
+  'created_at': '2015-07-14 21:54:51 UTC',
+  'id': 5,
+  'type': 'Reply',
+  'user': {'id': 38,
+           'name': 'David Blue',
+           'status': 'act',
+           'type': 'HumanUser',
+           'valid': 'valid'}}]
+```
+
+The list is returned in descending chronological order.
+
+
+
 
 <a name="follow"></a>
 # follow()
@@ -621,32 +849,32 @@ example output:
 ```
 
 <a name="create"></a>
-# create() 
+# create()
 
-### Description 
+### Description
 
-`dict` **create**(`string` *entity_type*, `dict` *data*, `list` *return_fields*) 
-  
+`dict` **create**(`string` *entity_type*, `dict` *data*, `list` *return_fields*)
+
 Create a new entity with the values provided in the `data` dictionary where keys are the fields to set with their corresponding values.
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The entity type to create (in CamelCase format). Example: MocapTake 
+    The entity type to create (in CamelCase format). Example: MocapTake
 *   `dict` **data** (*required*)  
-    A `dict` of key/value pairs where key is the column name and value is the value to set for that column. Note that most entities require the project (`dict`) parameter that designates the project this entity belongs to. 
+    A `dict` of key/value pairs where key is the column name and value is the value to set for that column. Note that most entities require the project (`dict`) parameter that designates the project this entity belongs to.
 *   `list` **return_fields** (*optional*)  
-    An array of field names to be returned, in addition to ones being sent in the **data** param. 
+    An array of field names to be returned, in addition to ones being sent in the **data** param.
 
-### Returns 
+### Returns
 
-*   `dict` object containing key/value pairs for each column specified in the fields parameter as well as the `id` for the created entity and a special `type` key which holds the entity type to make it easy to pipe this hash into another query. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes. Note that this differs from find() which returns an array of `dict`s. 
+*   `dict` object containing key/value pairs for each column specified in the fields parameter as well as the `id` for the created entity and a special `type` key which holds the entity type to make it easy to pipe this hash into another query. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes. Note that this differs from find() which returns an array of `dict`s.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
-# Create new Version 
+# Create new Version
 # ----------------------------------------------
 project_id = 4 # Demo Project
 data = {
@@ -662,7 +890,7 @@ pprint(version)
 
 ```
 
-example output: 
+example output:
 
 ```text
  {  
@@ -679,28 +907,28 @@ example output:
 
 <a name="update"></a>
 
-# update() 
+# update()
 
-### Description 
+### Description
 
-`dict` **update**(`string` *entity_type*, `int` *entity_id*, `dict` *data*) 
+`dict` **update**(`string` *entity_type*, `int` *entity_id*, `dict` *data*)
 
-Update specified entity columns with paired values. 
+Update specified entity columns with paired values.
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The entity type to update (in CamelCase format). Example: Asset. 
+    The entity type to update (in CamelCase format). Example: Asset.
 *   `int` **entity_id** (*required*)  
-    The specific entity id to update. 
+    The specific entity id to update.
 *   `dict` **data** (*required*)  
-    key/value pairs where key is the column name and value is the value to set for that column. 
+    key/value pairs where key is the column name and value is the value to set for that column.
 
-### Returns 
+### Returns
 
-*   `dict` entity object with updated values. 
+*   `dict` entity object with updated values.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -713,15 +941,15 @@ shots_asset_is_in = [
     {'type':'Shot', 'id':'40441'}
     ]
 data = {
-    'shots': shots_asset_is_in, 
-    'sg_status_list':'rev' 
+    'shots': shots_asset_is_in,
+    'sg_status_list':'rev'
     }
 asset = sg.update("Asset",asset_id,data)
 pprint(asset)
 
 ```
 
-example output: 
+example output:
 
 ```text
  {'type': 'Shot',  
@@ -737,26 +965,26 @@ example output:
 
 <a name="delete"></a>
 
-# delete() 
+# delete()
 
-### Description 
+### Description
 
-`boolean` **delete**(`string` *entity_type*, `int` *entity_id*) 
+`boolean` **delete**(`string` *entity_type*, `int` *entity_id*)
 
-Retires the entity matching entity\_type and entity\_id. 
+Retires the entity matching entity\_type and entity\_id.
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The type of entity to delete (in CamelCase format). Example: Asset. 
+    The type of entity to delete (in CamelCase format). Example: Asset.
 *   `int` **entity_id** (*required*)  
-    The id of the specific entity to delete. 
+    The id of the specific entity to delete.
 
-### Returns 
+### Returns
 
-*   `boolean` True if entity was deleted successfully. 
+*   `boolean` True if entity was deleted successfully.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -767,7 +995,7 @@ pprint(result)
 
 ```
 
-example output: 
+example output:
 
 ```text
 True
@@ -776,26 +1004,26 @@ True
 
 
 <a name="revive"></a>
-# revive() 
+# revive()
 
-### Description 
+### Description
 
-`boolean` **revive**(`string` *entity_type*, `int` *entity_id*) 
+`boolean` **revive**(`string` *entity_type*, `int` *entity_id*)
 
-Revives (un-deletes) the entity matching entity\_type and entity\_id. 
+Revives (un-deletes) the entity matching entity\_type and entity\_id.
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The type of entity to revive (in CamelCase format). Example: Asset. 
+    The type of entity to revive (in CamelCase format). Example: Asset.
 *   `int` **entity_id** (*required*)  
-    The id of the specific entity to revive. 
+    The id of the specific entity to revive.
 
-### Returns 
+### Returns
 
 *   `boolean` True if entity was revived successfully. False if the entity was already revived.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -806,61 +1034,61 @@ pprint(result)
 
 ```
 
-example output: 
+example output:
 
 ```text
- True 
+ True
 ```
 
 
 <a name="batch"></a>
-# batch() 
+# batch()
 
-### Description 
+### Description
 
-`list` **batch**(`list` *requests*) 
+`list` **batch**(`list` *requests*)
 
-Make a batch request of several create, update, and/or delete calls at one time. This is for performance when making large numbers of requests, as it cuts down on the overhead of roundtrips to the server and back. All requests are performed within a transaction, and if any request fails, all of them will be rolled back. 
+Make a batch request of several create, update, and/or delete calls at one time. This is for performance when making large numbers of requests, as it cuts down on the overhead of roundtrips to the server and back. All requests are performed within a transaction, and if any request fails, all of them will be rolled back.
 
-### Parameters 
+### Parameters
 
 *   `list` **requests** (*required*)  
-    A `list` of `dict`s, that are the requests to be batched. The required keys of the `dictionary for each request type are similar to what you pass to the non-batched methods, with the addition of a **request_type** key to specify which type of request it is. 
-    *   create: 
+    A `list` of `dict`s, that are the requests to be batched. The required keys of the `dictionary for each request type are similar to what you pass to the non-batched methods, with the addition of a **request_type** key to specify which type of request it is.
+    *   create:
         *   `string` **request_type** (*required*)  
-            The type of request this is. Example: create 
+            The type of request this is. Example: create
         *   `string` **entity_type** (*required*)  
-            The entity type to create (in CamelCase format). Example: MocapTake 
+            The entity type to create (in CamelCase format). Example: MocapTake
         *   `dict` **data** (*required*)  
-            A `dict` of key/value pairs where key is the column name and value is the value to set for that column. Note that most entities require the project (`dict`) parameter that designates the project this entity belongs to. 
-    *   update: 
+            A `dict` of key/value pairs where key is the column name and value is the value to set for that column. Note that most entities require the project (`dict`) parameter that designates the project this entity belongs to.
+    *   update:
         *   `string` **request_type** (*required*)  
-            The type of request this is. Example: update 
+            The type of request this is. Example: update
         *   `string` **entity_type** (*required*)  
-            The entity type to update (in CamelCase format). Example: Asset. 
+            The entity type to update (in CamelCase format). Example: Asset.
         *   `int` **entity_id** (*required*)  
-            The specific entity id to update. 
+            The specific entity id to update.
         *   `dict` **data** (*required*)  
-            A `dict` of key/value pairs where key is the column name and value is the value to set for that column. 
-    *   delete: 
+            A `dict` of key/value pairs where key is the column name and value is the value to set for that column.
+    *   delete:
         *   `string` **request_type** (*required*)  
-            The type of request this is. Example: delete 
+            The type of request this is. Example: delete
         *   `string` **entity_type** (*required*)  
-            The type of entity to delete (in CamelCase format). Example: Asset. 
+            The type of entity to delete (in CamelCase format). Example: Asset.
         *   `int` **entity_id** (*required*)  
-            The id of the specific entity to delete. 
+            The id of the specific entity to delete.
 
-### Returns 
+### Returns
 
-*   `list` containing `dict`ionaries, with the results of each batched request in the same order they were passed to the batch method. The return values for each request are the same as for their non-batched methods: 
-    *   create: 
-        *   `dict` object containing key/value pairs for each column specified in the **data** parameter. 
-    *   update: 
-        *   `dict` object containing key/value pairs for each column specified in the **data** parameter. 
-    *   delete: 
-        *   `boolean` True if entity was deleted successfully 
+*   `list` containing `dict`ionaries, with the results of each batched request in the same order they were passed to the batch method. The return values for each request are the same as for their non-batched methods:
+    *   create:
+        *   `dict` object containing key/value pairs for each column specified in the **data** parameter.
+    *   update:
+        *   `dict` object containing key/value pairs for each column specified in the **data** parameter.
+    *   delete:
+        *   `boolean` True if entity was deleted successfully
 
-### Usage Examples 
+### Usage Examples
 
 ```python
 # ----------------------------------------------
@@ -877,7 +1105,7 @@ pprint( sg.batch(batch_data) )
 
 ```
 
-example output: 
+example output:
 
 ```text
  [{'code': 'shot_0001',  
@@ -904,44 +1132,44 @@ pprint( sg.batch(requests) )
 
 ```
 
-example output: 
+example output:
 
 ```text
  [{'code': 'New Shot 1', 'type': 'Shot', 'id': 3723, 'project': {'id': 4, 'name': 'Demo Project', 'type': 'Project'}},  
   {'code': 'Changed 1', 'type': 'Shot', 'id': 3624},  
-  True] 
+  True]
 ```
 
 
 <a name="upload"></a>
-# upload() 
+# upload()
 
-### Description 
+### Description
 
-None **upload**(`string` *entity_type*, `int` *entity_id*, `string` *path*, [`string` *field_name*, `string` *display_name,* `string` *tag_list*]) 
+None **upload**(`string` *entity_type*, `int` *entity_id*, `string` *path*, [`string` *field_name*, `string` *display_name,* `string` *tag_list*])
 
-Uploads a file from a local directory and links it to a specified entity. Optionally assign the file to a specific field. Optionally create a display name for the label. 
+Uploads a file from a local directory and links it to a specified entity. Optionally assign the file to a specific field. Optionally create a display name for the label.
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The entity type to link the uploaded file to (in CamelCase format). Example: MocapTake. 
+    The entity type to link the uploaded file to (in CamelCase format). Example: MocapTake.
 *   `int` **entity_id** (*required*)  
-    The id of the specific entity to link the uploaded file to. 
+    The id of the specific entity to link the uploaded file to.
 *   `string` **path** (*required*)  
-    The full path to the local file to upload. 
+    The full path to the local file to upload.
 *   `string` **field_name**  
-    Optional name of the field within Shotgun to assign the file to.  Must be a field of type File/Link. 
+    Optional name of the field within Shotgun to assign the file to.  Must be a field of type File/Link.
 *   `string` **display_name** (*default=None*)  
-    Optional text to display as the link to the file. The default is the original file name. 
+    Optional text to display as the link to the file. The default is the original file name.
 *   `string` **tag_list** (*default=None*)  
-    Optional comma separated `string` of tags to attach to the File entity when it is created in Shotgun. 
+    Optional comma separated `string` of tags to attach to the File entity when it is created in Shotgun.
 
-### Returns 
+### Returns
 
-*   `int` id of the Attachment created by the upload if it was successful. An error is raised if not. 
+*   `int` id of the Attachment created by the upload if it was successful. An error is raised if not.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -954,40 +1182,40 @@ print result
 
 ```
 
-example output: 
+example output:
 
 ```text
- 72 
+ 72
 ```
 
 
 <a name="upload_thumbnail"></a>
-# upload_thumbnail() 
+# upload_thumbnail()
 
-### Description 
+### Description
 
-`int` **upload_thumbnail**(`string` *entity_type*, `int` *entity_id*, `string` *path*) 
+`int` **upload_thumbnail**(`string` *entity_type*, `int` *entity_id*, `string` *path*)
 
 Uploads a file from a local directory and assigns it as the thumbnail for the specified entity. **Note**: You can un-set (aka clear) a thumbnail on an entity using the update() method and setting the 'image' field to `None`. This will also unset the filmstrip_thumbnail value if it is set.
 
-Supported image file types include .jpg and .png (preferred). 
+Supported image file types include .jpg and .png (preferred).
 
 Thumbnail fields will also accept .gif, .tif, .tiff, .bmp, .exr, .dpx, and .tga.
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The entity type to link the thumbnail to (in CamelCase format). Example: MocapTake. 
+    The entity type to link the thumbnail to (in CamelCase format). Example: MocapTake.
 *   `int` **entity_id** (*required*)  
-    The id of the specific entity to link the thumbnail to. 
+    The id of the specific entity to link the thumbnail to.
 *   `string` **path** (*required*)  
-    The full path to the local thumbnail file to upload. 
+    The full path to the local thumbnail file to upload.
 
-### Returns 
+### Returns
 
-*   `int` id of the Attachment entity that was created for the image if thumbnail was uploaded successfully. An error is raised if not. 
+*   `int` id of the Attachment entity that was created for the image if thumbnail was uploaded successfully. An error is raised if not.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -1000,20 +1228,20 @@ print result
 
 ```
 
-example output: 
+example output:
 
 ```text
- 36 
+ 36
 ```
 
 
 <a name="upload_filmstrip_thumbnail"></a>
-# upload_filmstrip_thumbnail() 
+# upload_filmstrip_thumbnail()
 *(requires Shotgun server >= v3.1.0 and Python API >= v3.0.9_beta1)*
 
-### Description 
+### Description
 
-`int` **upload_filmstrip_thumbnail**(`string` *entity_type*, `int` *entity_id*, `string` *path*) 
+`int` **upload_filmstrip_thumbnail**(`string` *entity_type*, `int` *entity_id*, `string` *path*)
 
 Uploads a file from a local directory and assigns it as the filmstrip thumbnail for the specified entity. The image must be a horizontal strip of any number of frames that are exactly 240 pixels wide.  So the whole strip must be an exact multiple of 240 pixels in width.  The height can be anything (and will depend on the aspect ratio of the frames). Any image filetype that works for thumbnails will work for filmstrip thumbnails.
 
@@ -1021,20 +1249,20 @@ Filmstrip thumbnails will only be visible in the Thumbnail field on an entity if
 
 The url for a filmstrip thumbnail on an entity is available by querying for the `filmstrip_image` field.
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
     The entity type to link the filmstrip thumbnail to (in CamelCase format). Example: `MocapTake`
 *   `int` **entity_id** (*required*)  
-    The id of the specific entity to link the filmstrip thumbnail to. Example: `123`. 
+    The id of the specific entity to link the filmstrip thumbnail to. Example: `123`.
 *   `string` **path** (*required*)  
     The full path to the local filmstrip thumbnail file to upload. Example: `/path/to/my/filmstrip/thumb.png`
 
-### Returns 
+### Returns
 
-*   `int` id of the Attachment entity that was created for the image if the filmstrip thumbnail was uploaded successfully. An error is raised if not. 
+*   `int` id of the Attachment entity that was created for the image if the filmstrip thumbnail was uploaded successfully. An error is raised if not.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -1047,25 +1275,25 @@ print result
 
 ```
 
-example output: 
+example output:
 
 ```text
- 87 
+ 87
 ```
 
 <a name="share_thumbnail"></a>
-# share_thumbnail() 
+# share_thumbnail()
 *(requires Shotgun server >= v4.0.0 and Python API >= v3.0.9)*
 
-### Description 
+### Description
 
-`int` **share_thumbnail**(`list` *entities*, `string` *thumbnail_path*, `dict` *source_entity*, `bool` *filmstrip_thumbnail*) 
+`int` **share_thumbnail**(`list` *entities*, `string` *thumbnail_path*, `dict` *source_entity*, `bool` *filmstrip_thumbnail*)
 
 Share the thumbnail from between entities without requiring uploading the thumbnail file multiple times. You can use this in one of two ways: 1) Upload an image to set as the thumbnail on multiple entities. 2) Update multiple entities to point to an existing entity's thumbnail.
 
 Please note that when sharing a filmstrip thumbnail it is required to have a static thumbnail in place before the filmstrip will be displayed in the Shotgun web UI.
 
-### Parameters 
+### Parameters
 
 *   `list` **entities** (*required*)  
     The entities to update to point to the shared thumbnail provided in standard hash (dict) format Example: `[{'type': 'Version', 'id': 123}, {'type': 'Version', 'id': 456}]`  
@@ -1077,9 +1305,9 @@ Please note that when sharing a filmstrip thumbnail it is required to have a sta
     If `True` the filmstrip_thumbnail will be shared. If `False` (default), the static thumbnail will be shared.
 
 
-### Returns 
+### Returns
 
-*   `int` id of the Attachment entity that was created for the image if a thumbnail was uploaded successfully. An error is raised if not. 
+*   `int` id of the Attachment entity that was created for the image if a thumbnail was uploaded successfully. An error is raised if not.
 
 ### Usage Example: Upload and share thumbnail
 
@@ -1090,10 +1318,10 @@ result = sg.share_thumbnail(entities=e, thumbnail_path=thumb)
 print result
 ```
 
-example output: 
+example output:
 
 ```text
- 4271 
+ 4271
 ```
 
 ### Usage Example: Share thumbnail from existing entity
@@ -1104,43 +1332,43 @@ result = sg.share_thumbnail(entities=e, source_entity={'type':'Version', 'id': 7
 print result
 ```
 
-example output: 
+example output:
 
 ```text
- 4271 
+ 4271
 ```
 
 
 <a name="download_attachment"></a>
-# download_attachment() 
-  
+# download_attachment()
+
 _updated in v3.0.14_  
 
-### Description 
+### Description
 
-`mixed` **download_attachment**(`mixed` *attachment* [, `str` *file_path*, `int` *attachment_id*]) 
+`mixed` **download_attachment**(`mixed` *attachment* [, `str` *file_path*, `int` *attachment_id*])
 
-Download the file associated with an Attachment entity. Supports both locally stored files as well as files on S3, or any linked content that is readable. 
+Download the file associated with an Attachment entity. Supports both locally stored files as well as files on S3, or any linked content that is readable.
 
 You must provide at least one of the following or a `TypeError` will be raised:
 *  `attachment`: (dict) representing an Attachment entity
 *  `attachment`: (_deprecated_) (int) representing the `id` of and Attachment entity
 *  `attachment_id`: via keyword argument (_deprecated_) (int) representing the `id` of and Attachment entity
 
-### Parameters 
+### Parameters
 
 *   `mixed` **attachment** (*default=False*)
-    A dict representing an Attachment entity. _For backwards compatibility, this will also accept an integer which is presumed to be the `id` of an Attachment entity to download._ 
+    A dict representing an Attachment entity. _For backwards compatibility, this will also accept an integer which is presumed to be the `id` of an Attachment entity to download._
 *   `str` **file_path** (*default=None*)
-    The complete local path to write the file to. When this is provided, the file will be written directly to disk rather than loaded into memory. This saves memory especially for large files, and is likely what you want to do anyway. 
+    The complete local path to write the file to. When this is provided, the file will be written directly to disk rather than loaded into memory. This saves memory especially for large files, and is likely what you want to do anyway.
 *   `int` **attachment_id** (*default=None*)
     For backwards compatibility only. The `id` of the Attachment to download. Since we have changed the primary (first) parameter name, we include this option _only_ for legacy scripts that may be specifying keyword args when calling this method.
 
-### Returns 
+### Returns
 
 *   `mixed` If `file_path` is not provided, returns binary content of Attachment entity. If `file_path` is provided, returns `file_path` on success. Raises `ShotgunFileDownloadError` exception on failure.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -1154,19 +1382,19 @@ You must provide at least one of the following or a `TypeError` will be raised:
 
 
 <a name="work_schedule_read"></a>
-# work_schedule_read() 
+# work_schedule_read()
 *(requires Shotgun server >= v3.2.0 and Python API >= v3.0.9_beta1)*
 
-### Description 
+### Description
 
-`dict` **work_schedule_read**(`string` *start_date*, `string` *end_date*[, `dict` *project*, `dict` *user*]) 
+`dict` **work_schedule_read**(`string` *start_date*, `string` *end_date*[, `dict` *project*, `dict` *user*])
 
 Get the work day rules for a given date range.  
 
-### Parameters 
+### Parameters
 
 *   `string` **start_date** (*required*)  
-    Start date of date range. Example: `2012-02-01` 
+    Start date of date range. Example: `2012-02-01`
 *   `string` **end_date** (*required*)  
     End date of date range. Example: `2012-02-03`
 *   `dict` **project**
@@ -1174,9 +1402,9 @@ Get the work day rules for a given date range.
 *   `dict` **user**
     HumanUser entity to query WorkDayRules for. Example: `{'type':'HumanUser', 'id':21}`
 
-### Returns 
+### Returns
 
-*   `dict` containing key/value pairs for each date between the start_date and 
+*   `dict` containing key/value pairs for each date between the start_date and
 end dates. The key is the date. The value is a `dict` with key/value pairs for each date. These pairs include the keys:
   * `description`: the description entered into the work day rule exception if applicable.
   * `reason`: one of six options:
@@ -1187,7 +1415,7 @@ end dates. The key is the date. The value is a `dict` with key/value pairs for e
       * `USER_WORK_WEEK`: standard user work week applies
       * `USER_EXCEPTION`: user-specific exception applies     
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -1200,7 +1428,7 @@ pprint(result)
 
 ```
 
-example output: 
+example output:
 
 ```text
  {'2012-12-24': {'description': 'Christmas Eve',
@@ -1217,24 +1445,24 @@ example output:
                 'working': True},
  '2012-12-28': {'description': None,
                 'reason': 'STUDIO_WORK_WEEK',
-                'working': True}} 
+                'working': True}}
 ```
 
 
 <a name="work_schedule_update"></a>
-# work_schedule_update() 
+# work_schedule_update()
 *(requires Shotgun server >= v3.2.0 and Python API >= v3.0.9_beta1)*
 
-### Description 
+### Description
 
-`dict` **work_schedule_update**(`string` *date*, `bool` *working*[, `string` *description*, `dict` *project*, `dict` *user*, `string` *recalculate_field*]) 
+`dict` **work_schedule_update**(`string` *date*, `bool` *working*[, `string` *description*, `dict` *project*, `dict` *user*, `string` *recalculate_field*])
 
 Update the work schedule for a given date. If neither `project` nor `user` are passed, the studio work schedule will be updated. `project` and `user` can only be used separately.
 
-### Parameters 
+### Parameters
 
 *   `string` **date** (*required*)  
-    Date of WorkDayRule to update.. Example: `2012-12-31` 
+    Date of WorkDayRule to update.. Example: `2012-12-31`
 *   `bool` **working** (*required*)  
     Whether it's a working day or not. Example: `False`
 *   `string` **description**
@@ -1247,12 +1475,12 @@ Update the work schedule for a given date. If neither `project` nor `user` are p
     Choose the schedule field that will be recalculated on Tasks when they are affected by a change in working schedule. Valid options are `due_date` or `duration`. Defaults to the setting defined in the Site Preferences. Example: `due_date`
 
 
-### Returns 
+### Returns
 
 *   `dict` containing key/value pairs for each value of the work day rule created (`date`, `description`, `project`, `user`, `working`).
-    
 
-### Usage Example 
+
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -1266,7 +1494,7 @@ pprint(result)
 
 ```
 
-example output: 
+example output:
 
 ```text
 {'date': '2012-12-31',
@@ -1277,27 +1505,27 @@ example output:
 ```
 
 <a name="authenticate_human_user"></a>
-# authenticate_human_user() 
+# authenticate_human_user()
 
-### Description 
+### Description
 
-`dict` or `None` **authenticate_human_user**(`string` *user_login*, `string` *user_password*) 
+`dict` or `None` **authenticate_human_user**(`string` *user_login*, `string` *user_password*)
 
-Authenticate a Shotgun HumanUser. The HumanUser must be an active account. 
+Authenticate a Shotgun HumanUser. The HumanUser must be an active account.
 
-### Parameters 
+### Parameters
 
 *   `string` **user_login** (*required*)  
-    The login of an active HumanUser in Shotgun. 
+    The login of an active HumanUser in Shotgun.
 *   `string` **user_password** (*required*)  
     The password that should correspond to the previously supplied login.
 
 
-### Returns 
+### Returns
 
 *   `dict` or `None` The HumanUser object including the ID if the authentication succeeded or None if unauthorized.  
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -1308,22 +1536,22 @@ pprint.pprint(result)
 
 ```
 
-example output: 
+example output:
 
 ```text
 {'id': 354, 'login': 'testUser', 'type': 'HumanUser'}
 ```
 
 <a name="update_project_last_accessed"></a>
-# update_project_last_accessed() 
+# update_project_last_accessed()
 
-### Description 
+### Description
 
-`None` **update_project_last_accessed**(`dict` *project*[, `dict` *user*]) 
+`None` **update_project_last_accessed**(`dict` *project*[, `dict` *user*])
 
 Update a Project's `last_accessed_by_current_user` field.
 
-### Parameters 
+### Parameters
 
 *   `dict` **project** (*required*)  
     Project entity to update the `last_accessed_by_current_user` field for.
@@ -1331,11 +1559,11 @@ Update a Project's `last_accessed_by_current_user` field.
     HumanUser entity to update the field for. This field is optional if using the **sudo_as_login** or **login** and **password** parameters when instantiating the [Shotgun()](#shotgun) object. In these cases, if `user` is not provided, the **sudo_as_login** value or **login** value from the current instance will be used instead.
 
 
-### Returns 
+### Returns
 
-*   `None` 
+*   `None`
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -1348,27 +1576,27 @@ pprint.pprint(result)
 
 ```
 
-example output: 
+example output:
 
 ```text
 None
 ```
 
 <a name="schema_read"></a>
-# schema_read() 
+# schema_read()
 
-### Description 
+### Description
 
 `list` **schema_read**(`dict` *project*)
 
-Returns properties for all fields for all entities. 
+Returns properties for all fields for all entities.
 
-### Parameters 
+### Parameters
 
 *   `dict` **project** (*optional*)
     Project entity specifying which project to return the listing for. If omitted or set to `None`, per-project visibility settings are not taken into consideration and the global list is returned. Example: `{'type': 'Project', 'id': 3}`.
 
-### Returns 
+### Returns
 
 *   `dict` A (nested) `dict` object containing a key/value pair for all fields of all entity types.  Properties that are 'editable': True, can be updated using the schema\_field\_update method.  
 
@@ -1376,7 +1604,7 @@ Returns properties for all fields for all entities.
 
 *   Without a specified project, everything is reported as visible.
 
-### Usage Example 
+### Usage Example
 
 #### With no project specified
 
@@ -1425,7 +1653,7 @@ example output:
  ...  
  ...  
  ...  
- } 
+ }
 ```
 
 #### With a project specified
@@ -1465,17 +1693,17 @@ example output:
 
 ### Description
 
-`list` **schema\_field\_read**(`string` *entity_type*, `string` *field_name*, `dict` *project*) 
+`list` **schema\_field\_read**(`string` *entity_type*, `string` *field_name*, `dict` *project*)
 
-Returns properties for a specified field (or all fields if none is specified) for the specified entity. 
+Returns properties for a specified field (or all fields if none is specified) for the specified entity.
 If the project is not specified, all fields are reported as visible.
 
 ### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The entity type to find (in CamelCase format). Example: HumanUser. 
+    The entity type to find (in CamelCase format). Example: HumanUser.
 *   `string` **field_name** (*optional*)  
-    Specifies the field you want.  If this parameter is excluded,  data structures of \*all\* fields will be returned. 
+    Specifies the field you want.  If this parameter is excluded,  data structures of \*all\* fields will be returned.
 *   `dict` **project** (*optional*)
     Project entity specifying which project to return the listing for. If omitted or set to `None`, per-project visibility settings are not taken into consideration and the global list is returned. Example: `{'type': 'Project', 'id': 3}`.
 
@@ -1562,7 +1790,7 @@ If the `project` parameter is specified, the schema visibility for the given pro
 
 ### Returns
 
-*   `dict` a (nested) `dict` object containing key/value containing the names, display names and visibility for all active entities. 
+*   `dict` a (nested) `dict` object containing key/value containing the names, display names and visibility for all active entities.
 
 ### Notes
 
@@ -1659,26 +1887,26 @@ example output:
 
 
 <a name="schema_field_delete"></a>
-# schema\_field\_delete() 
+# schema\_field\_delete()
 
-### Description 
+### Description
 
-`boolean` **schema\_field\_delete**(`string` *entity_type*, `string` *field_name*) 
+`boolean` **schema\_field\_delete**(`string` *entity_type*, `string` *field_name*)
 
-Will delete the field specified for the entity specified. 
+Will delete the field specified for the entity specified.
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The entity type to find (in CamelCase format). Example: HumanUser. 
+    The entity type to find (in CamelCase format). Example: HumanUser.
 *   `string` **field_name** (*required*)  
-    The specific field to be deleted, must be the system name. 
+    The specific field to be deleted, must be the system name.
 
-### Returns 
+### Returns
 
-*   `boolean` True if successful. 
+*   `boolean` True if successful.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -1689,38 +1917,38 @@ pprint(result)
 
 ```
 
-example output: 
+example output:
 
 ```text
- True 
+ True
 ```
 
 
 <a name="schema_field_update"></a>
-# schema\_field\_update() 
+# schema\_field\_update()
 
-### Description 
+### Description
 
-`boolean` **schema\_field\_update**(`string` *entity_type*, `string` *field_name*, `dict` *properties*) 
+`boolean` **schema\_field\_update**(`string` *entity_type*, `string` *field_name*, `dict` *properties*)
 
-Updates the specified properties for the specified field on the specified entity.   Note that although the property name may be the key in a nested `dict`ionary, like 'summary_default', it is treated no differently than keys that are up one level, like 'description'.  See [example output][18] of schema\_field\_read(). 
+Updates the specified properties for the specified field on the specified entity.   Note that although the property name may be the key in a nested `dict`ionary, like 'summary_default', it is treated no differently than keys that are up one level, like 'description'.  See [example output][18] of schema\_field\_read().
 
  [18]: #schema_field_read_example_output
 
-### Parameters 
+### Parameters
 
 *   `string` **entity_type** (*required*)  
-    The entity type to find (in CamelCase format). Example: HumanUser. 
+    The entity type to find (in CamelCase format). Example: HumanUser.
 *   `string` **field_name** (*required*)  
-    Specifies the field you want. 
+    Specifies the field you want.
 *   `dict` **properties** (*required*)  
-    A dictionary with key:value pairs where the key is the property to be updated and the value is the new value. 
+    A dictionary with key:value pairs where the key is the property to be updated and the value is the new value.
 
-### Returns 
+### Returns
 
-*   `boolean` True if successful. 
+*   `boolean` True if successful.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------------------
@@ -1732,20 +1960,20 @@ pprint(result)
 
 ```
 
-example output: 
+example output:
 
 ```text
- True 
+ True
 ```
 
 
 <a name="schema_field_create"></a>
-# schema\_field\_create() 
+# schema\_field\_create()
 
-### Description 
+### Description
 
-`string` schema\_field\_create(`string` *entity_type*, `string` *field_type,* `string` *display_name,* `dict` *properties*) 
-  
+`string` schema\_field\_create(`string` *entity_type*, `string` *field_type,* `string` *display_name,* `dict` *properties*)
+
 Create a field of specified type on specified Asset.
 
 ### Parameters
@@ -1773,11 +2001,11 @@ Create a field of specified type on specified Asset.
 *     `dict` **properties** (*optional*)
       Use this to specify other field properties such as the 'description' or 'summary_default'.
 
-### Returns 
+### Returns
 
-*   `string` the Shotgun system name for the new field. 
+*   `string` the Shotgun system name for the new field.
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ------------------------------------------------------------
@@ -1789,7 +2017,7 @@ pprint(result)
 
 ```
 
-example output: 
+example output:
 
 ```text
  'sg_complexity'
@@ -1797,24 +2025,24 @@ example output:
 
 
 <a name="set_session_uuid"></a>
-# set\_session\_uuid() 
+# set\_session\_uuid()
 
-### Description 
+### Description
 
 `None` **set\_session\_uuid**(`string` *session_uuid*)  
 
 Sets the browser session_uuid in the current Shotgun API instance. When this is set, any events generated by the API will include the session_uuid value on the corresponding EventLogEntries. If there is a current browser session open with this session_uuid, the browser will display updates for these events.
 
-### Parameters 
+### Parameters
 
 *   `string` **session_uuid** (*required*)  
-    The uuid of the browser session to be updated. Example: '5a1d49b0-0c69-11e0-a24c-003048d17544'. 
+    The uuid of the browser session to be updated. Example: '5a1d49b0-0c69-11e0-a24c-003048d17544'.
 
-### Returns 
+### Returns
 
-*   `None` 
+*   `None`
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -1827,25 +2055,25 @@ sg.set_session_uuid("5a1d49b0-0c69-11e0-a24c-003048d17544")
 
 
 <a name="add_user_agent"></a>
-# add\_user\_agent() 
+# add\_user\_agent()
 *(requires Python API >= v3.0.10)*
 
-### Description 
+### Description
 
 `None` **add\_user\_agent**(`string` *agent_string*)  
 
 Add agent_string to the user-agent reported to the shotgun server for this connection.  The default user-agent reports on the version of the api in use, but this allows tracking of additional strings in the web logs.
 
-### Parameters 
+### Parameters
 
 *   `string` **agent_string** (*required*)  
-    The addtional string to be tracked. Example: 'MyApp v1.0'. 
+    The addtional string to be tracked. Example: 'MyApp v1.0'.
 
-### Returns 
+### Returns
 
-*   `None` 
+*   `None`
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -1858,24 +2086,24 @@ sg.add_user_agent("MyApp v1.0")
 
 
 <a name="reset_user_agent"></a>
-# reset\_user\_agent() 
+# reset\_user\_agent()
 *(requires Python API >= v3.0.10)*
 
-### Description 
+### Description
 
 `None` **reset\_user\_agent**()  
 
 Add agent_string to the user-agent reported to the shotgun server for this connection.  The default user-agent reports on the version of the api in use, but this allows tracking of additional strings in the web logs.
 
-### Parameters 
+### Parameters
 
-*   **none** 
+*   **none**
 
-### Returns 
+### Returns
 
-*   `None` 
+*   `None`
 
-### Usage Example 
+### Usage Example
 
 ```python
 # ----------------------------------------------
@@ -1888,26 +2116,26 @@ sg.reset_user_agent()
 
 
 <a name="get_session_token"></a>
-# get\_session\_token() 
+# get\_session\_token()
 *(requires Python API >= v3.0.19)*
 
-### Description 
+### Description
 
 `str` **get\_session\_token**()  
 
-Returns the session token associated with this API session. The session token identifies a 
+Returns the session token associated with this API session. The session token identifies a
 particular user and can be used to instantiate new instances of the Shotgun API via the `session_token`
 constructor parameter.
 
-### Parameters 
+### Parameters
 
-*   **none** 
+*   **none**
 
-### Returns 
+### Returns
 
 *   `str` containing a session token
 
-### Usage Example 
+### Usage Example
 
 ```python
 p = sg.get_session_token()
