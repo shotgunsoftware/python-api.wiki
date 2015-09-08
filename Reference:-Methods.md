@@ -7,6 +7,9 @@ Available API methods
 *   [followers()](#followers)
 *   [unfollow()](#unfollow)
 *   [summarize()](#summarize)
+*   [text_search()](#text_search)
+*   [activity_stream_read()](#activity_stream_read)
+*   [note_thread_read()](#note_thread_read)
 *   [create()](#create) 
 *   [update()](#update)
 *   [delete()](#delete)
@@ -31,6 +34,8 @@ Available API methods
 *   [add\_user\_agent()](#add_user_agent)  
 *   [reset\_user\_agent()](#reset_user_agent)
 *   [get\_session\_token()](#get_session_token)
+
+
 
  [1]: #shotgun
  [2]: #find
