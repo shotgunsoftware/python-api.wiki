@@ -204,7 +204,8 @@ example output:
 ```
 
 ### Usage Example #2: deep linking
-You can drill through single entity links to filter on fields. This is often called "deep linking" or using "dot syntax". [See these docs for more info](https://github.com/shotgunsoftware/python-api/wiki/Optimization:-Combining-Related-Queries)
+You can drill through single entity links to filter on fields or display linked fields. This is often called "deep linking" or using "dot syntax".  
+[See these docs for more info](https://github.com/shotgunsoftware/python-api/wiki/Optimization:-Combining-Related-Queries)
 
 ```python
 # ----------------------------------------------
