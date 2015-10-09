@@ -166,34 +166,34 @@ Find entities
 
 *   `list` of `dict` objects containing key/value pairs for each column specified in the fields parameter. Returns a minimum of the 'id' and 'type' fields representing the entity type and id of the record(s) returned. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes.
 
-### Usage Example
+### Usage Example #1
 
 ```python
 # ----------------------------------------------
-# Get Character Assets in Sequence 100_FOO
+# Find Character Assets in Sequence 100_FOO
 # ----------------------------------------------
 fields = ['id', 'code', 'sg_asset_type']
-sequence_id = 2 # Sequence 100_FOO
+sequence_id = 2 # Sequence "100_FOO"
 project_id = 4 # Demo Project
 filters = [
-    ['project','is',{'type':'Project','id':project_id}],
-    ['sg_asset_type','is', 'Character'],
-    ['sequences', 'is', {'type':'Sequence','id':sequence_id}]
+    ['project', 'is', {'type': 'Project', 'id': project_id}],
+    ['sg_asset_type', 'is', 'Character'],
+    ['sequences', 'is', {'type': 'Sequence', 'id': sequence_id}]
     ]
-assets= sg.find("Asset",filters,fields)
-if len(assets) < 1:
-    print "couldn't find any assets"
-    exit(0)
-else:
-    print "Found "+str(len(assets))+" assets"
-    pprint (assets)
 
+assets= sg.find("Asset",filters,fields)
+
+if len(assets) < 1:
+    print "couldn't find any Assets"
+else:
+    print "Found %d Assets" % (len(assets))
+    print assets
 ```
 
 example output:
 
 ```text
- Found 7 assets  
+ Found 7 Assets  
  [{'code': 'Gopher', 'id': 32, 'sg_asset_type': 'Character', 'type': 'Asset'},  
   {'code': 'Cow', 'id': 33, 'sg_asset_type': 'Character', 'type': 'Asset'},  
   {'code': 'Bird_1', 'id': 35, 'sg_asset_type': 'Character', 'type': 'Asset'},  
@@ -203,7 +203,42 @@ example output:
   {'code': 'Wet Gopher', 'id': 149, 'sg_asset_type': 'Character', 'type': 'Asset'}]  
 ```
 
+### Usage Example #2: deep linking
+You can drill through single entity links to filter on fields. This is often called "deep linking" or using "dot syntax". [See these docs for more info](https://github.com/shotgunsoftware/python-api/wiki/Optimization:-Combining-Related-Queries)
 
+```python
+# ----------------------------------------------
+# Find all Versions linked to the Animation pipeline step
+# ----------------------------------------------
+
+fields = ['id', 'code']
+pipeline_step_id = 2 # Animation Step ID
+project_id = 4 # Demo Project
+
+# you can drill through single-entity link fields
+filters = [
+    ['project','is', {'type': 'Project','id': project_id}],
+    ['sg_task.Task.step.Step.id', 'is', pipeline_step_id]
+    ]
+
+versions = sg.find("Version", filters, fields)
+
+if len(versions) < 1:
+    print "couldn't find any Versions"
+else:
+    print "Found %d Versions" % (len(versions))
+    print versions
+```
+
+example output:
+
+```text
+ Found 4 Versions  
+ [{'code': 'scene_010_anim_v001', 'id': 42, 'type': 'Version'},  
+  {'code': 'scene_010_anim_v002', 'id': 134, 'type': 'Version'},  
+  {'code': 'bird_v001', 'id': 137, 'type': 'Version'},  
+  {'code': 'birdAltBlue_v002', 'id': 236, 'type': 'Version'}]  
+```
 
 <a name="find_one"></a>
 # find_one()
