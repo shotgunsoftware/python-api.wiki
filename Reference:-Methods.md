@@ -1623,13 +1623,13 @@ None
 
 ### Description
 
-`list` **schema_read**(`dict` *project*)
+`list` **schema_read**(`dict` *project_entity*)
 
 Returns properties for all fields for all entities.
 
 ### Parameters
 
-*   `dict` **project** (*optional*)
+*   `dict` **project_entity** (*optional*)
     Project entity specifying which project to return the listing for. If omitted or set to `None`, per-project visibility settings are not taken into consideration and the global list is returned. Example: `{'type': 'Project', 'id': 3}`.
 
 ### Returns
@@ -1729,7 +1729,7 @@ example output:
 
 ### Description
 
-`list` **schema\_field\_read**(`string` *entity_type*, `string` *field_name*, `dict` *project*)
+`list` **schema\_field\_read**(`string` *entity_type*, `string` *field_name*, `dict` *project_entity*)
 
 Returns properties for a specified field (or all fields if none is specified) for the specified entity.
 If the project is not specified, all fields are reported as visible.
@@ -1740,7 +1740,7 @@ If the project is not specified, all fields are reported as visible.
     The entity type to find (in CamelCase format). Example: HumanUser.
 *   `string` **field_name** (*optional*)  
     Specifies the field you want.  If this parameter is excluded,  data structures of \*all\* fields will be returned.
-*   `dict` **project** (*optional*)
+*   `dict` **project_entity** (*optional*)
     Project entity specifying which project to return the listing for. If omitted or set to `None`, per-project visibility settings are not taken into consideration and the global list is returned. Example: `{'type': 'Project', 'id': 3}`.
 
 
@@ -1813,14 +1813,14 @@ example output:
 
 ### Description
 
-`list` **schema\_entity\_read**( `dict` *project* )
+`list` **schema\_entity\_read**( `dict` *project_entity* )
 
 Returns all active entity types, their display names and their visibility.
 If the `project` parameter is specified, the schema visibility for the given project is being returned. If the `project` parameter is omitted or set to `None`, a full listing is returned where per project entity type visibility settings are not considered.
 
 ### Parameters
 
-*   `dict` **project** (*optional*)
+*   `dict` **project_entity** (*optional*)
     Project entity specifying which project to return the listing for. If omitted or set to `None`, per-project visibility settings are not taken into consideration and the global list is returned. Example: `{'type': 'Project', 'id': 3}`.
 
 
