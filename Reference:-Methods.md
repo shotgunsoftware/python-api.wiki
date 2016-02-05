@@ -959,6 +959,7 @@ Update specified entity columns with paired values.
     The specific entity id to update.
 *   `dict` **data** (*required*)  
     key/value pairs where key is the column name and value is the value to set for that column.
+    This method does not restrict the updating of fields hidden by the Web UI via the Project Tracking Settings     panel.
 
 ### Returns
 
