@@ -81,7 +81,7 @@ Constructor to create a new Shotgun instance.
 *   `string` **base_url** (*required*)  
     This is the url of the Shotgun server. Make sure you include the 'http:' ('https:' if you are using SSL). Do not include the trailing slash. Example: https://example.shotgunstudio.com.
 *   `string` **script_name** (*default=None*)  
-    The name of the script as defined on the Scripts page in Shotgun (see [setup](https://shotgunsoftware.zendesk.com/forums/31279/entries/21646 Set up Shotgun for API Access) ).
+    The name of the script as defined on the Scripts page in Shotgun (see [setup](https://support.shotgunsoftware.com/entries/21193476-How-to-create-and-manage-API-Scripts) ).
 *   `string` **api_key** (*default=None*)  
     The api_key this script will use for communicating with the Shotgun server.  
 *   `boolean` **convert\_datetimes\_to_utc** (*default=True*)  
