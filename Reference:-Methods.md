@@ -947,7 +947,7 @@ example output:
 
 ### Description
 
-`dict` **update**(`string` *entity_type*, `int` *entity_id*, `dict` *data*)
+`dict` **update**(`string` *entity_type*, `int` *entity_id*, `dict` *data*, `dict` *multi_entity_update_modes*)
 
 Update specified entity columns with paired values.
 
@@ -959,7 +959,10 @@ Update specified entity columns with paired values.
     The specific entity id to update.
 *   `dict` **data** (*required*)  
     key/value pairs where key is the column name and value is the value to set for that column.
-    This method does not restrict the updating of fields hidden by the Web UI via the Project Tracking Settings     panel.
+    This method does not restrict the updating of fields hidden by the Web UI via the Project Tracking Settings panel.
+*   `dict` **multi_entity_update_modes** (*optional*)  
+    Dictionary of what update mode to use when updating a multi-entity link field.  The keys in the dict are the fields to set the mode for and the values from the dict are one of `set`, `add`, or `remove`. The default behaviour if mode is not specified for a field is `set`. For example, on the `Sequence` entity, to append to the `shots` field and remove from the `assets` field, you would specify:
+    * `multi_entity_update_modes={"shots":"add", "assets":"remove"}`
 
 ### Returns
 
