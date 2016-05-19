@@ -218,3 +218,7 @@ result = sg.find("Shot", filters)
 							    'not_in' 
       
     url                         ** Filtering by this data type field is not supported 
+
+#### Additional Filter Presets
+
+Not yet documented.
