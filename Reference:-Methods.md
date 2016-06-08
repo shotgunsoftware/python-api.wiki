@@ -1393,7 +1393,7 @@ Download the file associated with an Attachment entity. Supports both locally st
 You must provide at least one of the following or a `TypeError` will be raised:
 *  `attachment`: (dict) representing an Attachment entity
 *  `attachment`: (_deprecated_) (int) representing the `id` of and Attachment entity
-*  `attachment_id`: via keyword argument (_deprecated_) (int) representing the `id` of and Attachment entity
+*  `attachment_id`: via keyword argument (_deprecated_) (int) representing the `id` of an Attachment entity
 
 ### Parameters
 
