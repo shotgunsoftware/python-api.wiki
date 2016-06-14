@@ -96,3 +96,6 @@ v3.0.20 can be used with IronPython with a little bit of added work:
 * If you encounter `LookupError: unknown encoding: idna`, you can force utf-8 by changing iri2uri.py ~ln 71 from `authority = authority.encode('idna')` to `authority = authority.encode('utf-8')`
 
 * If you encounter an SSL error such as `SSL3_READ_BYTES:sslv3 alert handshake failure`, then the lower level SSL library backing python's network infrastructure is attempting to connect to our servers via SSLv3, which is no longer supported.  You can use the code from [this gist](https://gist.github.com/flandr/74be22d1c3d7c1dfefdd) to force the SSL connections to use a specific protocol.  The forked repo linked above has an example of how to do that to force the use of TLSv1.
+
+## Multi-threading
+The Shotgun API isn't thread-safe. If you want to do threading we strongly suggest that you use one connection object per thread and not share the connection.
