@@ -158,7 +158,7 @@ Find entities
 *   `list` **additional_filter_presets** (*default=[]*)
     Apply a additional filter presets to the given filter parameter, if any.
     *   All filter presets are ANDed together.
-    *   You can find the [reference for additional_filter_presets values here](https://github.com/shotgunsoftware/python-api/wiki/Reference:%3A-Additional_Filter_Presets-Syntax).
+    *   You can find the [reference for additional_filter_presets values here](https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Additional_Filter_Presets-Syntax).
 *   `boolean` **include_archived_projects** (*default=True*)
     Return entities whose projects have been retired.
     *   By default find() does not exclude entities whose projects are retired.
@@ -275,7 +275,7 @@ Find one entity. This is a wrapper for find() with a limit=1. This will also spe
 *   `list` **additional_filter_presets** (*default=[]*)
     Apply a additional filter presets to the given filter parameter, if any.
     *   All filter presets are ANDed together.
-    *   You can find the [reference for additional_filter_presets values here](https://github.com/shotgunsoftware/python-api/wiki/Reference:%3A-Additional_Filter_Presets-Syntax).
+    *   You can find the [reference for additional_filter_presets values here](https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Additional_Filter_Presets-Syntax).
 
 ### Returns
 
