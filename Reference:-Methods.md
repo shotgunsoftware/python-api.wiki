@@ -155,6 +155,10 @@ Find entities
     Return a single specified page number of records instead of the entire result set
     *   By default find() returns all records. Specifying a value of `0` will have the same effect.
     *   Shotgun processes results in pages of 500 records by default. You can use the limit() parameter to set this lower but it cannot be set higher.
+*   `list` **additional_filter_presets** (*default=[]*)
+    Apply a additional filter presets to the given filter parameter, if any.
+    *   All filter presets are ANDed together.
+    *   You can find the [reference for additional_filter_presets values here][additional_filter_presets syntax].
 *   `boolean` **include_archived_projects** (*default=True*)
     Return entities whose projects have been retired.
     *   By default find() does not exclude entities whose projects are retired.
