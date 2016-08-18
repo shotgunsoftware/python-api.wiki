@@ -221,4 +221,4 @@ result = sg.find("Shot", filters)
 
 #### Additional Filter Presets
 
-Not yet documented.
+ You can find the [reference for additional_filter_presets values here](https://github.com/shotgunsoftware/python-api/wiki/Reference:%3A-Additional_Filter_Presets-Syntax).
