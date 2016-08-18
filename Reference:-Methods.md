@@ -125,7 +125,7 @@ sg = Shotgun(SERVER_PATH, SCRIPT_USER, SCRIPT_KEY)
 
 ### Description
 
-`list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*, `int` *page*, `boolean` *include_archived_projects*)   
+`list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*, `int` *page*, `boolean` *include_archived_projects*, `list` *additional_filter_presets*)   
 
 Find entities
 
@@ -250,7 +250,7 @@ example output:
 
 ### Description
 
-`dict` **find_one**(`string` *entity_type*, `list` *filters*, [`list` *fields*, `list` *order*, `string` *filter_operator*, `boolean` *include_archived_projects*)
+`dict` **find_one**(`string` *entity_type*, `list` *filters*, [`list` *fields*, `list` *order*, `string` *filter_operator*, `boolean` *include_archived_projects*, `list` *additional_filter_presets*)
 
 Find one entity. This is a wrapper for find() with a limit=1. This will also speeds the request as no paging information is requested from the server.
 
@@ -272,6 +272,10 @@ Find one entity. This is a wrapper for find() with a limit=1. This will also spe
 *   `boolean` **include_archived_projects** (*default=True*)
     Return entities whose projects have been retired.
     *   By default find_one() does not exclude entities whose projects are retired.
+*   `list` **additional_filter_presets** (*default=[]*)
+    Apply a additional filter presets to the given filter parameter, if any.
+    *   All filter presets are ANDed together.
+    *   You can find the [reference for additional_filter_presets values here][additional_filter_presets syntax].
 
 ### Returns
 
