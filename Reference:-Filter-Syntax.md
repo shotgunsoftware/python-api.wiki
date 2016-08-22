@@ -217,4 +217,64 @@ result = sg.find("Shot", filters)
 							    'in' 
 							    'not_in' 
       
-    url                         ** Filtering by this data type field is not supported 
+    url                         ** Filtering by this data type field is not supported
+
+
+#### Additional Filter Presets
+
+As of Shotgun version 7.0 it is possible to also use filter presets. These presets provide a simple way to specify powerful query filters that would otherwise be costly and difficult to craft using traditional filters.
+
+Multiple presets can be specified in cases where it makes sense.
+
+Also, these presets can be used alongside normal filters. The result returned is an AND operation between the specified filters.
+
+##### Example Use
+
+The following query will return the Version with the name 'ABC' that is linked to the latest entity created.
+```python
+additional_filter_presets = [
+    {
+        "preset_name": "LATEST",
+        "latest_by":   "ENTITIES_CREATED_AT"
+    }
+]
+
+filters = [['code', 'is', 'ABC']]
+
+
+result = sg.find('Version', filters = filters, additional_filter_presets = additional_filter_presets)
+```
+
+##### Available Filter Presets by Entity Type
+
+The table bellow gives the details about which filter preset can be used on each entity type and with which parameters.
+
+
+    Entity Type     Preset Name         Preset Parameters   Allowed Preset Parameter Values
+    -----------     -----------         ----------------    -------------------------------
+    Cut             LATEST              latest_by           'REVISION_NUMBER':
+                                                                Returns the cuts that have the highest revision number.
+                                                                This is typically used with a query filter that returns
+                                                                cuts that have the same value for a given field
+                                                                (e.g. code field). This preset therefore allows to get
+                                                                the Cut of that group that has the highest
+                                                                revision_number value.
+
+    Version         CUT_SHOT_VERSIONS   cut_id              Valid Cut entity id.
+                                                                Returns all Version entities associated to the Shot
+                                                                entity associated to the Cut.
+
+                    LATEST              latest_by           'ENTITIES_CREATED_AT':
+                                                                When dealing with multiple Versions associated to a
+                                                                group of entities, returns only the last Version
+                                                                created for each entity.
+
+                                                            'BY_PIPELINE_STEP_NUMBER_AND_ENTITIES_CREATED_AT':
+                                                                When dealing with multiple versions associated to the
+                                                                same entity *and* to a task, returns only the last
+                                                                Version entity created and assocaited to the highest
+                                                                step.list_order.
+                                                                This allows to isolate the Version entity that is the
+                                                                farthest along in the pipeline.
+
+
