@@ -264,10 +264,56 @@ Allowed filter presets (and preset parameter values) depend on the entity type b
 
 The table bellow gives the details about which filter preset can be used on each entity type and with which parameters.
 
-| Entity Type | Preset Name | Preset Parameters | Allowed Preset Parameter Values
-| --------- | ----------------- | ------------------ | ---
-| Cut       | LATEST            | [string] latest_by | 'REVISION_NUMBER':<br>Returns the cuts that have the highest revision number.<br>This is typically used with a query filter that returns cuts with the same value for a given field (e.g. code field). This preset therefore allows to get the Cut of that set that has the highest revision_number value.
-| Version   | CUT_SHOT_VERSIONS | [int] cut_id       | Valid Cut entity id.<br>Returns all Version entities associated to the Shot entity associated to the CutItems of the given Cut. <br>This basically allows to find all Versions associated to the given Cut, via its CutItems.
-|           | LATEST            | [string] latest_by | 'ENTITIES_CREATED_AT':<br>When dealing with multiple Versions associated to a group of entities, returns only the last Version created for each entity. <br>For example, when dealing with a set of Shots, this preset allows to find the latest Version created for each of these Shots.
-|           |                   |                    | 'BY_PIPELINE_STEP_NUMBER_AND_ENTITIES_CREATED_AT':<br>When dealing with multiple versions associated to the same entity *and* to Tasks, returns the Version associated to the Task with highest step.list_order. If multiple Versions are found for that step.list_order, only the latest Version is returned. <br>This allows to isolate the Version entity that is the farthest along in the pipeline for a given entity. For example, when dealing with a Shot with multiple Versions, this preset will return the Version associated step.list_order value.
+
+    Entity Type Preset Name       Preset Parameters   Allowed Preset Parameter Values
+    ----------- -----------       -----------------   -------------------------------
+    Cut         LATEST            [string] latest_by  'REVISION_NUMBER':
+                                                        Returns the cuts that have the
+                                                        highest revision number.
+                                                        This is typically used with a query
+                                                        filter that returns cuts with the
+                                                        same value for a given field
+                                                        (e.g. code field). This preset
+                                                        therefore allows to get
+                                                        the Cut of that set that has
+                                                        the highest revision_number value.
+
+    Version     CUT_SHOT_VERSIONS [int] cut_id        Valid Cut entity id.
+                                                        Returns all Version entities
+                                                        associated to the Shot entity
+                                                        associated to the CutItems
+                                                        of the given Cut.
+                                                        This basically allows to find all
+                                                        Versions associated to the given
+                                                        Cut, via its CutItems.
+
+                LATEST            [string] latest_by  'ENTITIES_CREATED_AT':
+                                                        When dealing with multiple
+                                                        Versions associated to a group
+                                                        of entities, returns only the
+                                                        last Version created for each
+                                                        entity.
+                                                        For example, when dealing with a
+                                                        set of Shots, this preset allows
+                                                        to find the latest Version created
+                                                        for each of these Shots.
+
+                                                      'BY_PIPELINE_STEP_NUMBER_AND_ENTITIES_CREATED_AT':
+                                                        When dealing with multiple versions
+                                                        associated to the same entity *and*
+                                                        to Tasks, returns the Version
+                                                        associated to the Task with highest
+                                                        step.list_order.
+                                                        If multiple Versions are found for
+                                                        that step.list_order, only the
+                                                        latest Version is returned.
+                                                        This allows to isolate the Version
+                                                        entity that is the farthest along
+                                                        in the pipeline for a given entity.
+                                                        For example, when dealing with a Shot
+                                                        with multiple Versions, this preset
+                                                        will return the Version associated
+                                                        to the Task with the highest
+                                                        step.list_order value.
+
 
