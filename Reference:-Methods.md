@@ -125,7 +125,7 @@ sg = Shotgun(SERVER_PATH, SCRIPT_USER, SCRIPT_KEY)
 
 ### Description
 
-`list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*, `int` *page*, `boolean` *include_archived_projects*, `list` *additional_filter_presets*)   
+`list` **find**(`string` *entity_type*, `list` *filters*, `list` *fields*, array *order*, `string` *filter_operator*, `int` *limit*, `boolean` *retired_only*, `int` *page*, `boolean` *include_archived_projects*, `list` *additional_filter_presets*)
 
 Find entities
 
@@ -155,11 +155,12 @@ Find entities
     Return a single specified page number of records instead of the entire result set
     *   By default find() returns all records. Specifying a value of `0` will have the same effect.
     *   Shotgun processes results in pages of 500 records by default. You can use the limit() parameter to set this lower but it cannot be set higher.
-*   `list` **additional_filter_presets** (*default=[]*)
-    Apply a additional filter presets to the given filter parameter, if any.
-    *   All filter presets are ANDed together.
-    *   You can find the [reference for additional_filter_presets values here](https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Additional_Filter_Presets-Syntax).
 *   `boolean` **include_archived_projects** (*default=True*)
+*   `list` **additional_filter_presets** (*default="None"*)
+    An array of additional filter conditions used to filter the find query.
+    *   All filter presets are ANDed together.
+    *   You can find the [reference for additional filter preset values here][filter syntax].
+
     Return entities whose projects have been retired.
     *   By default find() does not exclude entities whose projects are retired.
 
@@ -272,11 +273,10 @@ Find one entity. This is a wrapper for find() with a limit=1. This will also spe
 *   `boolean` **include_archived_projects** (*default=True*)
     Return entities whose projects have been retired.
     *   By default find_one() does not exclude entities whose projects are retired.
-*   `list` **additional_filter_presets** (*default=[]*)
-    Apply a additional filter presets to the given filter parameter, if any.
+*   `list` **additional_filter_presets** (*default="None"*)
+    An array of additional filter conditions used to filter the find query.
     *   All filter presets are ANDed together.
-    *   You can find the [reference for additional_filter_presets values here](https://github.com/shotgunsoftware/python-api/wiki/Reference%3A-Additional_Filter_Presets-Syntax).
-
+    *   You can find the [reference for additional filter preset values here][filter syntax].
 ### Returns
 
 *   `dict` object containing key/value pairs for each column specified in the fields parameter. Returns a minimum of the 'id' and 'type' fields representing the entity type and id of the record returned. For fields that represent links to other entities, the value will be a `dict` object defining the entity with id, name, type, and valid attributes. Note that this differs from find() which returns an array of `dict`s.
