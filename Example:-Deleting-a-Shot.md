@@ -1,11 +1,5 @@
-Deleting an entity in Shotgun is pretty straightforward. No extraneous steps required.
+***
+### The `python-api` documentation as moved to http://developer.shotgunsoftware.com/python-api
+***
 
-```python
-result = sg.delete("Shot", 40435) 
-```
-
-If the Shot was deleted successfully `result` will contain:
-
-```python
-True
-```
+You can [find examples on the new site here](http://developer.shotgunsoftware.com/python-api/cookbook/tutorials.html). 
